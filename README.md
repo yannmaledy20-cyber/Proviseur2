@@ -2,6 +2,11 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 39 : vue directeur en 3D, rendu cinématographique, interface de jeu de gestion
+- **Vue directeur 3D** (bouton « Vue directeur 3D » de l’en-tête, bouton de la visite ou touche V) : tout le campus vu d’en haut, caméra libre (glisser pour tourner, clic droit ou Maj pour déplacer, molette pour zoomer, ZQSD), toits retirés pour voir les élèves assis en classe et la cour animée. Survolez une salle pour la nommer, cliquez pour ouvrir sa fiche (classe, effectif, moyenne, personnes présentes) avec « Y aller à pied » et « Gérer », qui ouvre directement l’onglet concerné. Barre d’état du lycée en haut de l’écran.
+- **Rendu cinématographique** avec les graphismes réalistes (qualité haute et très élevée) : halo lumineux, étalonnage des couleurs, vignettage et anti-crénelage, dans la visite comme dans la ville.
+- **Interface de gestion** : icônes vectorielles homogènes dans le menu, indicateurs de l’en-tête avec icônes et jauges circulaires (réputation, intégrité), bannière « Mon établissement » en tête du tableau de bord avec jauges (réputation, discipline, bâtiments, cours assurés) et une photo 3D de votre propre campus, prise automatiquement en vue directeur.
+
 ## Nouveautés de la version 38 : une circulation qui ne se traverse plus
 - **Priorité aux carrefours** : un véhicule attend que celui de la route croisée, déjà engagé ou arrivé avant lui, soit passé ; fini les taxis qui traversent les minibus.
 - **Distances de sécurité réelles** : chacun s’arrête derrière le véhicule de devant selon la longueur des deux (une moto ne s’encastre plus dans l’arrière d’une voiture), avec plus de marge quand on roule vite.
@@ -85,7 +90,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 20 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 21 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
