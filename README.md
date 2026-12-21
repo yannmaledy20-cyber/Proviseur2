@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 40 : des visages uniques et des photos en 3D réaliste
+- **Un visage pour chacun** : chaque élève et chaque enseignant a sa propre forme de visage (mâchoire, nez, lèvres, menton, pommettes, front, oreilles, sourcils), son teint, sa coiffure ; certains portent des lunettes (enseignants et désormais aussi des élèves). Le visage est le même partout : visite, ville, cérémonies, portraits.
+- **Photos de classe en 3D** : la classe pose dans la cour devant le lycée (premier rang assis sur un banc, les autres debout sur des gradins), avec le professeur principal, le censeur, la banderole et les drapeaux, puis la photo est tirée sur papier avec sa légende.
+- **Portraits en 3D** : la fiche de chaque élève et l’avatar du censeur sont de vraies photos d’identité prises en 3D.
+- **Illustrations des événements en 3D** : récréation, fête, défilé, examen, réunion, sport, finances, cérémonie officielle, incident, pluie, jardin scolaire, radio sont désormais des prises de vue 3D avec les personnages du jeu.
+- **Aperçu de la tenue en 3D** dans l’onglet Tenue (un garçon et une fille portent l’uniforme choisi).
+- **Cérémonies 3D réalistes** (levée des couleurs, tableau d’honneur, examens, défilé…) avec les personnages réalistes, le ciel HDR et le rendu cinématographique.
+- Les émojis des boutons de l’en-tête sont remplacés par du texte.
+
 ## Nouveautés de la version 39 : vue directeur en 3D, rendu cinématographique, interface de jeu de gestion
 - **Vue directeur 3D** (bouton « Vue directeur 3D » de l’en-tête, bouton de la visite ou touche V) : tout le campus vu d’en haut, caméra libre (glisser pour tourner, clic droit ou Maj pour déplacer, molette pour zoomer, ZQSD), toits retirés pour voir les élèves assis en classe et la cour animée. Survolez une salle pour la nommer, cliquez pour ouvrir sa fiche (classe, effectif, moyenne, personnes présentes) avec « Y aller à pied » et « Gérer », qui ouvre directement l’onglet concerné. Barre d’état du lycée en haut de l’écran.
 - **Rendu cinématographique** avec les graphismes réalistes (qualité haute et très élevée) : halo lumineux, étalonnage des couleurs, vignettage et anti-crénelage, dans la visite comme dans la ville.
@@ -90,7 +99,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 21 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 22 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
