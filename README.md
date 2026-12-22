@@ -2,6 +2,12 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 41 : nouvelle identité visuelle « Prestige »
+- **Interface entièrement redessinée** : bleu nuit, or et ivoire ; titres en Playfair Display, textes en Manrope, chiffres en JetBrains Mono ; panneaux encadrés d’un filet d’or, boutons dorés avec reflet lumineux, onglets latéraux à liseré doré, tableaux et fenêtres repensés, thème clair « ivoire » assorti, et les palettes de couleurs deviennent des teintes de métal (or, saphir, émeraude, améthyste, corail, platine, champagne, ambre).
+- **Menu d’accueil** : titre « PROVISEUR » à la feuille d’or animée, poussière d’or en suspension, fond nuit et or puis le bureau 3D qui apparaît en fondu (plus de dessin).
+- **Animations** : les cartes entrent en scène à chaque changement d’onglet, les chiffres de l’en-tête défilent jusqu’à leur nouvelle valeur, les fenêtres s’ouvrent en douceur.
+- **Bannière « Mon établissement »** : gravure à l’or de la façade en attendant la photo 3D du campus.
+
 ## Nouveautés de la version 40 : des visages uniques et des photos en 3D réaliste
 - **Un visage pour chacun** : chaque élève et chaque enseignant a sa propre forme de visage (mâchoire, nez, lèvres, menton, pommettes, front, oreilles, sourcils), son teint, sa coiffure ; certains portent des lunettes (enseignants et désormais aussi des élèves). Le visage est le même partout : visite, ville, cérémonies, portraits.
 - **Photos de classe en 3D** : la classe pose dans la cour devant le lycée (premier rang assis sur un banc, les autres debout sur des gradins), avec le professeur principal, le censeur, la banderole et les drapeaux, puis la photo est tirée sur papier avec sa légende.
@@ -99,7 +105,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 22 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 23 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
