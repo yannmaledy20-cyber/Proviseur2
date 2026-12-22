@@ -2,6 +2,16 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 43 : la vie de classe et les semaines d’évaluation
+- **Des classes vivantes** : pendant que l’enseignant écrit au tableau, les élèves recopient la leçon dans leur cahier, tête baissée, puis relèvent les yeux vers le tableau. Pendant les explications, un élève lève la main et l’enseignant se tourne vers lui pour répondre. Chaque table porte un cahier ouvert et un stylo.
+- **Semaines d’évaluation** (1re à 6e séquence) : les salles passent en composition. Le tableau affiche l’épreuve, la durée et les consignes ; les sujets attendent sur le bureau.
+- **Distribution des épreuves** : demandez au surveillant adjoint de distribuer les sujets avant le début (il entre dans la salle et pose sujet et copie sur chaque table), ou laissez l’enseignant le faire. Sans surveillant recruté, l’enseignant s’en charge.
+- **Voir composer les candidats** : têtes penchées sur la copie, mains qui écrivent, un candidat qui lève la main pour une question et l’enseignant qui se déplace jusqu’à lui, rondes entre les rangées (un enseignant peu motivé reste à son bureau).
+- **Fraudes** : certains candidats regardent la copie du voisin dès que le surveillant s’éloigne ou tourne le dos. Passez entre les rangées : approchez-vous et appuyez sur E pour le prendre sur le fait, puis choisissez la sanction. La copie est annulée (0/20 dans la matière à la séquence) et la fraude est inscrite au journal.
+- **Écrans de surveillance** : surveillez jusqu’à quatre salles à la fois, comme depuis votre bureau. Repérez un mouvement suspect (cadre rouge), faites intervenir le surveillant de la salle, agrandissez une caméra, lancez la distribution partout, ou rendez-vous dans la salle.
+- **Votre présence compte** : une minute de surveillance en personne ou sur les écrans pendant une composition renforce la discipline et rassure les parents.
+- **Salles mieux équipées** : tubes néon au plafond, drapeau du Cameroun près du tableau, armoire, panneau d’affichage avec les travaux des élèves, poubelle, livres et craies sur le bureau du professeur.
+
 ## Nouveautés de la version 42 : 36 vrais personnages, chacun avec son visage et son âge
 - **Distribution réaliste générée avec MakeHuman** (ressources CC0) : 24 élèves de 11 à 20 ans (12 de collège, 12 de lycée) et 12 enseignants de 27 à 58 ans. Chacun a un visage tiré au hasard, sa coiffure, sa corpulence, sa taille et, pour certains, des lunettes.
 - **Des enfants qui ont l’air d’enfants** : un élève de 6e mesure environ 1,40 m et reste fin ; les lycéens grandissent jusqu’à 1,65–1,80 m ; les adultes ont une stature d’adulte. Les élèves assis aux tables gardent leur vraie taille.
@@ -114,7 +124,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 24 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 25 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
