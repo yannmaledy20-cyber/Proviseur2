@@ -4714,7 +4714,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 46';
+const VERSION_JEU='Version 47';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -5140,7 +5140,7 @@ function renderDefiForm(m){
 const SAL_BASE={public:385000,prive:560000};
 const TRAINS={modeste:['Modeste',110000,-1],confort:['Confortable',230000,2],luxe:['Grand train',480000,4]};
 const CATALOGUE={
- voiture:[{k:'moto',n:'Moto Yamaha 125',p:900000,ent:15000,pres:1,c:'#dc2626'},{k:'corolla',n:'Toyota Corolla d’occasion',p:3500000,ent:45000,pres:2,c:'#e5e7eb'},{k:'rav4',n:'Toyota RAV4',p:9500000,ent:70000,pres:4,c:'#1d4ed8'},{k:'tucson',n:'Hyundai Tucson neuf',p:15000000,ent:85000,pres:5,c:'#6b7280'},{k:'classec',n:'Mercedes Classe C',p:26000000,ent:140000,pres:7,c:'#111827'},{k:'v8',n:'Toyota Land Cruiser V8',p:46000000,ent:220000,pres:9,c:'#f8fafc'}],
+ voiture:[{k:'moto',n:'Moto Yamaha 125',p:900000,ent:15000,pres:1,c:'#dc2626'},{k:'corolla',n:'Toyota Corolla d’occasion',p:3500000,ent:45000,pres:2,c:'#e5e7eb'},{k:'rav4',n:'Toyota RAV4',p:9500000,ent:70000,pres:4,c:'#1d4ed8'},{k:'tucson',n:'Hyundai Tucson neuf',p:15000000,ent:85000,pres:5,c:'#6b7280'},{k:'classec',n:'Mercedes Classe E',p:26000000,ent:140000,pres:7,c:'#111827'},{k:'v8',n:'Toyota Land Cruiser V8',p:46000000,ent:220000,pres:9,c:'#f8fafc'}],
  maison:[{k:'appart',n:'Appartement 2 chambres',p:12000000,ent:25000,pres:2,bon:3},{k:'duplex',n:'Duplex en quartier résidentiel',p:35000000,ent:60000,pres:5,bon:6},{k:'villa',n:'Villa avec jardin et piscine',p:75000000,ent:120000,pres:9,bon:10}],
  objet:[{k:'phone',n:'Smartphone dernier cri',p:350000,bon:4,pres:1},{k:'tv',n:'Télévision 65 pouces',p:550000,bon:5},{k:'pc',n:'Ordinateur portable (+1 point d’action par semaine)',p:450000,bon:2},{k:'costume',n:'Costume sur mesure en pagne',p:180000,bon:3,pres:1},{k:'groupe',n:'Groupe électrogène pour la maison',p:650000,bon:4},{k:'clim',n:'Climatiseur',p:400000,bon:4}],
  loisir:[{k:'resto',n:'Dîner au restaurant',p:35000,bon:6},{k:'match',n:'Match des Lions Indomptables au stade',p:25000,bon:7},{k:'concert',n:'Concert de makossa',p:20000,bon:6},{k:'spa',n:'Journée détente et massage',p:60000,bon:8},{k:'village',n:'Visite à la famille au village',p:90000,bon:10},{k:'kribi',n:'Week-end à la plage de Kribi',p:280000,bon:15}]
@@ -9163,7 +9163,7 @@ function voit46Peint(T,src,coul){const K=src.uuid+'|'+coul;if(VOIT46.peints[K])r
 function voit46Appliquer(T,g){
  const U=g&&g.userData&&g.userData.v36;if(!U||U.v46)return false;const I=U.info||{};const perso=!!U.perso;
  let racine=g;while(racine.parent&&!racine.parent.isScene)racine=racine.parent;
- const k=perso?VOIT46.parCle[racine.userData.k||g.userData.k||'']:VOIT46.parType[I.type];const src=k&&VOIT46.prets[k];
+ let k=perso?VOIT46.parCle[racine.userData.k||g.userData.k||'']:VOIT46.parType[I.type];if(Array.isArray(k))k=k[Math.floor(Math.random()*k.length)];const src=k&&VOIT46.prets[k];
  if(!src){U.v46='aucun';return false;}
  /* couleur de la carrosserie procédurale */
  let coul=null;const rev=new Map();for(const K in V36.mats)if(K.startsWith('peint|'))rev.set(V36.mats[K],K.slice(6));
@@ -9174,7 +9174,8 @@ function voit46Appliquer(T,g){
  const corps=src.getObjectByName('CAISSE');if(!corps){U.v46='aucun';return false;}
  const c=corps.clone();c.traverse(m=>{if(m.isMesh)prep(m);});U.caisse.add(c);
  const roues=['ROUE_AVG','ROUE_AVD','ROUE_ARG','ROUE_ARD'].map(n=>src.getObjectByName(n)).filter(Boolean);
- for(const r of roues){const w=r.clone();w.traverse(m=>{if(m.isMesh)prep(m);});
+ const srcR=(VOIT46.rouesDe&&VOIT46.prets[VOIT46.rouesDe[k]])||src;
+ for(const r of roues){const w=(srcR.getObjectByName(r.name)||r).clone();w.traverse(m=>{if(m.isMesh)prep(m);});
   const av=r.position.z>0,gauche=r.position.x>0;
   const R1=perso&&(U.roues||[]).find(o=>!!o.av===av&&(o.st.position.x>0)===gauche);
   if(R1){R1.st.position.set(r.position.x,r.position.y,r.position.z);w.position.set(0,0,0);w.quaternion.copy(r.quaternion);R1.sp.add(w);}
@@ -9190,6 +9191,12 @@ async function voitures46(c){const T=THREE,ren=c.renderer;try{await realBase(T,r
  /* véhicules créés plus tard (achat chez le concessionnaire, nouvelle circulation) */
  let t=0;(c.anims||VL.anims).push((tt,dt)=>{t+=dt||0;if(t<1.5)return;t=0;if(VL&&!VL.stop)tout();});}
 {const _rv46=realVille;realVille=async function(c){const r=await _rv46.apply(this,arguments);try{if(VL&&VL.realOk)await voitures46(c);}catch(e){console.warn('voitures V46',e);}return r;};}
+
+/* ================= V47 : Toyota Camry 40 et Mercedes Classe E (W212) ================= */
+Object.assign(VOIT46.fich,{camry:'camry_40',w212:'mercedes_w212'});
+VOIT46.parType.berline=['corolla','camry','camry'];VOIT46.parType.taxi=['corolla','corolla','camry'];VOIT46.parType.luxe='w212';
+VOIT46.parCle.classec='w212';
+VOIT46.rouesDe={w212:'corolla'};
 
 /* ================= Actions ================= */
 const A={

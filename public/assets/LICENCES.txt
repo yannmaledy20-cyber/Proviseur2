@@ -44,5 +44,13 @@ Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Cre
     https://sketchfab.com/3d-models/2014-toyota-corolla-e180-eu-with-interior-36f95efb0585464cae43a25a3b3392e8
   - « 2015 Hyundai Tucson » par razor24,
     https://sketchfab.com/3d-models/2015-hyundai-tucson-7674a3bd168a451daf73fc0a33d39589
-  Les noms et logos Toyota et Hyundai sont des marques de leurs propriétaires ; la licence CC BY couvre le
+  - « Toyota Camry 40 » par Ford mondeo (tnikita),
+    https://sketchfab.com/3d-models/toyota-camry-40-560c174d073f4a10bb153ded41ada8c9
+  - « Mersedes-Benz E-class w212 » par Black Snow (BlackSnow02),
+    https://sketchfab.com/3d-models/mersedes-benz-e-class-w212-820387a848a8449eb6565ff35e74388a
+    (roues remplacées par celles de la Corolla)
+  Réserve (version 47) : ces deux derniers modèles sont publiés sous CC BY sur Sketchfab, mais leurs noms de
+  matériaux suggèrent une origine SketchUp 3D Warehouse ; leur licence n'a pas pu être confirmée auprès
+  d'un auteur d'origine. Ils sont utilisés à la demande du propriétaire du jeu pendant la phase de test.
+  Les noms et logos Toyota, Hyundai et Mercedes-Benz sont des marques de leurs propriétaires ; la licence CC BY couvre le
   modèle 3D, pas les marques. Une diffusion commerciale demanderait de retirer les logos.

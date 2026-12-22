@@ -2,6 +2,11 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 47 : Toyota Camry et Mercedes Classe E
+- **Toyota Camry 40** dans la circulation : elle partage les rues avec la Corolla, en berline comme en taxi jaune.
+- **Mercedes Classe E (W212)** : les berlines de luxe de la ville et la Mercedes du proviseur deviennent un vrai modèle, avec habitacle (tableau de bord, compteurs, étoile sur le capot). Dans la boutique, la « Mercedes Classe C » s’appelle désormais « Mercedes Classe E » (même prix, les véhicules déjà achetés sont conservés).
+- Licences et réserves détaillées dans `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 46 : de vraies voitures dans la ville
 - **Vrais modèles 3D** (graphismes réalistes) : les berlines et les taxis jaunes de la ville sont des **Toyota Corolla E180**, les SUV des **Hyundai Tucson 2015**, modélisés fidèlement (phares, calandre, rétroviseurs, jantes, feux arrière), repeints aux couleurs de la circulation.
 - **La voiture du proviseur** : si vous possédez la Toyota Corolla ou le Hyundai Tucson, vous conduisez le vrai modèle. La Corolla a son **habitacle complet** en vue intérieure (tableau de bord, compteurs, volant, rétroviseur, sièges) ; les roues tournent et braquent.
@@ -149,7 +154,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 28 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 29 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
