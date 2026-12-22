@@ -4714,7 +4714,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 45';
+const VERSION_JEU='Version 46';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -9150,6 +9150,46 @@ function son45(c){const SV=V3&&V3.son;if(!SV||!SV._ctx||typeof fetch!=='function
   tParle-=DT;if(sal&&!ex&&prof&&!ecrit&&tParle<0&&!coupe){const d=Math.hypot(prof.position.x-pos.x,prof.position.z-pos.z);dire(sal,1.15-d/9);tParle=5+Math.random()*7;}
   if((!sal||ex||coupe)&&TTS&&parle){try{TTS.cancel();}catch(e){}parle=false;}});}
 {const _d45c=directeurV39;directeurV39=function(c){const r=_d45c.apply(this,arguments);try{son45(c);}catch(e){console.warn('sons',e);}return r;};}
+
+/* ================= V46 : vraies voitures (modèles 3D sous licence CC BY, voir assets/LICENCES.txt) ================= */
+/* La circulation et la voiture du proviseur reçoivent la carrosserie d'un vrai modèle quand les graphismes réalistes sont actifs.
+   Les modèles sans licence vérifiable ne sont pas utilisés : les autres véhicules gardent leur modèle procédural. */
+const VOIT46={fich:{corolla:'corolla_e180',tucson:'tucson_2015'},
+ parType:{berline:'corolla',taxi:'corolla',suv:'tucson'},
+ parCle:{corolla:'corolla',tucson:'tucson'},
+ cache:{},prets:{},peints:{}};
+function voit46Charger(T,k){return VOIT46.cache[k]||(VOIT46.cache[k]=new Promise((ok,ko)=>new T.GLTFLoader().load('assets/cars46/'+VOIT46.fich[k]+'.glb',g=>ok(g.scene),undefined,ko)));}
+function voit46Peint(T,src,coul){const K=src.uuid+'|'+coul;if(VOIT46.peints[K])return VOIT46.peints[K];const m=src.clone();m.color=new T.Color(coul);if(V36.lin)m.color.convertSRGBToLinear();m.metalness=.45;m.roughness=.32;m.envMapIntensity=1.1;return VOIT46.peints[K]=m;}
+function voit46Appliquer(T,g){
+ const U=g&&g.userData&&g.userData.v36;if(!U||U.v46)return false;const I=U.info||{};const perso=!!U.perso;
+ let racine=g;while(racine.parent&&!racine.parent.isScene)racine=racine.parent;
+ const k=perso?VOIT46.parCle[racine.userData.k||g.userData.k||'']:VOIT46.parType[I.type];const src=k&&VOIT46.prets[k];
+ if(!src){U.v46='aucun';return false;}
+ /* couleur de la carrosserie procédurale */
+ let coul=null;const rev=new Map();for(const K in V36.mats)if(K.startsWith('peint|'))rev.set(V36.mats[K],K.slice(6));
+ const garder=new Set([...(U.mains||[])]);if(U.desodo)U.desodo.traverse(m=>garder.add(m));
+ g.traverse(m=>{if(!m.isMesh)return;if(!coul&&rev.has(m.material))coul=rev.get(m.material);if(!garder.has(m))m.visible=false;});
+ coul=coul||(I.type==='taxi'?'#f5c518':'#c0c4ca');
+ const prep=m=>{m.castShadow=true;m.receiveShadow=true;m.userData.dyn=true;m.userData.v46=true;if(m.material&&m.material.name==='PEINT')m.material=voit46Peint(T,m.material,coul);if(m.material&&m.material.transparent)m.castShadow=false;};
+ const corps=src.getObjectByName('CAISSE');if(!corps){U.v46='aucun';return false;}
+ const c=corps.clone();c.traverse(m=>{if(m.isMesh)prep(m);});U.caisse.add(c);
+ const roues=['ROUE_AVG','ROUE_AVD','ROUE_ARG','ROUE_ARD'].map(n=>src.getObjectByName(n)).filter(Boolean);
+ for(const r of roues){const w=r.clone();w.traverse(m=>{if(m.isMesh)prep(m);});
+  const av=r.position.z>0,gauche=r.position.x>0;
+  const R1=perso&&(U.roues||[]).find(o=>!!o.av===av&&(o.st.position.x>0)===gauche);
+  if(R1){R1.st.position.set(r.position.x,r.position.y,r.position.z);w.position.set(0,0,0);w.quaternion.copy(r.quaternion);R1.sp.add(w);}
+  else{w.position.copy(r.position);U.caisse.add(w);}}
+ /* taxi : enseigne lumineuse sur le toit, comme les taxis jaunes de Douala */
+ if(I.type==='taxi'){const bb=new T.Box3().setFromObject(c);const e=new T.Mesh(new T.BoxGeometry(.55,.17,.24),new T.MeshStandardMaterial({color:0x111827,roughness:.5,emissive:0x332200,emissiveIntensity:.4}));e.position.set(0,bb.max.y-g.position.y+.08,-.25);e.userData.dyn=true;U.caisse.add(e);}
+ U.v46=k;return true;}
+async function voitures46(c){const T=THREE,ren=c.renderer;try{await realBase(T,ren);}catch(e){return;}if(!T.GLTFLoader||!VL||VL.stop||VL.renderer!==ren)return;
+ await Promise.all(Object.keys(VOIT46.fich).map(async k=>{try{VOIT46.prets[k]=await voit46Charger(T,k);}catch(e){console.warn('voitures V46',k,e);}}));
+ if(!VL||VL.stop||VL.renderer!==ren)return;
+ const tout=()=>{let n=0;c.scene.traverse(o=>{if(o.userData&&o.userData.v36&&o.userData.v36.racine===o&&!o.userData.v36.v46){if(voit46Appliquer(T,o))n++;}});if(n)ren.shadowMap.needsUpdate=true;return n;};
+ const n=tout();VL.voit46=n;
+ /* véhicules créés plus tard (achat chez le concessionnaire, nouvelle circulation) */
+ let t=0;(c.anims||VL.anims).push((tt,dt)=>{t+=dt||0;if(t<1.5)return;t=0;if(VL&&!VL.stop)tout();});}
+{const _rv46=realVille;realVille=async function(c){const r=await _rv46.apply(this,arguments);try{if(VL&&VL.realOk)await voitures46(c);}catch(e){console.warn('voitures V46',e);}return r;};}
 
 /* ================= Actions ================= */
 const A={
