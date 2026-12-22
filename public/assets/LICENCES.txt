@@ -23,3 +23,16 @@ Distribution de personnages (mh42/, version 42) : générée avec MakeHuman / MP
   Licences vérifiées sur les pages officielles des packs (static.makehumancommunity.org/assets/assetpacks) :
   toutes les ressources utilisées y sont indiquées CC0 (la mention AGPL3 présente dans certains fichiers
   .mhclo est l'en-tête par défaut de l'ancien exportateur MakeClothes).
+
+Mobilier des salles spécialisées (mod45/, version 45) : Poly Haven, https://polyhaven.com — licence CC0
+  (domaine public). Modèles : SchoolChair_01, metal_office_desk, wall_clock, chemistry_set, bunsen_burner,
+  vintage_microscope, metal_stool_01, steel_frame_shelves_01, classic_laptop, projector_screen.
+  Réempaquetés en GLB avec des textures réduites à 512 px. Étagères, livres, paillasses, verrerie,
+  ordinateurs, écrans, affiches et tableau périodique sont générés par le code du jeu.
+
+Ambiance sonore (sons45/, version 45) : BigSoundBank (Joseph Sardin), https://bigsoundbank.com — licence
+  CC0 (domaine public). Enregistrements : School Playground Football (#1072), Recreation Kindergarten #1
+  (#2740), Small Restaurant Conversations (#3542), Pencil #1 (#0221), Pencil #4 (#3235), Pages that turn #2
+  (#1413), Chalk on Blackboard (#0541), Evening Birds (#1859), Man cough #1 (#0488), Chair (#0666).
+  Extraits découpés en boucles avec fondus (MP3 64 kb/s). La voix de l'enseignant est produite par la
+  synthèse vocale du navigateur (aucun fichier audio distribué).

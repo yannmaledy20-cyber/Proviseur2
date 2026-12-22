@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 45 : bâtiment administratif, salles spécialisées et ambiance sonore
+- **Bâtiment administratif refait** : grand toit à quatre pans en bac acier peint, faîtages et arêtiers, débord avec sous-face, gouttières et descentes d’eau ; façade à pilastres en béton, brise-soleil en lames d’aluminium devant les bureaux de l’étage, jardinières de part et d’autre de l’entrée.
+- **Toits des bâtiments à étages** (plan libre) : toiture en tôle plus pentue, enfin visible depuis la cour, qui couvre aussi la galerie.
+- **Bibliothèque** : rayonnages pleins de livres (près de 2 000 volumes aux dos colorés), tables de lecture en bois clair et chaises d’écolier, banque de prêt, fichier, globe terrestre, horloge et affiches « SILENCE » et « Lire, c’est grandir ».
+- **Laboratoire** : paillasses à plan noir avec éviers, robinets et arrivées de gaz, tabourets métalliques, microscopes, becs Bunsen, verrerie avec liquides colorés, étagère de réactifs, hotte aspirante, extincteur, trousse de secours, blouses, tableau périodique et TP « réactions acido-basiques » au tableau.
+- **Salle informatique** : 18 postes (écran allumé sur un traitement de texte, un tableur ou du code, clavier, souris, unité centrale), fauteuils de bureau, bureau du professeur avec ordinateur portable, vidéoprojecteur au plafond et cours « Initiation au tableur » projeté, climatiseur, baie réseau aux voyants clignotants.
+- **Vraie ambiance sonore** (enregistrements CC0) : dans la cour, les élèves qui bavardent et les oiseaux, étouffés dès qu’on entre dans un bâtiment ; en classe, le murmure des élèves, la craie quand l’enseignant écrit au tableau et sa voix quand il explique la leçon de sa matière (synthèse vocale du navigateur, en français ou en anglais selon la section) ; pendant les évaluations, les stylos qui écrivent, les pages qu’on tourne, une toux, une chaise qui racle, sans bavardages. Le bouton « Son : oui/non » coupe tout.
+- Mobilier issu de Poly Haven (CC0) et sons de BigSoundBank (CC0), détaillés dans `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 44 : des bâtiments dignes d’un vrai lycée
 - **Toits en tôle à deux pans** au-dessus de chaque rangée de salles : tôle ondulée avec ses traces de rouille, faîtière, bandeaux et rives peints aux couleurs de l’établissement, gouttière et descentes d’eau, pignons fermés. Les salles voisines forment désormais un seul bâtiment continu.
 - **Vérandas couvertes** devant les salles : dalle en béton, poteaux peints avec soubassement, poutre, caniveau, et murets en claustras aux extrémités.
@@ -133,7 +142,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 26 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 27 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
