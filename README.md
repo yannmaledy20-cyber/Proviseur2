@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 42 : 36 vrais personnages, chacun avec son visage et son âge
+- **Distribution réaliste générée avec MakeHuman** (ressources CC0) : 24 élèves de 11 à 20 ans (12 de collège, 12 de lycée) et 12 enseignants de 27 à 58 ans. Chacun a un visage tiré au hasard, sa coiffure, sa corpulence, sa taille et, pour certains, des lunettes.
+- **Des enfants qui ont l’air d’enfants** : un élève de 6e mesure environ 1,40 m et reste fin ; les lycéens grandissent jusqu’à 1,65–1,80 m ; les adultes ont une stature d’adulte. Les élèves assis aux tables gardent leur vraie taille.
+- **Des tenues soignées et camerounaises** : polo et pantalon pour les garçons, polo et jupe (longue ou à volants) pour les filles, teints aux couleurs d’uniforme de l’établissement ; costumes, tailleurs, chemisiers et polos de couleur pour les enseignants. Cheveux courts ou rasés pour les garçons et les hommes, tresses, chignons, afro et carrés pour les filles et les femmes ; cheveux gris chez les plus âgés.
+- **Un élève garde son visage partout** : le même personnage apparaît dans la visite 3D, sur sa photo d’identité, sur la photo de classe et dans les cérémonies. Un élève qui a des soucis de vue porte des lunettes.
+- **Animations reprises** : marche, course, attente, conversation, position assise et conduite sont reciblées automatiquement sur chaque morphologie.
+- **Téléchargement allégé** : maillages simplifiés (visage préservé), géométrie quantifiée et textures partagées (≈ 27 Mo en tout pour les 36 personnages, dans `public/assets/mh42/`). Ces ressources sont désormais conservées en cache d’une version du jeu à l’autre : elles ne se retéléchargent que si elles changent. Si elles manquent, la visite reprend les personnages de la version 31.
+- Licences et outils de génération détaillés dans `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 41 : nouvelle identité visuelle « Prestige »
 - **Interface entièrement redessinée** : bleu nuit, or et ivoire ; titres en Playfair Display, textes en Manrope, chiffres en JetBrains Mono ; panneaux encadrés d’un filet d’or, boutons dorés avec reflet lumineux, onglets latéraux à liseré doré, tableaux et fenêtres repensés, thème clair « ivoire » assorti, et les palettes de couleurs deviennent des teintes de métal (or, saphir, émeraude, améthyste, corail, platine, champagne, ambre).
 - **Menu d’accueil** : titre « PROVISEUR » à la feuille d’or animée, poussière d’or en suspension, fond nuit et or puis le bureau 3D qui apparaît en fondu (plus de dessin).
@@ -105,7 +114,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 23 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 24 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
