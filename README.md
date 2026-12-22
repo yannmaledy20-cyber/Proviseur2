@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 44 : des bâtiments dignes d’un vrai lycée
+- **Toits en tôle à deux pans** au-dessus de chaque rangée de salles : tôle ondulée avec ses traces de rouille, faîtière, bandeaux et rives peints aux couleurs de l’établissement, gouttière et descentes d’eau, pignons fermés. Les salles voisines forment désormais un seul bâtiment continu.
+- **Vérandas couvertes** devant les salles : dalle en béton, poteaux peints avec soubassement, poutre, caniveau, et murets en claustras aux extrémités.
+- **Vraies fenêtres** : persiennes de verre (naco) dans un cadre, appui en béton et grille de sécurité à l’extérieur, visibles aussi depuis l’intérieur des classes.
+- **Portes métalliques à deux battants**, ouvertes contre la façade, avec encadrement.
+- **Enseignes peintes** sous la véranda (« SALLE 2 · 4e M1 », « BUREAU DU CENSEUR »…) à la place des panneaux flottants.
+- Les bâtiments à étages du plan libre reçoivent aussi fenêtres et portes à chaque niveau. En vue directeur, les toits s’effacent toujours pour montrer l’intérieur des salles.
+- Le panneau d’affichage des classes est déplacé sur le mur latéral : il ne masque plus la porte.
+
 ## Nouveautés de la version 43 : la vie de classe et les semaines d’évaluation
 - **Des classes vivantes** : pendant que l’enseignant écrit au tableau, les élèves recopient la leçon dans leur cahier, tête baissée, puis relèvent les yeux vers le tableau. Pendant les explications, un élève lève la main et l’enseignant se tourne vers lui pour répondre. Chaque table porte un cahier ouvert et un stylo.
 - **Semaines d’évaluation** (1re à 6e séquence) : les salles passent en composition. Le tableau affiche l’épreuve, la durée et les consignes ; les sujets attendent sur le bureau.
@@ -124,7 +133,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 25 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 26 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
