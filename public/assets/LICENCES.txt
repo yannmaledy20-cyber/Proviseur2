@@ -101,3 +101,12 @@ Voix des enseignants (voix50/, version 50) : enregistrements LibriVox (https://l
   - « Foundations of Geometry » (David Hilbert), https://archive.org/details/foundations_of_geometry_2112_librivox : 01 - The elements of geometry and the five groups of axioms ; 02 - Group I: Axioms of connection
   - « Botany, The Story of Plant Life » (Julia McNair Wright), https://archive.org/details/botany_2403_librivox : 01 - CHAPTER I: THE STORY OF THE ROOT -JANUARY
   - « History of England In Words of One Syllable » (Helen W. Pierson), https://archive.org/details/historyofengland_2002_librivox : 01. En-gland in the Old Times ; 04. The Six Boy Kings
+
+Hall d'accueil, amphithéâtre et escaliers (version 51) :
+  Textures (tex51/) : Poly Haven (https://polyhaven.com), licence CC0 (domaine public), réduites à 512 px.
+  marble_01 (marbreC), marble_tiles (marbre), herringbone_parquet (parquet), velour_velvet (velours),
+  wood_plank_wall (lambris), terrazzo_tiles (terrazzo).
+  Modèles (mod51/) : Poly Haven, licence CC0 (domaine public), maillages allégés et textures réduites :
+  sofa_03, mid_century_lounge_chair, modern_coffee_table_01, Chandelier_02, wall_clock.
+  Le hall réutilise aussi des modèles de mod48/ (version 48, Poly Haven CC0).
+  Drapeau du Cameroun dessiné par le jeu (emblème national, domaine public).
