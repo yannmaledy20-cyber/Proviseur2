@@ -138,3 +138,14 @@ Secrétariat, intendance et cantine (version 53) :
   large_floor_tiles_02 (sols).
   Réutilisés : wall_clock (mod51/) et potted_plant_01 (mod50/), Poly Haven CC0. Écrans des logiciels, plats, menus,
   affiches, panneaux et drapeau du Cameroun dessinés par le jeu.
+
+Entrée de l'établissement (version 54) :
+  Textures (tex54/) : Poly Haven (https://polyhaven.com), licence CC0 (domaine public), réduites à 512 px :
+  stacked_stone_wall (pierre des tours et des piliers), interlocking_concrete_pavers (pavés du parvis),
+  red_brick_pavers (allée en pavés rouges), white_plaster_rough_01 (enduit du poste de garde), granite_tile (granit).
+  Modèles (mod54/) : Poly Haven, licence CC0 (domaine public), maillages allégés et textures réduites :
+  large_iron_gate (battants du portail), Lantern_01 (lanternes des piliers), security_camera_01 (caméra de surveillance),
+  security_light (projecteur), planter_box_02 (jardinières), potted_plant_04 (plante du poste de garde).
+  Voiture du joueur au parking : les modèles de cars46/ déjà utilisés en ville (versions 46-47), aux mêmes licences
+  et avec les mêmes réserves (voir plus haut). Armoiries, enseignes, panneaux, drapeaux, bulletin (cachet, signatures,
+  photo, graphiques) et bruit de moteur dessinés ou synthétisés par le jeu.
