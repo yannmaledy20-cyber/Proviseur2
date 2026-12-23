@@ -2,6 +2,9 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 55 : vraie photo 3D sur les bulletins
+- Sur le bulletin de notes, la photo d’identité de l’élève est maintenant **sa vraie photo 3D** : le même personnage que dans la visite du lycée et sur sa fiche (visage, coiffure, uniforme du lycée), prise en studio sur fond bleu. Elle s’imprime avec le bulletin. Si l’appareil ne peut pas faire le rendu 3D, le portrait dessiné prend le relais.
+
 ## Nouveautés de la version 54 : entrée monumentale, départ en voiture depuis le parking, bulletins officiels
 - **Entrée de l’établissement entièrement refaite** : deux tours en pierre (texture réaliste) coiffées de granit, avec filets dorés, armoiries du lycée et plaques « Établissement public/privé » et « Heures d’ouverture » ; grand linteau en granit portant en lettres d’or « République du Cameroun · Paix – Travail – Patrie », le nom du lycée et sa devise, avec les armoiries de chaque côté ; côté cour, « BIENVENUE · WELCOME ». Auvent éclairé par des spots à LED, médaillon aux armoiries au sommet. Portail véhicules à deux battants en fer forgé (modèle réaliste) et deux portillons piétons, ouverts vers l’intérieur, entre des piliers en pierre surmontés de lanternes (modèle réaliste). Clôture de façade neuve : soubassement en pierre, chaperon en granit, grille à pointes dorées, piliers à LED.
 - **Poste de garde « Accueil · Sécurité »** avec vitres, comptoir, téléphone, plante et un gardien en uniforme. **Barrière levante** côté campus, qui se lève quand votre voiture approche. Caméra de surveillance et projecteur (modèles réalistes).
@@ -211,7 +214,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 36 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 37 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

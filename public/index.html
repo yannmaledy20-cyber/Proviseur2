@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 54';
+const VERSION_JEU='Version 55';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11262,6 +11262,14 @@ ${annuel}
 <div class="b54-pied"><span>Fait à ${esc(REG().v)}, le ${fins[t]}</span><span>Bulletin n° ${matr}-T${t+1} · Toute rature ou surcharge annule ce bulletin${S.holo54?' · Sécurisé par hologramme':''}</span><span>Il n’est délivré qu’un seul exemplaire du bulletin.</span></div></div>`;
  return form(`Fiche élève · bulletin du ${t+1}${t?'e':'er'} trimestre`,esc(e.nom),corps,'<button class="btn primary" data-act="close-ui">Fermer</button>');}
 {const _rb54=renderBulletin;renderBulletin=function(m){const e=S&&S.eleves&&S.eleves.find(x=>x.id===m.id);if(!e||m.vue==='parcours'||m.vue==='entretien'||m.vue==='copies')return _rb54(m);try{return renderBulletin54(m);}catch(err){console.warn('V54 bulletin',err);return _rb54(m);}};}
+
+/* ================= V55 : vraie photo 3D de l'élève sur le bulletin ================= */
+/* La photo d'identité est prise par le studio 3D de la version 40 (même personnage que dans la visite) ; dessin en secours. */
+photo54=function(e){return`<img class="v40-img b54-ph" data-v40="p|e|${e.id}" alt="Photo de ${esc(e.nom)}" width="96" height="118"><em>${esc(initiales(e.nom))}</em>`;};
+(function(){try{if(typeof document==='undefined'||!document.head||!document.createElement||document.getElementById('b55css'))return;const st=document.createElement('style');st.id='b55css';
+ st.textContent=`.b54-photo .b54-ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%}.b54-photo .v40-pret{filter:saturate(1.04) contrast(1.03)}.b54-photo svg{width:100%;height:100%}
+.b54-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+@media (max-width:780px){.b54-photo .b54-ph{width:100%;height:100%}}`;document.head.appendChild(st);}catch(e){}})();
 
 /* ================= Actions ================= */
 const A={
