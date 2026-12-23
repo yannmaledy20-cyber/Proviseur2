@@ -120,3 +120,21 @@ Latrines, gymnase et parking du personnel (version 52) :
   Le gymnase réutilise aussi des modèles de mod50/ (version 50, Poly Haven CC0).
   Voitures du parking : les modèles de cars46/ déjà utilisés en ville (versions 46-47), aux mêmes licences
   et avec les mêmes réserves (voir plus haut). Marquages, panneaux et drapeau du Cameroun dessinés par le jeu.
+
+Secrétariat, intendance et cantine (version 53) :
+  Modèles Sketchfab (mod53/) sous licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/),
+  maillages allégés et textures réduites pour le web :
+  - ordinateur.glb : « Desktop Computer » par Tytan (@tylerhalterman),
+    https://sketchfab.com/3d-models/desktop-computer-561abc2fc95941609fc7bc6f232895c2
+  - posteBureau.glb : « Office Computer » par sebodeweb (@sebodeweb),
+    https://sketchfab.com/3d-models/office-computer-9403093258264563a89d708b906f1b47
+  - photocopieur.glb : « MFP Office Printer » par Red Fox (@nokillnando),
+    https://sketchfab.com/3d-models/mfp-office-printer-d55f6fca7c3d45c883bbff770672970d
+  Modèles Poly Haven (mod53/), https://polyhaven.com, licence CC0 (domaine public), maillages allégés et textures réduites :
+  ceiling_fan (ventilateurs de la cantine), modern_arm_chair_01 (fauteuils des visiteurs), drawer_cabinet (caissons),
+  propane_tank (bouteilles de gaz), wooden_picnic_table (terrasse), metal_trash_can (poubelle), exterior_aircon_unit (climatiseurs).
+  Textures (tex53/) : Poly Haven, licence CC0 (domaine public), réduites à 512 px : long_white_tiles (faïence),
+  rectangular_facade_tiles (soubassement de la cantine), beige_wall_002 (murs peints), fine_grained_wood (bois des bureaux),
+  large_floor_tiles_02 (sols).
+  Réutilisés : wall_clock (mod51/) et potted_plant_01 (mod50/), Poly Haven CC0. Écrans des logiciels, plats, menus,
+  affiches, panneaux et drapeau du Cameroun dessinés par le jeu.
