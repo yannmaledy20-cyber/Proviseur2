@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 48 : personnages, étages et intérieurs de prestige
+- **Personnages bien posés** (graphismes réalistes) : les adultes en costume ou en tenue longue ne s’enfoncent plus dans le sol, et les personnes assises (enseignants, parents) sont à la bonne hauteur sur leur chaise. Les élèves assis sur une malle ou un banc n’ont plus de chaise fantôme.
+- **Étages habités** : les élèves assis des étages supérieurs sont visibles depuis la cour. Quand le campus compte plus de salles que de classes, les salles libres deviennent des **salles d’étude** (pupitres, tableau, élèves en révision) au lieu de rester vides.
+- **Bureau du proviseur** : sol en marbre, tapis persan, boiseries et papier peint doré, lustre en cristal, rideaux de velours, bureau laqué à filets dorés, fauteuil baroque, fauteuils en cuir pour les visiteurs, console et buste, vitrines à trophées, horloge de parquet, miroir, diplômes encadrés, écran mural avec le tableau de bord du lycée, salon d’accueil, drapeau du Cameroun et climatiseur.
+- **Bureau du censeur** : parquet, tapis, bureau en noyer à pieds dorés, fauteuil de direction, commode et classeurs, tableau d’affichage en liège (règlement, absences, conseil de discipline), suspensions, drapeau.
+- **Internat** : lits superposés métalliques avec pagnes wax et moustiquaires, malles (cantines) colorées, seaux et bassines, casiers numérotés, tables d’étude du soir avec lampes, ventilateurs, règlement affiché.
+- **Infirmerie** : lits médicalisés sous moustiquaire, rideaux de séparation, armoire à pharmacie vitrée garnie, bureau de l’infirmière avec ordinateur et trousse de secours, divan d’examen, fauteuil roulant, pèse-personne, lavabo, coin d’attente avec fontaine à eau, affiches de santé.
+- Mobilier en 3D : 25 modèles Poly Haven sous licence CC0 (domaine public), chargés seulement à l’approche de ces bâtiments ; liste dans `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 47 : Toyota Camry et Mercedes Classe E
 - **Toyota Camry 40** dans la circulation : elle partage les rues avec la Corolla, en berline comme en taxi jaune.
 - **Mercedes Classe E (W212)** : les berlines de luxe de la ville et la Mercedes du proviseur deviennent un vrai modèle, avec habitacle (tableau de bord, compteurs, étoile sur le capot). Dans la boutique, la « Mercedes Classe C » s’appelle désormais « Mercedes Classe E » (même prix, les véhicules déjà achetés sont conservés).
@@ -154,7 +163,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 29 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 30 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

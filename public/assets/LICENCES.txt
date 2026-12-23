@@ -54,3 +54,10 @@ Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Cre
   d'un auteur d'origine. Ils sont utilisés à la demande du propriétaire du jeu pendant la phase de test.
   Les noms et logos Toyota, Hyundai et Mercedes-Benz sont des marques de leurs propriétaires ; la licence CC BY couvre le
   modèle 3D, pas les marques. Une diffusion commerciale demanderait de retirer les logos.
+
+Mobilier des bureaux de direction, de l'internat et de l'infirmerie (mod48/, version 48) : modèles Poly Haven
+  (https://polyhaven.com), licence CC0 (domaine public). Textures réduites et maillages allégés pour le jeu.
+  ArmChair_01, modern_arm_chair_01, Sofa_01, ClassicConsole_01, wooden_display_shelves_01, vintage_grandfather_clock_01,
+  ornate_mirror_01, fancy_picture_frame_01, fancy_picture_frame_02, potted_plant_02, potted_plant_04, marble_bust_01,
+  brass_vase_01, book_encyclopedia_set_01, Chandelier_01, Chandelier_03, coffee_table_round_01, vintage_wooden_drawer_01,
+  drawer_cabinet, dining_chair_02, desk_lamp_arm_01, modern_ceiling_lamp_01, old_bed_frame, wheelchair_01, medical_box.
