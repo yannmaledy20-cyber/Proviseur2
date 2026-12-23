@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 56';
+const VERSION_JEU='Version 57';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -7638,9 +7638,16 @@ const REAL={dispo:null,promesse:null,res:null};
 function realActif(){if(REAL.dispo===false)return false;let v=null;try{v=localStorage.getItem(CLE_REAL);}catch(e){}if(v==='0')return false;if(v==='1')return true;return qualite3D()!=='legere';}
 function basculerReal(){const n=realActif()?'0':'1';try{localStorage.setItem(CLE_REAL,n);}catch(e){}}
 function realSonder(){
- if(REAL.dispo!==null)return Promise.resolve(REAL.dispo);
+ /* V57 : plusieurs essais avec délai, et un échec réseau n'est plus définitif (connexions lentes ou instables) */
+ if(REAL.dispo===true||(REAL.dispo===false&&REAL.statut>0))return Promise.resolve(REAL.dispo);
+ if(REAL.pSonde)return REAL.pSonde;
  if(typeof location==='undefined'||!/^https?:$/.test(location.protocol)||typeof fetch!=='function')return Promise.resolve(REAL.dispo=false);
- return fetch('assets/manifest.json',{cache:'no-cache'}).then(r=>{REAL.statut=r.status;return r.ok?r.json():null;}).then(j=>REAL.dispo=!!(j&&j.v===1)).catch(()=>{REAL.statut=0;return REAL.dispo=false;});
+ const essai=n=>{const ac=typeof AbortController!=='undefined'?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),25000):0;
+  return fetch('assets/manifest.json',ac?{cache:'no-store',signal:ac.signal}:{cache:'no-store'}).then(r=>{clearTimeout(to);REAL.statut=r.status;if(!r.ok)return null;
+    return r.text().then(t=>{try{return JSON.parse(t);}catch(e){REAL.statut=0;throw e;}});})
+   .catch(()=>{clearTimeout(to);REAL.statut=0;return n<4?new Promise(ok=>setTimeout(ok,1200*n)).then(()=>essai(n+1)):null;});};
+ REAL.pSonde=essai(1).then(j=>{REAL.pSonde=null;return REAL.dispo=!!(j&&j.v===1);});
+ return REAL.pSonde;
 }
 function realScript(f){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src='assets/js/'+f;s.onload=ok;s.onerror=()=>ko(new Error(f));document.head.appendChild(s);});}
 /* Texture en niveaux de gris normalisés (pour teinter murs, sols, tôles et vêtements) */
@@ -7703,7 +7710,7 @@ function realCharger(T,renderer){
 /* Bandeau d'état durable (progression, erreur) */
 function realBandeau(ov){let el=ov.querySelector('.v3-real');if(!el){el=document.createElement('div');el.className='v3-real';ov.appendChild(el);}
  return{texte(t,err){el.textContent=t;el.className='v3-real'+(err?' err':'');el.hidden=false;},cacher(){el.hidden=true;}};}
-function realErreur(e){const f=String(e&&e.message||e);return REAL.dispo===false?`Graphismes réalistes indisponibles : le serveur ne fournit pas ${f}. Vérifiez que le dossier public/assets est bien sur GitHub, puis redéployez.`:`Graphismes réalistes : échec du téléchargement de ${f}. Vérifiez la connexion puis rouvrez la visite (bouton Graphismes).`;}
+function realErreur(e){const f=String(e&&e.message||e);return REAL.dispo===false&&!(REAL.statut>0)?'Graphismes réalistes : connexion trop lente ou interrompue. La visite continue en graphismes classiques ; rouvrez-la plus tard (bouton Graphismes) pour réessayer.':REAL.dispo===false?`Graphismes réalistes indisponibles : le serveur ne fournit pas ${f}. Vérifiez que le dossier public/assets est bien sur GitHub, puis redéployez.`:`Graphismes réalistes : échec du téléchargement de ${f}. Vérifiez la connexion puis rouvrez la visite (bouton Graphismes).`;}
 /* ---------- Personnages : préparation, animation, poses, cuisson ---------- */
 /* ---------- V31 : personnages variés (Quaternius Universal Base Characters et Animation Library, CC0) ---------- */
 /* Tenues fabriquées à partir du corps : chemise (col, patte, poche), pantalon (ceinture, pli), jupe plissée, chaussures, chaussettes.
