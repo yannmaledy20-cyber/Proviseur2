@@ -4717,7 +4717,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 48';
+const VERSION_JEU='Version 49';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -9510,6 +9510,81 @@ function interieurs48(c){const P0=V3.pieces48||{};if(!Object.keys(P0).length)ret
   V3.anims.push((t,dt)=>{if(fait)return;t0+=dt||.016;if(t0<.7)return;t0=0;const p=V3.pos;if(!p)return;if(C.some(([x,z])=>Math.hypot(p.x-x,p.z-z)<38)){fait=true;modeles48(c,liste,tmp).catch(e=>console.warn('modèles V48',e));}});}
  if(c.renderer&&c.renderer.shadowMap)c.renderer.shadowMap.needsUpdate=true;}
 {const _d48=directeurV39;directeurV39=function(c){const r=_d48.apply(this,arguments);try{interieurs48(c);}catch(e){console.warn('intérieurs V48',e);}return r;};}
+
+/* ================= V49 : écran d'accueil — une image fixe retravaillée ================= */
+/* Le campus au coucher du soleil (capture du jeu, étalonnée) remplace le bureau animé et la poussière d'or. */
+const V49_FOND={paysage:'assets/accueil/accueil.jpg',portrait:'assets/accueil/accueil_portrait.jpg'};
+const CSS49=`
+html body #ts-bg.v49{background:#1a0f0a!important}
+html body #ts-bg.v49 .ts-svg,html body #ts-bg.v49 canvas{display:none!important}
+.v49-fond{position:absolute;inset:0;overflow:hidden}
+.v49-fond picture,.v49-fond img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v49-fond img{object-fit:cover;object-position:62% 58%}
+html body #ts-bg.v49 .ts-voile{background:
+ radial-gradient(48% 62% at 16% 26%,rgba(30,12,4,.42) 0%,rgba(30,12,4,.16) 55%,rgba(30,12,4,0) 80%),
+ linear-gradient(0deg,rgba(14,7,4,.55) 0%,rgba(14,7,4,.10) 14%,rgba(14,7,4,0) 24%)!important}
+html body #ts-bg.v49::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin rgba(20,8,2,.22)}
+canvas.v41-poussiere{display:none!important}
+.te-anim .te-h1,.te-anim .te-panneau,.te-panneau.te-fade,.te-in{animation-fill-mode:backwards!important}
+/* --- titre --- */
+html body .titre-ecran .te-titre{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+html body .titre-ecran .te-badge{background:rgba(20,10,6,.58);border-color:rgba(255,214,140,.45);color:#ffe2a6;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .titre-ecran .te-h1{filter:drop-shadow(0 3px 0 rgba(90,40,8,.9)) drop-shadow(0 14px 30px rgba(0,0,0,.55));letter-spacing:.05em}
+html body .titre-ecran .te-titre{container-type:inline-size}
+html body .titre-ecran .te-h1{font-size:min(7rem,15.4cqw)!important;white-space:nowrap}
+html body .titre-ecran .te-sous{color:#fff7ea;font-size:clamp(1.02rem,1.6vw,1.28rem);max-width:36ch}
+html body .titre-ecran .te-proverbe{color:#ffd98a;opacity:.95}
+.v49-atouts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none;max-width:560px}
+.v49-atouts li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(20,10,6,.55);border:1px solid rgba(255,214,140,.28);color:#fff4df;font:600 .8rem/1.1 var(--f-body);text-shadow:none}
+.v49-atouts li::before{content:"";width:6px;height:6px;border-radius:50%;background:#f6c453;box-shadow:0 0 10px #f6c453}
+/* --- panneau du menu : verre fumé et or --- */
+html body .titre-ecran .te-panneau{--sheet:#1b130e;--soft:rgba(255,240,220,.06);--line:rgba(255,214,140,.22);--ink:#fbf3e6;--muted:#d9c7ad;--accent:#e9b949;
+ background:linear-gradient(160deg,rgba(38,24,16,.62),rgba(16,10,8,.58))!important;border:1px solid rgba(255,214,140,.30)!important;border-radius:22px!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 16px 36px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,236,200,.12)!important;color:var(--ink);padding:20px!important}
+html body .titre-ecran .te-panneau h2,html body .titre-ecran .te-panneau h3,html body .titre-ecran .te-panneau b{color:#fff3dc}
+html body .titre-ecran .te-continuer{background:linear-gradient(135deg,rgba(255,226,160,.16),rgba(255,255,255,.04))!important;border:1px solid rgba(255,214,140,.38)!important;border-radius:16px!important;color:var(--ink)}
+html body .titre-ecran .te-cont-tete b{font-family:var(--f-display);font-size:1.12rem;color:#fff3dc}
+html body .titre-ecran .te-cont-tete span:not(.te-pastille){color:#e7d3b4!important}
+html body .titre-ecran .te-stats div{background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,214,140,.14);border-radius:10px!important}
+html body .titre-ecran .te-stats span{color:#cdb894!important}
+html body .titre-ecran .te-stats b{color:#fff6e4!important}
+html body .titre-ecran .te-btn{background:rgba(255,244,228,.05)!important;border:1px solid rgba(255,214,140,.18)!important;border-radius:14px!important;color:#fbf3e6!important;padding:13px 18px!important;position:relative;overflow:hidden}
+html body .titre-ecran .te-btn b{color:#fff3dc!important;font-size:1.16rem}
+html body .titre-ecran .te-btn span{color:#d9c7ad!important}
+html body .titre-ecran .te-btn::after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:400 1.6rem/1 var(--f-display);color:rgba(255,214,140,.55);transition:transform .2s,color .2s}
+html body .titre-ecran .te-btn:hover,html body .titre-ecran .te-btn:focus-visible{background:rgba(255,226,160,.12)!important;border-color:rgba(255,214,140,.65)!important;box-shadow:0 10px 26px -12px rgba(233,185,73,.55)!important;transform:translateX(3px)}
+html body .titre-ecran .te-btn:hover::after{transform:translate(4px,-50%);color:#ffd98a}
+html body .titre-ecran .te-btn.primaire{background:linear-gradient(135deg,#ffe08a 0%,#f2b93b 45%,#c98a1c 100%)!important;border-color:#a8701a!important;box-shadow:0 14px 34px -14px rgba(242,185,59,.8),inset 0 1px 0 rgba(255,255,255,.55)!important}
+html body .titre-ecran .te-btn.primaire b{color:#2a1703!important}
+html body .titre-ecran .te-btn.primaire span{color:#4a2c06!important}
+html body .titre-ecran .te-btn.primaire::after{color:rgba(42,23,3,.6)}
+html body .titre-ecran .te-pied{color:#f3e6cf;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+html body .titre-ecran .te-pied p{background:rgba(20,10,6,.6)!important}
+html body .titre-ecran .te-pied b{color:#ffd98a}
+@media (max-width:860px){
+ html body #ts-bg.v49 .ts-voile{background:linear-gradient(180deg,rgba(16,8,6,.55) 0%,rgba(16,8,6,.15) 30%,rgba(16,8,6,.35) 60%,rgba(10,6,6,.85) 100%)!important}
+ .v49-fond img{object-position:50% 50%}
+ .v49-atouts{display:none}}
+`;
+function css49(){if(document.getElementById('css49'))return;const s=document.createElement('style');s.id='css49';s.textContent=CSS49;(document.head||document.documentElement).appendChild(s);}
+/* plus de menu 3D animé ni de poussière d'or */
+menu3DVoulu=function(){return false;};
+poussiereV41=function(){const cv=document.querySelector('canvas.v41-poussiere');if(cv){cv._stop=true;cv.remove();}};
+function fond49(){
+ const bg=document.getElementById('ts-bg');if(!bg||bg.hidden)return;css49();bg.classList.add('v49');bg.classList.remove('m3d');
+ if(bg.querySelector('.v49-fond'))return;
+ const d=document.createElement('div');d.className='v49-fond';
+ d.innerHTML=`<picture><source media="(max-aspect-ratio: 4/5)" srcset="${V49_FOND.portrait}"><img src="${V49_FOND.paysage}" alt="" decoding="async" fetchpriority="high" draggable="false"></picture>`;
+ const img=d.querySelector('img');const ok=()=>d.classList.add('pret');if(img.complete)ok();else{img.addEventListener('load',ok,{once:true});img.addEventListener('error',ok,{once:true});}
+ bg.insertBefore(d,bg.querySelector('.ts-voile')||null);
+}
+{const _ft=fondTitre;fondTitre=function(on){const r=_ft.apply(this,arguments);try{if(on){try{menu3DStop();}catch(e){}fond49();}}catch(e){console.warn('fond V49',e);}return r;};}
+{const _rm=renderMenu;renderMenu=function(){let h=_rm.apply(this,arguments);
+  h=h.replace('</p><p class="te-proverbe">','</p><ul class="v49-atouts" aria-label="Le jeu en bref"><li>Francophone et anglophone</li><li>BEPC, Bac, GCE</li><li>Campus et ville en 3D</li><li>30 ans de carrière</li></ul><p class="te-proverbe">');
+  return h;};}
+{const _vo=vueOptions;vueOptions=function(){const h=_vo.apply(this,arguments);
+  return h.replace(/<div class="stack" style="gap:6px"><span class="small" style="font-weight:600">Ambiance de l’écran titre<\/span>[\s\S]*?<\/div><\/div>/,'')
+          .replace(/<div class="stack" style="gap:6px"><span class="small" style="font-weight:600">Menu animé en 3D<\/span>[\s\S]*?<\/span><\/div>/,'');};}
 
 /* ================= Actions ================= */
 const A={

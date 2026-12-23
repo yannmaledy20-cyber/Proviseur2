@@ -2,6 +2,12 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 49 : un nouvel écran d’accueil
+- **Écran d’accueil en image fixe** : la vidéo 3D animée du bureau et les poussières dorées laissent place à une grande photographie du campus au coucher du soleil, tirée du jeu et retravaillée (ciel doré, rayons du soleil, halo, profondeur de champ, étalonnage chaud). Une version verticale est servie aux téléphones.
+- **Menu redessiné** : titre doré en relief, badge « République du Cameroun », atouts du jeu en pastilles (francophone et anglophone, BEPC, Bac, GCE, campus et ville en 3D, 30 ans de carrière), panneau en verre fumé avec boutons à liseré doré.
+- **Plus léger** : l’écran titre ne lance plus de scène 3D, il s’affiche plus vite et consomme moins de batterie. Les réglages « Ambiance de l’écran titre » et « Menu animé en 3D » disparaissent des options.
+- Image d’accueil : `public/assets/accueil/` (captures du jeu, aucun contenu externe).
+
 ## Nouveautés de la version 48 : personnages, étages et intérieurs de prestige
 - **Personnages bien posés** (graphismes réalistes) : les adultes en costume ou en tenue longue ne s’enfoncent plus dans le sol, et les personnes assises (enseignants, parents) sont à la bonne hauteur sur leur chaise. Les élèves assis sur une malle ou un banc n’ont plus de chaise fantôme.
 - **Étages habités** : les élèves assis des étages supérieurs sont visibles depuis la cour. Quand le campus compte plus de salles que de classes, les salles libres deviennent des **salles d’étude** (pupitres, tableau, élèves en révision) au lieu de rester vides.
@@ -163,7 +169,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 30 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 31 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
