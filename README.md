@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 50 : façades, bus scolaires et vraies voix de professeurs
+- **Infirmerie** : enduit blanc avec soubassement en faïence et bandeau rouge, toiture en tôle rouge à deux pans (rives, gouttières, descentes), fenêtres à persiennes de verre avec grilles de protection, auvent d’entrée sur poteaux avec caisson lumineux et croix rouge, rampe d’accès avec garde-corps, banc d’attente, plantes, extincteur, climatiseur et appliques.
+- **Internat** : façades enduites sur socle, bandeau d’étage, fenêtres à persiennes encadrées (grilles au rez-de-chaussée), coursive à l’étage sur poteaux avec garde-corps à barreaux, escalier extérieur en béton, toiture en tôle à deux pans avec débord, château d’eau (cuve noire sur pylône métallique), projecteurs, caméra de surveillance, bancs et massifs.
+- **Amphithéâtre** : ailes en briques percées de fentes vitrées, grand vitrage central à meneaux aluminium, fronton en parement, toiture monopente en bac acier, grand auvent sur colonnes avec spots, enseigne « 400 places », sorties de secours signalées, climatiseurs, jardinières.
+- **Gymnase** : socle en briques, bardage en bac acier sur trois façades, bandeau vitré haut, façade principale vitrée à meneaux, auvent métallique, grande enseigne au nom du lycée, sorties de secours, projecteurs d’angle.
+- **Bus scolaires** (graphismes réalistes) : deux vrais Toyota Coaster modélisés en 3D, repeints en jaune scolaire avec « TRANSPORT SCOLAIRE » et le nom du lycée sur les flancs, numéro sur la calandre. Le bus simplifié reste utilisé en graphismes classiques.
+- **Vraies voix d’enseignants** : en classe, le professeur ne parle plus avec la voix de synthèse du navigateur mais avec de vrais enregistrements de lecteurs humains (LibriVox, domaine public) : extraits courts choisis par matière (mathématiques, français, littérature, histoire, ECM, philosophie, physique-chimie, SVT, anglais, espagnol) et par langue de la classe. Les enseignantes ont une voix de femme, les enseignants une voix d’homme, et chaque professeur garde la même voix. La synthèse vocale ne sert plus qu’en secours.
+- Ressources : textures `public/assets/tex50/`, modèles `public/assets/mod50/`, voix `public/assets/voix50/` ; licences et auteurs dans `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 49 : un nouvel écran d’accueil
 - **Écran d’accueil en image fixe** : la vidéo 3D animée du bureau et les poussières dorées laissent place à une grande photographie du campus au coucher du soleil, tirée du jeu et retravaillée (ciel doré, rayons du soleil, halo, profondeur de champ, étalonnage chaud). Une version verticale est servie aux téléphones.
 - **Menu redessiné** : titre doré en relief, badge « République du Cameroun », atouts du jeu en pastilles (francophone et anglophone, BEPC, Bac, GCE, campus et ville en 3D, 30 ans de carrière), panneau en verre fumé avec boutons à liseré doré.
@@ -169,7 +178,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 31 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 32 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

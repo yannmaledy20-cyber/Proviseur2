@@ -34,8 +34,8 @@ Ambiance sonore (sons45/, version 45) : BigSoundBank (Joseph Sardin), https://bi
   CC0 (domaine public). Enregistrements : School Playground Football (#1072), Recreation Kindergarten #1
   (#2740), Small Restaurant Conversations (#3542), Pencil #1 (#0221), Pencil #4 (#3235), Pages that turn #2
   (#1413), Chalk on Blackboard (#0541), Evening Birds (#1859), Man cough #1 (#0488), Chair (#0666).
-  Extraits découpés en boucles avec fondus (MP3 64 kb/s). La voix de l'enseignant est produite par la
-  synthèse vocale du navigateur (aucun fichier audio distribué).
+  Extraits découpés en boucles avec fondus (MP3 64 kb/s). Depuis la version 50, la voix de l'enseignant
+  vient d'enregistrements LibriVox (voir voix50/ plus bas) ; la synthèse vocale du navigateur ne sert plus qu'en secours.
 
 Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Creative Commons Attribution 4.0
   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modifications : matériaux refaits, plaques
@@ -61,3 +61,43 @@ Mobilier des bureaux de direction, de l'internat et de l'infirmerie (mod48/, ver
   ornate_mirror_01, fancy_picture_frame_01, fancy_picture_frame_02, potted_plant_02, potted_plant_04, marble_bust_01,
   brass_vase_01, book_encyclopedia_set_01, Chandelier_01, Chandelier_03, coffee_table_round_01, vintage_wooden_drawer_01,
   drawer_cabinet, dining_chair_02, desk_lamp_arm_01, modern_ceiling_lamp_01, old_bed_frame, wheelchair_01, medical_box.
+
+Façades de l'infirmerie, de l'internat, de l'amphithéâtre et du gymnase (version 50) :
+  Textures (tex50/) : Poly Haven (https://polyhaven.com), licence CC0 (domaine public), réduites à 512 px.
+  painted_plaster_wall (platre), long_white_tiles (faience), red_brick_03 (brique), rectangular_facade_tiles (parement),
+  patterned_concrete_pavers (paves), box_profile_metal_sheet (bac).
+  Modèles (mod50/) : Poly Haven, licence CC0 (domaine public), maillages allégés et textures réduites :
+  exterior_aircon_unit, industrial_wall_lamp, security_light, metal_trash_can, planter_box_01, shrub_02, potted_plant_01,
+  korean_fire_extinguisher_01, utility_box_01, painted_wooden_bench, security_camera_01.
+
+Bus scolaires (mod50/coaster.glb, version 50) : « Toyota Coaster » par Nieve5677 (https://sketchfab.com/iori308408),
+  https://sketchfab.com/3d-models/toyota-coaster-bd4855dc269e457db7705c790fabda09
+  licence Creative Commons Attribution 4.0 (CC BY 4.0, http://creativecommons.org/licenses/by/4.0/).
+  Modifications : intérieur et textures retirés, matériaux refaits (peinture jaune scolaire, vitres), maillage allégé
+  (3,2 millions → environ 105 000 triangles), géométrie quantifiée, marquages « Transport scolaire » ajoutés par le jeu.
+  Réserve : cet auteur publie de nombreux véhicules très détaillés ; l'origine première du modèle n'a pas pu être
+  vérifiée au-delà de sa licence CC BY sur Sketchfab. Le nom Toyota est une marque de son propriétaire ; la licence
+  couvre le modèle 3D, pas la marque.
+
+Voix des enseignants (voix50/, version 50) : enregistrements LibriVox (https://librivox.org), lus par des bénévoles
+  et versés dans le domaine public. Extraits de 5 à 12 secondes (phrases entières), normalisés, filtrés et réencodés
+  en MP3 mono 40 kb/s ; les annonces LibriVox et titres de chapitre sont écartés. Le timbre (voix grave ou aiguë) est
+  mesuré automatiquement pour donner une voix d'homme aux enseignants et une voix de femme aux enseignantes.
+  - « L' Arithmétique de Mademoiselle Lili » (Jean Macé), https://archive.org/details/arithmetiquemllelili_2103_librivox : 01 - Numération - Beaux projets de M. Toto ; 02 - Numération - Les Cinq doigts de M. Toto ; 04 - Numération - La Récolte du noyer de Mlle Lili ; 06 - Numération - Dix boîtes pour un panier
+  - « La Grammaire de Mademoiselle Lili » (Jean Macé), https://archive.org/details/grammairemllelili_2103_librivox : 04 - Le Nom ; 06 - L'Adjectif
+  - « Fables de La Fontaine, livre 01 » (La Fontaine, Jean de), https://archive.org/details/fables_de_la_fontaine_01_jl_0809_librivox : 01 - La Cigale et la Fourmi ; 02 - Le Corbeau et le Renard
+  - « Fables de La Fontaine, livre 5 » (Jean de La Fontaine), https://archive.org/details/fables_de_la_fontaine_05_me_librivox : 02 - Le Pot de terre et le Pot de fer ; 03 - Le petit Poisson et le Pecheur
+  - « Cent récits d'histoire contemporaine » (Gustave Ducoudray), https://archive.org/details/cent_recits_dhistoire_contemporaine_2012_librivox : 001 - La restauration de 1815. Retour de Louis XVIII ; 002 - Les alliés à Paris (1815) ; 031 - Le ministère de Casimir Périer (13 mars 1831-16 mai 1832) ; 033 - Mort de Casimir Périer (1832) ; 035 - Prise d'Anvers (23 déc. 1832)
+  - « Adresse a l'Assemblee nationale, pour l'abolition de la traite des Noirs » (Societe des Amis des Noirs), https://archive.org/details/pour_l_abolition_de_la_traite_des_noirs_ezwa_librivox : Pour l'abolition de la traite des Noirs
+  - « De l'esprit des lois, livres 01-13 » (Charles-Louis de Montesquieu), https://archive.org/details/delespritdeslois_anlo_1004_librivox : 01 - Chapitre 1
+  - « Discours sur les sciences et les arts » (Jean-Jacques Rousseau), https://archive.org/details/discours_sur_les_sciences_et_les_arts_aldr_0812_librivox : Partie 1
+  - « 20000 lieues sous les mers » (Jules Verne), https://archive.org/details/20000_lieues_sous_les_mers_1010_librivox : 1-12 - Tout par l'électricité ; 1-17 - Une forêt sous-marine ; 1-13 - Quelques chiffres ; 1-14 - Le Fleuve-Noir ; 1-16 - Promenade en plaine ; 2-11 - La mer de Sargasses
+  - « The Chemical History of a Candle » (Michael Faraday), https://archive.org/details/chemical_history_candle_ava_librivox : 1 Lecture I
+  - « The Elements of Botany » (William Ruschenberger), https://archive.org/details/elements_botany_1103_librivox : 01: Lesson 1
+  - « A Short History of the World » (H. G. Wells), https://archive.org/details/short_history_2005_librivox : 01 - The World in Space ; 03 - The Beginnings of Life
+  - « Philosophy and Fun of Algebra » (Mary Everest Boole), https://archive.org/details/philosophy_fun_algebra_librivox : 01 - From Arithmetic to Algebra
+  - « The Elements of Style » (William Strunk Jr.), https://archive.org/details/elements_of_style_1004_librivox : 02 - II. Elementary Rules of Usage: Rules 5 - 8
+  - « Platero y Yo » (Juan Ramón Jiménez), https://archive.org/details/plateroyyo_1505_librivox : 01 - Estrofas 1-13
+  - « Foundations of Geometry » (David Hilbert), https://archive.org/details/foundations_of_geometry_2112_librivox : 01 - The elements of geometry and the five groups of axioms ; 02 - Group I: Axioms of connection
+  - « Botany, The Story of Plant Life » (Julia McNair Wright), https://archive.org/details/botany_2403_librivox : 01 - CHAPTER I: THE STORY OF THE ROOT -JANUARY
+  - « History of England In Words of One Syllable » (Helen W. Pierson), https://archive.org/details/historyofengland_2002_librivox : 01. En-gland in the Old Times ; 04. The Six Boy Kings
