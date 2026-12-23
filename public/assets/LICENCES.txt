@@ -110,3 +110,13 @@ Hall d'accueil, amphithéâtre et escaliers (version 51) :
   sofa_03, mid_century_lounge_chair, modern_coffee_table_01, Chandelier_02, wall_clock.
   Le hall réutilise aussi des modèles de mod48/ (version 48, Poly Haven CC0).
   Drapeau du Cameroun dessiné par le jeu (emblème national, domaine public).
+
+Latrines, gymnase et parking du personnel (version 52) :
+  Textures (tex52/) : Poly Haven (https://polyhaven.com), licence CC0 (domaine public), réduites à 512 px.
+  asphalt_02 (asphalte du parking), laminate_floor_02 (parquet sportif), anti_skid_tiles (carrelage antidérapant),
+  climbing_wall (mur d'escalade).
+  Modèles (mod52/) : Poly Haven, licence CC0 (domaine public), maillages allégés et textures réduites :
+  hanging_industrial_lamp (éclairage du gymnase), WetFloorSign_01 (panneau « sol glissant »).
+  Le gymnase réutilise aussi des modèles de mod50/ (version 50, Poly Haven CC0).
+  Voitures du parking : les modèles de cars46/ déjà utilisés en ville (versions 46-47), aux mêmes licences
+  et avec les mêmes réserves (voir plus haut). Marquages, panneaux et drapeau du Cameroun dessinés par le jeu.
