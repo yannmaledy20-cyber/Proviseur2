@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 55';
+const VERSION_JEU='Version 56';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11270,6 +11270,32 @@ photo54=function(e){return`<img class="v40-img b54-ph" data-v40="p|e|${e.id}" al
  st.textContent=`.b54-photo .b54-ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%}.b54-photo .v40-pret{filter:saturate(1.04) contrast(1.03)}.b54-photo svg{width:100%;height:100%}
 .b54-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
 @media (max-width:780px){.b54-photo .b54-ph{width:100%;height:100%}}`;document.head.appendChild(st);}catch(e){}})();
+
+/* ================= V56 : détection des mises à jour ================= */
+/* Le service worker sert la page en ligne d'abord, mais si la connexion coupe pendant le téléchargement, l'ancienne version
+   en cache s'affiche sans prévenir. Le jeu compare donc sa version à celle annoncée par sw.js (const JEU) et propose la mise à jour. */
+const MAJ56={vu:0,ban:null};
+function numV56(t){const m=/(\d+)/.exec(String(t||''));return m?+m[1]:0;}
+function verifierMajV56(){try{
+ if(typeof navigator==='undefined'||typeof fetch!=='function'||typeof location==='undefined'||!/^https?:$/.test(location.protocol))return;
+ if(navigator.onLine===false||Date.now()-MAJ56.vu<5*60000)return;MAJ56.vu=Date.now();
+ try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>{if(g)g.update().catch(()=>{});}).catch(()=>{});}catch(e){}
+ fetch('sw.js?maj='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const JEU\s*=\s*'([^']+)'/.exec(t||'');if(!m)return;
+  if(numV56(m[1])>numV56(VERSION_JEU))banniereV56(m[1]);}).catch(()=>{});}catch(e){}}
+function banniereV56(nv){try{if(MAJ56.ban||!document.body)return;const b=document.createElement('div');b.className='maj56';b.setAttribute('role','status');
+ b.innerHTML=`<span>🎉 <b>Nouvelle version du jeu disponible</b> (${esc(nv)} · vous avez la ${esc(VERSION_JEU)}).</span><button type="button" class="btn sm primary">Mettre à jour</button><button type="button" class="maj56-x" aria-label="Plus tard">✕</button>`;
+ b.querySelector('.btn').onclick=majV56;b.querySelector('.maj56-x').onclick=()=>{b.remove();MAJ56.ban=null;};document.body.appendChild(b);MAJ56.ban=b;}catch(e){}}
+async function majV56(){const b=MAJ56.ban;if(b){b.querySelector('span').textContent='Mise à jour en cours… (vos sauvegardes sont conservées)';b.querySelectorAll('button').forEach(x=>x.disabled=true);}
+ try{if(typeof S!=='undefined'&&S)save();}catch(e){}
+ try{const g=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(g)await g.update().catch(()=>{});}catch(e){}
+ try{if(window.caches){const k=await caches.keys();await Promise.all(k.filter(x=>/^proviseur-v\d+$/.test(x)).map(x=>caches.delete(x)));}}catch(e){}
+ location.replace(location.pathname+'?maj='+Date.now());}
+try{if(typeof document!=='undefined'&&document.head&&document.createElement&&!document.getElementById('maj56css')){const st=document.createElement('style');st.id='maj56css';
+ st.textContent=`.maj56{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:min(680px,94vw);box-sizing:border-box;background:#0f172a;color:#fff;border:1px solid rgba(250,204,21,.6);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);font-size:.86rem;line-height:1.35}
+.maj56 span{flex:1 1 260px}.maj56-x{background:none;border:0;color:#cbd5e1;font-size:1rem;cursor:pointer;padding:4px 6px}`;document.head.appendChild(st);}}catch(e){}
+try{if(typeof window!=='undefined'&&typeof document!=='undefined'&&document.addEventListener){setTimeout(verifierMajV56,4000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifierMajV56();});window.addEventListener&&window.addEventListener('online',verifierMajV56);}}catch(e){}
+try{if(typeof location!=='undefined'&&/[?&]maj=\d+/.test(location.search)&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
 
 /* ================= Actions ================= */
 const A={

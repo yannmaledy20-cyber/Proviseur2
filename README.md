@@ -2,6 +2,10 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 56 : le jeu prévient quand une nouvelle version est disponible
+- Le jeu charge toujours la page en ligne d’abord, mais si la connexion coupe pendant le téléchargement (la page pèse 1,5 Mo), le navigateur affichait jusqu’ici **l’ancienne version gardée en cache, sans prévenir**. Désormais, au lancement, au retour sur l’onglet et au retour du réseau, le jeu compare sa version à celle du serveur : s’il est en retard, un bandeau « Nouvelle version du jeu disponible » apparaît avec un bouton **Mettre à jour** (sauvegarde, vidage de l’ancien cache de la page, rechargement). Les sauvegardes et les ressources 3D déjà téléchargées sont conservées.
+- Pour la maintenance : `public/sw.js` contient `const JEU = 'Version N'`, à garder égal à `VERSION_JEU` à chaque nouvelle version.
+
 ## Nouveautés de la version 55 : vraie photo 3D sur les bulletins
 - Sur le bulletin de notes, la photo d’identité de l’élève est maintenant **sa vraie photo 3D** : le même personnage que dans la visite du lycée et sur sa fiche (visage, coiffure, uniforme du lycée), prise en studio sur fond bleu. Elle s’imprime avec le bulletin. Si l’appareil ne peut pas faire le rendu 3D, le portrait dessiné prend le relais.
 
@@ -214,7 +218,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 37 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 38 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
