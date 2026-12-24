@@ -53,6 +53,18 @@ Sons du gala des concours et des finances (sons62/, version 62) : BigSoundBank (
   Bugle Awake for Morning Call (#3263), Applause: 600 People (#0021).
   Extraits découpés, avec fondus et volume harmonisé (MP3 mono 64 kb/s). La fanfare est synthétisée par le jeu.
 
+Résidences retapées (mod63/ et tex63/, version 63) : Poly Haven, https://polyhaven.com — licence CC0
+  (domaine public). Modèles : sofa_02, sofa_03, mid_century_lounge_chair, modern_coffee_table_01,
+  side_table_01, side_table_tall_01, modern_wooden_cabinet, dining_table, painted_wooden_nightstand,
+  throw_pillows_01, ceramic_vase_01, standing_picture_frame_01, electric_stove, vintage_microwave,
+  vintage_electric_kettle, wooden_bowl_01, outdoor_table_chair_set_01 (glTF 1k, maillage simplifié,
+  textures réduites à 512 px). Textures : marble_01 (marbre), interior_tiles (carreau),
+  brown_floor_tiles (carreauB), herringbone_parquet (parquet), laminate_floor_02 (lamine),
+  long_white_tiles (faience), ramenées à 512 px. Les résidences réutilisent aussi des modèles CC0 déjà
+  présents dans mod45/, mod48/, mod50/ et mod54/ (chaises, lustres, plantes, ordinateur, miroir,
+  climatiseur extérieur, lanternes, jardinières). Pagnes wax, tapis ndop, tableaux, vues des fenêtres et
+  écran de télévision sont dessinés par le jeu.
+
 Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Creative Commons Attribution 4.0
   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modifications : matériaux refaits, plaques
   d'immatriculation retirées, roues séparées, maillage allégé, textures réduites, mise à l'échelle.

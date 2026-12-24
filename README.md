@@ -2,6 +2,34 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 63 : les résidences retapées, le parcours scolaire et l’entretien
+- **Intérieurs meublés** pour les quatre logements (location, appartement 2 chambres, duplex, villa) : canapés, fauteuils, table basse, meuble télé, table à manger et chaises, chevets, cuisinière, micro-ondes, bouilloire, vase, coussins, plantes et lustres en vrais modèles 3D.
+- **Sols différents selon le standing** : carreaux en terre cuite dans la location, carrelage crème posé en diagonale et stratifié dans l’appartement, parquet à bâtons rompus dans le duplex, marbre dans la villa. La cuisine a sa crédence en faïence, son évier, sa hotte et ses placards.
+- **Touches camerounaises** : rideaux et couvre-lits en pagne wax, tapis ndop indigo ou terre, tableaux du mont Cameroun et de femmes au marché, match des Lions Indomptables à la télévision. Par les fenêtres, on voit les toits de Douala, un quartier résidentiel ou le jardin et la piscine de la villa.
+- Le duplex et la villa ont un faux plafond avec bandeau lumineux et spots, un mur à lattes de bois derrière la télévision, une tête de lit capitonnée et, pour la villa, une console d’entrée avec miroir. Le soleil ne traverse plus le plafond.
+- Les objets achetés gardent leur place : piano, bibliothèque, aquarium, œuvre d’art, home cinéma, console, vélo, groupe électrogène, costume, ordinateur, climatiseurs. Une cuisine équipée ajoute un îlot avec tabourets.
+- **Façades refaites** :
+  - *villa* : étage en porte-à-faux, grande baie vitrée, lattes de bois, auvent sur colonnes, piscine à l’eau qui ondule avec terrasse en bois, transats et parasol, salon de jardin, abri voiture, clôture à barreaux, bougainvilliers et lanternes ;
+  - *duplex* : toit de tuiles à quatre pans, balcon à garde-corps, fenêtres à grilles, portail ouvert, jardin, climatiseurs et citerne d’eau ;
+  - *immeuble* (appartement ou location) : balcons, linge qui sèche, climatiseurs, auvent d’entrée, citernes et paraboles sur le toit, cour de stationnement.
+- L’enseigne « Chez vous » est plus petite et portée par deux piliers, pour qu’on voie la maison.
+- Sans les graphismes réalistes, des meubles simplifiés restent affichés à la place des modèles 3D.
+- Modèles et textures : Poly Haven, licence CC0 (domaine public). Voir `public/assets/LICENCES.txt`.
+- **Parcours scolaire refait** (fiche élève) :
+  - un dossier scolaire avec la vraie photo 3D de l’élève, son matricule et le profil de son parcours (en progression, régulier, en baisse, en dents de scie) ;
+  - six chiffres clés : moyenne actuelle, meilleure année, moyenne du parcours, évolution sur un an, examens réussis, absences cumulées ;
+  - une courbe des moyennes annuelles qui met en valeur la meilleure année et les années d’examen ;
+  - une frise année par année, du CM2 à l’année en cours : moyenne, rang, absences, décision, distinctions (tableau d’honneur, encouragements, félicitations), changement d’établissement et diplôme du BEPC ou du probatoire avec sa mention ;
+  - pour l’année en cours, les moyennes de chaque trimestre ;
+  - les points forts et les matières à travailler, puis un récapitulatif des diplômes et distinctions.
+- **Entretien refait** : l’élève est reçu·e dans le bureau du proviseur (bibliothèque, drapeau du Cameroun, fenêtre sur un palmier, plaque « Le proviseur »).
+  - Un cadran indique son moral : en détresse, fragile, serein·e ou épanoui·e.
+  - Une fiche de suivi donne la moyenne, l’assiduité, les absences et la date du dernier entretien.
+  - Le dossier confidentiel signale une difficulté identifiée, ou un·e élève qui semble préoccupé·e.
+  - Chaque type d’entretien est une carte qui annonce son effet ; « Recadrer » prévient quand le moral de l’élève est bas.
+  - Les points d’action restants s’affichent en pastilles.
+  - L’historique des échanges se lit comme une conversation, en commençant par le plus récent.
+
 ## Nouveautés de la version 62 : le gala des concours et la nouvelle page Finances
 - **Concours d’admission en mode gala** : bandeau violet et or, titre doré qui scintille, lauriers, projecteurs qui balaient la scène et étoiles. Des médaillons dorés affichent le nombre de candidats (avec l’évolution par rapport à l’an dernier), les places attribuées, le taux d’admission et la moyenne des candidats. Une pluie de confettis accompagne l’ouverture des admissions.
 - **Podium des majors** du concours d’entrée en 6e : or, argent et bronze, avec les initiales dans une médaille, la note et une marche par place.
@@ -270,7 +298,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 44 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 45 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
