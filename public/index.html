@@ -1492,7 +1492,7 @@ function decisions(seuil,apply){
 function confirmerConseilFinal(){
  const c=decisions(S.seuil,true);
  if(S.seuil<9.5){rep(-1);rel('inspection',-3);log(`Seuil de passage fixé à ${f2(S.seuil)} : l’Inspection juge ce repêchage trop large.`,'bad');}
- if(S.seuil>10.25) rel('parents',-4);
+ if(S.seuil>10.25){const k59=S.seuil>12.25?3:S.seuil>11.25?2:1;rel('parents',-4*k59);if(k59>=2)log(`Seuil de passage très exigeant (${f2(S.seuil)}/20) : les parents protestent contre le nombre de redoublements.`,'bad');if(k59===3){rel('inspection',-2);log('L’Inspection rappelle que les redoublements massifs sont à éviter.','bad');}}
  log(`Décisions de fin d’année (seuil ${f2(S.seuil)}) : ${c.admis} admis en classe supérieure, ${c.redouble} redoublants, ${c.exclu} exclus, ${c.vote} cas de triplement soumis au vote. ${c.examen} élèves se présenteront aux examens officiels.`);
  closePending();
  {const cas=S.eleves.filter(e=>e.decision==='vote');if(cas.length)pushModal(ouvrirTriples(cas,false));}
@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 58';
+const VERSION_JEU='Version 59';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11657,7 +11657,7 @@ document.addEventListener('input',ev=>{
  if(t.dataset.in==='adm'){const p=S.pending.pools[+t.dataset.i];p.n=+t.value;updAdm(+t.dataset.i);}
  if(t.dataset.in==='tcol'){UI.tenueDraft={...(UI.tenueDraft||S.tenue),[t.dataset.k]:t.value};const pv=document.getElementById('tenue-prev');if(pv)pv.innerHTML=apercuTenue(UI.tenueDraft);}
  if(t.dataset.in==='search'){UI.search=t.value;const r=document.getElementById('search-res');if(r)r.innerHTML=searchRes();}
- if(t.dataset.in==='seuil'){S.seuil=+t.value;const c=decisions(S.seuil,false);document.getElementById('seuil-v').textContent=f2(S.seuil);document.getElementById('seuil-c').textContent=`${c.admis} admis · ${c.redouble} redoublants · ${c.exclu} exclus · ${c.vote} cas de triplement soumis au vote · ${c.examen} candidats aux examens`;}
+ if(t.dataset.in==='seuil'){const v59=parseFloat(String(t.value).replace(',','.'));if(!isFinite(v59))return;S.seuil=Math.round(Math.min(13,Math.max(8.5,v59))*100)/100;for(const x of document.querySelectorAll('[data-in="seuil"]'))if(x!==t)x.value=S.seuil;const c=decisions(S.seuil,false);document.getElementById('seuil-v').textContent=f2(S.seuil);document.getElementById('seuil-c').textContent=`${c.admis} admis · ${c.redouble} redoublants · ${c.exclu} exclus · ${c.vote} cas de triplement soumis au vote · ${c.examen} candidats aux examens`;}
 });
 document.addEventListener('change',ev=>{
  const t=ev.target;const k=t.dataset.in;if(!k||!S)return;
@@ -11998,8 +11998,8 @@ function renderPending(p){
   return form(`Conseil de classe · ${fin?'fin d’année':(t+1)+(t?'e':'er')+' trimestre'}`,fin?'Moyennes annuelles et décisions':'Résultats du trimestre',
   `<div class="scroll"><table class="tbl"><thead><tr><th>Classe</th><th class="n">Eff.</th><th class="n">Moy. classe</th><th class="n">≥ 10</th><th>Major</th><th class="n">TH et +</th><th class="n">Fél.</th><th class="n">Avert./Blâme</th></tr></thead><tbody>
   ${p.rows.map(r=>`<tr><td>${r.nom}</td><td class="n">${r.eff}</td><td class="n ${nCls(r.moy)}">${f2(r.moy)}</td><td class="n">${Math.round(r.taux)} %</td><td class="small">${esc(r.major)}</td><td class="n">${r.th}</td><td class="n">${r.fel}</td><td class="n">${r.avert}</td></tr>`).join('')}</tbody></table></div>
-  ${fin?`<div class="pool"><label for="seuil" class="small"><b>Moyenne annuelle exigée pour passer en classe supérieure : <span id="seuil-v" class="num">${f2(S.seuil)}</span>/20</b></label><input id="seuil" type="range" min="8.5" max="11" step="0.25" value="${S.seuil}" data-in="seuil"><div id="seuil-c" class="small">${c.admis} admis · ${c.redouble} redoublants · ${c.exclu} exclus · ${c.vote} cas de triplement soumis au vote · ${c.examen} candidats aux examens</div>
-  <p class="small muted">Sous le seuil, l’élève redouble. Sous 7 de moyenne, l’exclusion est automatique. Un élève qui échoue après avoir déjà redoublé passe devant le conseil des professeurs, qui vote son exclusion ou l’autorise à tripler. Un seuil sous 9,5 déplaît à l’Inspection ; au-dessus de 10,25, les parents protestent. Les classes d’examen passent selon leur résultat à l’examen.</p></div>`:'<p class="small muted">Les bulletins individuels sont dans l’onglet Classes.</p>'}`,
+  ${fin?`<div class="pool"><label for="seuil" class="small"><b>Moyenne annuelle exigée pour passer en classe supérieure : <span id="seuil-v" class="num">${f2(S.seuil)}</span>/20</b></label><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><input id="seuil" type="range" min="8.5" max="13" step="0.25" value="${S.seuil}" data-in="seuil" style="flex:1;min-width:0"><input type="number" min="8.5" max="13" step="0.05" value="${S.seuil}" data-in="seuil" aria-label="Moyenne exigée (saisie libre)" style="width:84px"></div><div class="small muted" style="display:flex;justify-content:space-between"><span>8,5 · indulgent</span><span>10 · usuel</span><span>13 · très exigeant</span></div><div id="seuil-c" class="small">${c.admis} admis · ${c.redouble} redoublants · ${c.exclu} exclus · ${c.vote} cas de triplement soumis au vote · ${c.examen} candidats aux examens</div>
+  <p class="small muted">Sous le seuil, l’élève redouble. Sous 7 de moyenne, l’exclusion est automatique. Un élève qui échoue après avoir déjà redoublé passe devant le conseil des professeurs, qui vote son exclusion ou l’autorise à tripler. Vous fixez librement le seuil, de 8,5 à 13 (curseur ou saisie). Sous 9,5, l’Inspection juge le repêchage trop large ; au-dessus de 10,25, les parents protestent, et d’autant plus fort que le seuil monte (au-delà de 12,25, l’Inspection s’inquiète aussi des redoublements massifs). Les classes d’examen passent selon leur résultat à l’examen.</p></div>`:'<p class="small muted">Les bulletins individuels sont dans l’onglet Classes.</p>'}`,
   fin?`<button class="btn primary" data-act="conf-conseil">Arrêter les décisions</button>`:`${btnRattrapage(t)}<button class="btn primary" data-act="close-pending">Clore le conseil</button>`);
  }
  if(p.type==='blanc'){

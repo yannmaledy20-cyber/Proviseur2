@@ -2,6 +2,10 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 59 : moyenne de passage au libre choix
+- Au conseil de classe de fin d’année, la **moyenne annuelle exigée pour passer en classe supérieure** se règle librement **de 8,5 à 13/20**. Avant, la limite était 11. On peut utiliser le curseur ou taper la valeur exacte (par exemple 12,40). Le nombre d’admis, de redoublants et d’exclus se met à jour en direct.
+- Les conséquences suivent le niveau d’exigence : sous 9,5, l’Inspection juge le repêchage trop large. Au-dessus de 10,25, les parents protestent, plus fort au-delà de 11,25 et encore plus au-delà de 12,25. À ce dernier niveau, l’Inspection rappelle aussi d’éviter les redoublements massifs.
+
 ## Nouveautés de la version 58 : relevés de notes des examens officiels
 - **Nouveaux relevés de notes** pour le BEPC, le Probatoire, le Baccalauréat et le GCE (O et A Level). Ils sont pensés comme des documents délivrés par l’office d’examen (DECC, Office du Baccalauréat ou GCE Board), bien distincts des bulletins scolaires : ni rang, ni moyenne de classe, ni graphique.
 - **Papier sécurisé** : cadre en chaîne de rosaces, filet intérieur, micro-texte « République du Cameroun · nom de l’office », grande rosace guillochée en filigrane, numéro de série imprimé en rouge. Chaque examen a son encre : vert pour le BEPC, bleu pour le Probatoire, bordeaux pour le Bac, violet et turquoise pour le GCE.
@@ -234,7 +238,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 40 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 41 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
