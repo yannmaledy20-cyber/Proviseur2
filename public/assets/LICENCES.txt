@@ -46,6 +46,13 @@ Sons de la gestion (sons61/, version 61) : BigSoundBank (Joseph Sardin), https:/
   Extraits découpés, avec fondus et volume harmonisé (MP3 mono 64 kb/s). L'ambiance réutilise aussi
   oiseaux, cour et murmure de sons45/.
 
+Sons du gala des concours et des finances (sons62/, version 62) : BigSoundBank (Joseph Sardin),
+  https://bigsoundbank.com — licence CC0 (domaine public). Enregistrements : Shouts and Applauses of Teens #1
+  (#0236) et #2 (#0237), Fireworks #1 (#0831), Party horn #1 (#1553), Champagne Cork #1 (#0211),
+  Firecrackers (#0919), Beep of a Cash Register #1 (#1417), Sparkling Candle #1 (#1278),
+  Bugle Awake for Morning Call (#3263), Applause: 600 People (#0021).
+  Extraits découpés, avec fondus et volume harmonisé (MP3 mono 64 kb/s). La fanfare est synthétisée par le jeu.
+
 Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Creative Commons Attribution 4.0
   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modifications : matériaux refaits, plaques
   d'immatriculation retirées, roues séparées, maillage allégé, textures réduites, mise à l'échelle.

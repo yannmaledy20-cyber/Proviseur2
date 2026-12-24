@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 61';
+const VERSION_JEU='Version 62';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11880,6 +11880,393 @@ setTimeout(()=>{try{
  A['inf6-f']=d=>{UI.inf6F=['tous','dispo','construit','verrou'].includes(d.f)?d.f:'tous';render();};
  A['inf6-c']=d=>{UI.inf6C=(d.c==='toutes'||CAT61[d.c])?d.c:'toutes';render();};
 }catch(e){console.warn('V61 actions',e);}},0);
+
+/* ================= V62 : page Finances et gala des concours d'admission ================= */
+/* ---------- Sons de fête (BigSoundBank, CC0) et fanfare synthétisée ---------- */
+function jouer62(n,vol,delai,vitesse){
+ if(modeSG61()==='non'||document.hidden)return;
+ const c=ctxSG61();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
+ chargerSG61(n,'sons62').then(b=>{if(!b||modeSG61()==='non')return;
+  try{const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=vitesse||1;g.gain.value=vol==null?.6:vol;s.connect(g);g.connect(SG61.fx);s.start(c.currentTime+(delai||0));}catch(e){}});
+}
+function fanfare62(delai){
+ if(modeSG61()==='non')return;const c=ctxSG61();if(!c)return;
+ try{const t0=c.currentTime+(delai||0);const out=c.createGain();out.gain.value=.11;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;f.Q.value=.7;f.connect(out);out.connect(SG61.fx);
+  const N=[[392,0,.16],[392,.19,.16],[392,.38,.16],[523.25,.57,.55],[659.25,1.17,.2],[783.99,1.4,1.1],[1046.5,1.4,1.1],[659.25,1.4,1.1]];
+  for(const [fq,st,du] of N){for(const det of[-6,0,7]){const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=fq;o.detune.value=det;
+   const v=c.createOscillator(),vg=c.createGain();v.frequency.value=5.5;vg.gain.value=st>1?6:0;v.connect(vg);vg.connect(o.detune);
+   g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(.33,t0+st+.03);g.gain.setValueAtTime(.3,t0+st+du*.7);g.gain.linearRampToValueAtTime(0,t0+st+du);
+   o.connect(g);g.connect(f);o.start(t0+st);o.stop(t0+st+du+.05);v.start(t0+st);v.stop(t0+st+du+.05);}}}catch(e){}
+}
+function precharger62(){try{if(!ctxSG61()||modeSG61()==='non')return;['cris','cris2','feux','trompette','bouchon','petards','caisse','etincelles','clairon','foule'].forEach(n=>chargerSG61(n,'sons62'));chargerSG61('roulement','sons61');}catch(e){}}
+{const _ap61=apresSG61;apresSG61=function(o){if(o&&o.act==='tab'&&UI.tab==='finances'){jouer62('caisse',.55);return;}return _ap61(o);};}
+
+/* ---------- Confettis et feux d'artifice (canvas) ---------- */
+const FX62={raf:0,cv:null,ps:[],rk:[],fin:0};
+const COUL62=['#facc15','#fde68a','#f59e0b','#16a34a','#dc2626','#fef9c3','#ffffff','#eab308'];
+function fxCanvas62(){
+ if(FX62.cv&&document.body.contains(FX62.cv))return FX62.cv;
+ const cv=document.createElement('canvas');cv.className='fx62';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);FX62.cv=cv;
+ const rs=()=>{const d=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.getContext('2d').setTransform(d,0,0,d,0,0);};rs();window.addEventListener('resize',rs);
+ return cv;
+}
+const calme62=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function confettis62(n,x,y){
+ const W=innerWidth,H=innerHeight;n=calme62()?Math.round(n/5):n;
+ for(let i=0;i<n;i++){const a=x==null?Math.PI/2+(Math.random()-.5)*.6:-Math.PI/2+(Math.random()-.5)*2.2,v=x==null?2+Math.random()*3:7+Math.random()*9;
+  FX62.ps.push({x:x==null?Math.random()*W:x,y:y==null?-20-Math.random()*H*.4:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*7,h:3+Math.random()*5,c:COUL62[i%COUL62.length],t:0,vie:260+Math.random()*120,k:'c'});}
+ boucle62();
+}
+function fusees62(n){
+ if(calme62())n=Math.min(n,2);
+ const W=innerWidth,H=innerHeight;
+ for(let i=0;i<n;i++)FX62.rk.push({x:W*(.12+Math.random()*.76),y:H+10,vy:-(9+Math.random()*4),cible:H*(.12+Math.random()*.3),c:COUL62[Math.floor(Math.random()*6)],att:i*22+Math.random()*12});
+ boucle62();
+}
+function boucle62(){
+ if(FX62.raf)return;const cv=fxCanvas62(),g=cv.getContext('2d');
+ const pas=()=>{const W=innerWidth,H=innerHeight;g.clearRect(0,0,W,H);
+  for(const r of FX62.rk){if(r.att>0){r.att--;continue;}r.y+=r.vy;r.vy*=.985;g.fillStyle='#fff7cc';g.beginPath();g.arc(r.x,r.y,2.2,0,7);g.fill();
+   for(let k=0;k<2;k++)FX62.ps.push({x:r.x,y:r.y+4,vx:(Math.random()-.5)*.6,vy:1+Math.random(),r:0,vr:0,w:2,h:2,c:'#fbbf24',t:0,vie:22,k:'e'});
+   if(r.y<=r.cible){r.done=true;const N=calme62()?20:70,c2=COUL62[Math.floor(Math.random()*COUL62.length)];for(let k=0;k<N;k++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6.5;FX62.ps.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:0,vr:0,w:3.2,h:3.2,c:k%3?r.c:c2,t:0,vie:80+Math.random()*45,k:'e'});}}}
+  FX62.rk=FX62.rk.filter(r=>!r.done);
+  g.globalCompositeOperation='lighter';
+  for(const p of FX62.ps){p.t++;if(p.k==='e'){p.vx*=.97;p.vy=p.vy*.97+.06;p.x+=p.vx;p.y+=p.vy;const a=Math.max(0,1-p.t/p.vie);g.globalAlpha=a;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.w*(.5+a*.6),0,7);g.fill();}}
+  g.globalCompositeOperation='source-over';
+  for(const p of FX62.ps){if(p.k!=='c')continue;p.vx=p.vx*.99+Math.sin((p.t+p.w)*.05)*.04;p.vy=Math.min(p.vy*.99+.09,3.6);p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+   g.globalAlpha=Math.min(1,(p.vie-p.t)/40);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.cos(p.t*.12+p.w));g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore();}
+  g.globalAlpha=1;
+  FX62.ps=FX62.ps.filter(p=>p.t<p.vie&&p.y<H+40);
+  if(FX62.ps.length||FX62.rk.length)FX62.raf=requestAnimationFrame(pas);else{FX62.raf=0;g.clearRect(0,0,W,H);}
+ };FX62.raf=requestAnimationFrame(pas);
+}
+
+/* ---------- Gala des concours d'admission ---------- */
+const lauriers62=(sens)=>`<svg class="g62-laurier ${sens}" viewBox="0 0 60 120" aria-hidden="true"><path d="M48 116 Q14 84 22 8" fill="none" stroke="url(#g62or)" stroke-width="3"/>${Array.from({length:8},(_,i)=>{const t=i/8,y=110-t*96,x=44-t*24+Math.sin(t*3)*4;return`<ellipse cx="${x-9}" cy="${y-4}" rx="10" ry="4.2" transform="rotate(${-38+t*10} ${x-9} ${y-4})" fill="url(#g62or)"/><ellipse cx="${x+7}" cy="${y-9}" rx="9" ry="3.8" transform="rotate(${48-t*14} ${x+7} ${y-9})" fill="url(#g62or)" opacity=".85"/>`;}).join('')}</svg>`;
+const defsOr62=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g62or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#facc15"/><stop offset=".7" stop-color="#b45309"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs></svg>`;
+function etoiles62(n){let s='';const R=rng(7);for(let i=0;i<n;i++)s+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*100).toFixed(1)}%;animation-delay:${(R()*4).toFixed(2)}s;--s:${(.5+R()*1.1).toFixed(2)}"></i>`;return`<div class="g62-etoiles" aria-hidden="true">${s}</div>`;}
+function histo62(pool){
+ const W=400,H=118,B=20,pad=18;const cnt=Array.from({length:B},()=>[0,0]);
+ pool.cands.forEach((c,j)=>{const b=Math.min(B-1,Math.max(0,Math.floor(c.concours)));cnt[b][j<pool.n?0:1]++;});
+ const mx=Math.max(1,...cnt.map(x=>x[0]+x[1]));const bw=(W-pad*2)/B;
+ const seuil=pool.n?pool.cands[pool.n-1].concours:21;const xs=pad+Math.min(20,seuil)/20*(W-pad*2);
+ let s='';
+ cnt.forEach(([a,r],b)=>{const x=pad+b*bw+1,hA=a/mx*(H-34),hR=r/mx*(H-34),y0=H-16;
+  if(r)s+=`<rect x="${x.toFixed(1)}" y="${(y0-hA-hR).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(0,hR-(a?1:0)).toFixed(1)}" rx="2" fill="var(--g62-gris)"/>`;
+  if(a)s+=`<rect x="${x.toFixed(1)}" y="${(y0-hA).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${hA.toFixed(1)}" rx="2" fill="url(#g62or)"/>`;
+  s+=`<rect x="${(pad+b*bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H}" fill="transparent" data-tip="Notes de ${b} à ${b+1}/20 : ${a+r} candidat${a+r>1?'s':''}${a?` dont ${a} admis`:''}"/>`;});
+ s+=`<line x1="${pad}" y1="${H-16}" x2="${W-pad}" y2="${H-16}" stroke="var(--line)"/>`;
+ [0,5,10,15,20].forEach(v=>{s+=`<text x="${pad+v/20*(W-pad*2)}" y="${H-3}" font-size="9" text-anchor="middle" fill="var(--muted)">${v}</text>`;});
+ if(pool.n&&seuil<=20)s+=`<line x1="${xs.toFixed(1)}" y1="6" x2="${xs.toFixed(1)}" y2="${H-16}" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${Math.min(W-40,Math.max(40,xs)).toFixed(1)}" y="12" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-weight="700">barre ${f2(seuil)}</text>`;
+ return`<svg viewBox="0 0 ${W} ${H}" class="g62-histo" role="img" aria-label="Répartition des notes au concours : ${pool.cands.length} candidats, ${pool.n} admis">${s}</svg>`;
+}
+function chiffres62(i){
+ const pool=S.pending.pools[i];const last=pool.cands[pool.n-1];const t=pool.cands.length?pool.n/pool.cands.length*100:0;
+ return`<div class="g62-big"><span>Admis</span><b>${pool.n}</b><small>sur ${pool.cands.length}</small></div><div class="g62-big"><span>Barre d’admission</span><b>${pool.n?f2(last.concours):'—'}</b><small>/20 au concours</small></div><div class="g62-big"><span>Taux de sélection</span><b>${Math.round(t)} %</b><small>${t<=25?'très sélectif':t<=50?'sélectif':t<=80?'ouvert':'très ouvert'}</small></div>`;
+}
+function podium62(p){
+ const pool=p.pools.find(x=>x.lv==='6e')||p.pools[0];if(!pool||!pool.cands.length)return'';
+ const top=pool.cands.slice(0,3);const ord=[1,0,2].filter(k=>top[k]);
+ const med=['Or','Argent','Bronze'],cl=['m-or','m-ar','m-br'];
+ return`<section class="g62-podium" aria-label="Majors du concours"><h3><span>Majors du ${esc(pool.label.replace(/ \(.*\)$/,''))}</span></h3><div class="g62-marches">${ord.map(k=>{const c=top[k];return`<div class="g62-place p${k+1} ${cl[k]}"><div class="g62-ava"><span>${esc(initiales(c.nom))}</span><em>${k+1}</em></div><b>${esc(c.nom)}</b><span class="g62-note">${f2(c.concours)}<small>/20</small></span><div class="g62-socle"><span>${k+1}<sup>${k?'e':'er'}</sup></span><small>Médaille ${['d’or','d’argent','de bronze'][k]}</small></div></div>`;}).join('')}</div></section>`;
+}
+function hero62(p){
+ const places=sum(p.pools.map(x=>x.n)),tc=p.totC||sum(p.pools.map(x=>x.cands.length));const sel=tc?places/tc*100:0;
+ const moy=avg([].concat(...p.pools.map(x=>x.cands.map(c=>c.concours))));
+ const ev=p.prevC?Math.round(pct(tc-p.prevC.n,p.prevC.n)):null;
+ return`<section class="g62-hero">${defsOr62}<div class="g62-faisceaux" aria-hidden="true"><i></i><i></i></div>${etoiles62(38)}
+ <div class="g62-titre">${lauriers62('g')}<div><span class="g62-sur">République du Cameroun · ${esc(S.nom)}</span><h2 class="g62-or">Grand concours d’admission</h2><span class="g62-sess">Session ${S.annee} · rentrée ${S.annee}–${S.annee+1}</span></div>${lauriers62('d')}</div>
+ ${p.g62pro?`<div class="g62-proclame">✦ Résultats proclamés ✦</div>`:''}
+ <div class="g62-meds">
+  <div class="g62-med"><b data-g62n="${tc}">${nf(tc)}</b><span>candidats</span>${ev!=null?`<small class="${ev>=0?'up':'down'}">${ev>=0?'▲ +':'▼ '}${ev} % vs ${p.prevC.annee}</small>`:''}</div>
+  <div class="g62-med"><b id="g62-places" data-g62n="${places}">${nf(places)}</b><span>places attribuées</span></div>
+  <div class="g62-med"><b id="g62-sel">${Math.round(sel)} %</b><span>taux d’admission</span></div>
+  <div class="g62-med"><b>${moy!=null?f2(moy):'—'}</b><span>moyenne des candidats</span></div>
+ </div></section>`;
+}
+function adm62(p){
+ const pub=S.type==='public';
+ const body=`${hero62(p)}
+ <div class="g62-actions"><button class="btn g62-btn-or" data-act="g62-proclame">🎺 ${p.g62pro?'Rejouer la proclamation':'Proclamer les résultats'}</button><button class="btn" data-act="c3d" data-k="concours">Voir le concours d’entrée en 3D</button>${docBoutonV35({k:'avis-conc',an:S.annee,t:'Avis de concours'},'')}</div>
+ ${podium62(p)}
+ ${p.pools.map((pool,i)=>{const ms=avg(pool.cands.map(c=>c.concours));const last=pool.cands[pool.n-1];return`<section class="g62-pool"><div class="g62-pool-h"><div><b>${pool.label}</b><p class="small muted">${pool.txt}</p></div><span class="g62-chip">${pool.cands.length} candidats · moyenne ${f2(ms)}/20</span></div>
+  <div class="g62-pool-g"><div id="g62-h-${i}">${histo62(pool)}</div><div class="g62-bigs" id="g62-c-${i}">${chiffres62(i)}</div></div>
+  <label for="adm-r-${i}" class="small g62-lab">Nombre d’admis : faites glisser pour placer la barre</label><input id="adm-r-${i}" class="g62-range" type="range" min="0" max="${pool.cands.length}" value="${pool.n}" data-in="adm" data-i="${i}">
+  <div id="adm-${i}" class="small"><b>${pool.n}</b> admis${pool.n?` · dernier admis : <span class="num">${f2(last.concours)}</span>/20 au concours`:''}</div>
+  <details><summary class="small"><b>Liste officielle des résultats</b> · ${pool.cands.length} candidats, classés par note</summary><div id="adm-list-${i}" class="scroll rk">${admListe(i)}</div></details></section>`;}).join('')}
+ <div class="pool"><label class="f" for="adm-frais">${pub?'Frais d’APEE par élève (FCFA / an)':'Scolarité annuelle au 1er cycle (FCFA)'}<input id="adm-frais" type="number" step="500" value="${S.frais}" data-in="adm-frais"></label>
+  <p class="small muted">Les élèves déjà inscrits (${S.eleves.length}) passent en classe supérieure ou redoublent selon les décisions de l’an dernier. ${pub?'Au-delà de 20 000 FCFA, les parents protestent.':'Une scolarité élevée fait fuir les candidats l’an prochain.'}</p></div>
+ ${p.fc?`<div class="pool"><b>Pourquoi ${p.totC} candidats cette année ?</b>${p.prevC?`<p class="small">${p.prevC.n} candidats en ${p.prevC.annee} : <b class="${p.totC>=p.prevC.n?'vert':'rouge'}">${p.totC>=p.prevC.n?'+':''}${Math.round(pct(p.totC-p.prevC.n,p.prevC.n))} %</b></p>`:''}<ul class="tips">${p.fc.map(([l,f])=>`<li>${esc(l)} : <b class="${f>=1?'vert':'rouge'}">${f>=1?'+':''}${Math.round((f-1)*100)} %</b></li>`).join('')}<li>Réputation de l’établissement (${Math.round(S.reputation)}/100)${S.type==='prive'?` et montant de la scolarité (${money(S.frais)})`:''}</li></ul></div>`:''}
+ <div class="pool"><b>Budget de l’année</b><p class="small muted">Le bureau de l’APEE doit voter votre budget. Il est particulièrement attentif à la cantine et aux bourses.</p>${budgetBloc()}${p.refus?`<p class="rouge small"><b>${esc(p.refus)}</b></p>`:''}</div>
+ <div class="pool"><b>Projet d’établissement de l’année</b><p class="small muted">Choisissez jusqu’à deux priorités. Elles s’appliquent toute l’année.</p><div class="projets">${PROJETS.map(x=>`<label class="opt" for="pj-${x.k}"><input type="checkbox" id="pj-${x.k}" data-in="projet" data-k="${x.k}" ${S.projet.includes(x.k)?'checked':''}><span>${x.l}<small>${x.d}</small></span></label>`).join('')}</div></div>
+ <p class="note" id="adm-tot">${admTotal()}</p>
+ <p class="small muted">Plus vous admettez d’élèves, plus les recettes augmentent, mais les classes pléthoriques font baisser les notes. Admettre seulement les meilleurs au concours élève le niveau.</p>`;
+ return form(`Rentrée ${S.annee}–${S.annee+1}`,'Admissions et frais',body,`<button class="btn primary g62-btn-or" data-act="conf-adm">Soumettre au vote et valider la rentrée</button>`).replace('<div class="form">','<div class="form adm62">');
+}
+{const _rp62=renderPending;renderPending=function(p){if(p&&p.type==='admissions'){try{return adm62(p);}catch(err){console.warn('V62 concours',err);}}return _rp62.apply(this,arguments);};}
+{const _ua62=updAdm;updAdm=function(i){_ua62(i);try{const p=S.pending;const pool=p.pools[i];
+ const h=document.getElementById('g62-h-'+i);if(h)h.innerHTML=histo62(pool);
+ const c=document.getElementById('g62-c-'+i);if(c){c.innerHTML=chiffres62(i);}
+ const places=sum(p.pools.map(x=>x.n)),tc=p.totC||sum(p.pools.map(x=>x.cands.length));
+ const pl=document.getElementById('g62-places');if(pl)pl.textContent=nf(places);const se=document.getElementById('g62-sel');if(se)se.textContent=Math.round(tc?places/tc*100:0)+' %';}catch(e){}};}
+/* La proclamation */
+function proclamer62(){
+ const p=S.pending;if(!p||p.type!=='admissions')return;precharger62();
+ const old=document.getElementById('g62-show');if(old)old.remove();
+ const majors=p.pools.filter(x=>x.cands.length).map(x=>({l:x.label.replace(/ \(.*\)$/,''),c:x.cands[0]}));if(!majors.length)return;
+ const m0=majors.find(x=>/6e/.test(x.l))||majors[0];
+ const ov=document.createElement('div');ov.id='g62-show';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Proclamation des résultats du concours');
+ ov.innerHTML=`${defsOr62}<div class="g62-faisceaux" aria-hidden="true"><i></i><i></i></div>${etoiles62(60)}<div class="g62-scene"><div class="g62-suspense"><span class="g62-sur">Proclamation des résultats · session ${S.annee}</span><h2 class="g62-or">Et le major du concours est…</h2><div class="g62-points"><i></i><i></i><i></i></div></div>
+ <div class="g62-revel" hidden><span class="g62-sur">${esc(m0.l)}</span><div class="g62-medaille"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="url(#g62or)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#fff7d6" stroke-width="2" stroke-dasharray="3 4"/><text x="60" y="73" text-anchor="middle" font-size="38" font-weight="900" fill="#7c2d12">1er</text></svg></div>
+ <h2 class="g62-or g62-nom">${esc(m0.c.nom)}</h2><div class="g62-score">${f2(m0.c.concours)}<small>/20</small></div>
+ ${majors.length>1?`<ul class="g62-autres">${majors.filter(x=>x!==m0).map(x=>`<li><span>${esc(x.l)}</span><b>${esc(x.c.nom)}</b><em>${f2(x.c.concours)}/20</em></li>`).join('')}</ul>`:''}
+ <p class="g62-bravo">Félicitations aux ${nf(sum(p.pools.map(x=>x.n)))} admis·es ! Les listes officielles sont affichées au portail du lycée.</p>
+ <button class="btn g62-btn-or" data-act="g62-fermer">Continuer</button></div></div>`;
+ document.body.appendChild(ov);
+ jouer62('trompette',.35);jouerSG61('roulement',.75,.2);
+ setTimeout(()=>{if(!document.body.contains(ov))return;ov.querySelector('.g62-suspense').hidden=true;ov.querySelector('.g62-revel').hidden=false;ov.classList.add('revele');
+  jouer62('bouchon',.6);jouer62('clairon',.55,.1);fanfare62(.15);jouer62('cris',.55,.35);jouer62('foule',.5,.9);jouer62('etincelles',.3,.2);
+  confettis62(220);setTimeout(()=>{confettis62(90,innerWidth*.2,innerHeight*.9);confettis62(90,innerWidth*.8,innerHeight*.9);},250);
+  setTimeout(()=>{if(!document.body.contains(ov))return;fusees62(7);jouer62('feux',.5);jouer62('petards',.35,1.4);jouer62('cris2',.45,2.2);},1400);
+  const b=ov.querySelector('[data-act="g62-fermer"]');if(b)b.focus();},2900);
+ if(!p.g62pro){p.g62pro=true;try{save();}catch(e){}}
+}
+/* Arrivée sur le formulaire : petite pluie dorée, une fois par rentrée */
+{const _r62=render;render=function(){const r=_r62.apply(this,arguments);try{
+ const p=S&&S.pending;if(p&&p.type==='admissions'&&document.querySelector('.adm62'))precharger62();
+ if(p&&p.type==='admissions'&&!p.g62vu&&document.querySelector('.adm62')){p.g62vu=true;setTimeout(()=>{confettis62(120);jouer62('trompette',.3);jouer62('etincelles',.22,.1);},350);}
+ if(UI.tab==='finances'&&document.querySelector('.f62')&&UI._f62a!==S.annee+'-'+S.ledger.length){UI._f62a=S.annee+'-'+S.ledger.length;compter62();}
+ }catch(e){}return r;};}
+function compter62(){
+ if(calme62())return;
+ document.querySelectorAll('[data-f62n]').forEach(el=>{const v=+el.dataset.f62n,fmt=el.dataset.fmt;if(!isFinite(v))return;const t0=performance.now(),D=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),x=v*e;el.textContent=fmt==='M'?moneyS(x):nf(x);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
+}
+
+/* ---------- Page Finances ---------- */
+const COL62={rec:'#338ced',dep:'#e76624',tre:'#00a888'};
+const CATR62=[['État et dotations',/dotation|état|etat|budget de fonctionnement|aide exceptionnelle|subvention|bip/i],['Frais de scolarité',/scolarit|apee|frais|inscription/i],['Services (internat, cantine, locations)',/pension|cantine|location|recette|internat|bus/i],['Dons, galas et prix',/don|gala|collecte|sponsor|prix|tournoi|association|mécène|kermesse/i]];
+const CATD62=[['Personnel',/salaire|surveillant|prime|indemnit|vacataire|recrutement/i],['Bâtiments et travaux',/construction|réparation|rénovation|travaux|entretien|toit|chantier/i],['Pédagogie',/pédagogie|manuels|soutien|séminaire|club|formation|olympiade|examen|harmonis/i],['Social',/social|bourse|cantine/i],['Fonctionnement',/fonctionnement|électricité|eau|carburant|climatisation|registre|bus|internat/i],['Événements et campagnes',/campagne|fête|gala|cérémonie|défilé|portes|voyage|sortie/i]];
+function cat62(l){const L=l.montant>=0?CATR62:CATD62;for(const [n,re] of L)if(re.test(l.label))return n;return l.montant>=0?'Autres recettes':'Autres dépenses';}
+function moisLedger62(ph){const m=/·\s*(.+)$/.exec(ph||'');return m?m[1].trim():(ph||'—');}
+function serie62(){
+ /* le livre est du plus récent au plus ancien : on remonte le temps depuis la trésorerie actuelle */
+ const L=S.ledger;let bal=S.tresor;const pts=[];
+ for(let k=0;k<L.length;k++){const l=L[k];pts.push({ph:l.ph,bal,l});bal-=l.montant;}
+ const debut=bal;const par=[];const vus=new Map();
+ for(const p of pts.slice().reverse()){if(vus.has(p.ph))par[vus.get(p.ph)].bal=p.bal;else{vus.set(p.ph,par.length);par.push({ph:p.ph,bal:p.bal});}}
+ return{debut,par,soldes:pts};
+}
+function courbe62(se){
+ const P=[{ph:'Début d’année',bal:se.debut},...se.par];
+ if(P.length<3)return`<p class="small muted f62-vide">La courbe apparaîtra après les premières opérations de l’année.</p>`;
+ const W=520,H=180,pl=8,pr=8,pt=18,pb=22;const vs=P.map(x=>x.bal);let mn=Math.min(0,...vs),mx=Math.max(...vs);if(mx===mn)mx=mn+1;const sp=mx-mn;mn-=sp*.06;mx+=sp*.08;
+ const X=i=>pl+i/(P.length-1)*(W-pl-pr),Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);
+ const d=P.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.bal).toFixed(1)}`).join(' ');
+ const aire=`${d} L${X(P.length-1).toFixed(1)} ${Y(Math.max(mn,0)).toFixed(1)} L${X(0).toFixed(1)} ${Y(Math.max(mn,0)).toFixed(1)} Z`;
+ const cw=(W-pl-pr)/(P.length-1);
+ const cols=P.map((p,i)=>`<g class="f62-col"><line x1="${X(i).toFixed(1)}" y1="${pt}" x2="${X(i).toFixed(1)}" y2="${H-pb}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="${X(i).toFixed(1)}" cy="${Y(p.bal).toFixed(1)}" r="4.5" fill="${COL62.tre}" stroke="var(--sheet)" stroke-width="2"/><rect x="${(X(i)-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent" data-tip="${esc(p.ph)} : ${moneyS(p.bal)} FCFA"/></g>`).join('');
+ const zero=mn<0?`<line x1="${pl}" y1="${Y(0).toFixed(1)}" x2="${W-pr}" y2="${Y(0).toFixed(1)}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1"/><text x="${W-pr}" y="${(Y(0)-4).toFixed(1)}" font-size="11.5" text-anchor="end" fill="var(--muted)">0 FCFA</text>`:'';
+ const iMax=vs.indexOf(Math.max(...vs)),iMin=vs.indexOf(Math.min(...vs));
+ const lab=(i,t,dy)=>`<text x="${Math.min(W-62,Math.max(62,X(i))).toFixed(1)}" y="${(Y(P[i].bal)+dy).toFixed(1)}" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700">${t} ${moneyS(P[i].bal)}</text>`;
+ return`<svg class="f62-courbe" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de la trésorerie sur l’année, de ${moneyS(se.debut)} à ${moneyS(S.tresor)} FCFA"><defs><linearGradient id="f62ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COL62.tre}" stop-opacity=".35"/><stop offset="1" stop-color="${COL62.tre}" stop-opacity="0"/></linearGradient></defs>
+ <line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="var(--line)"/>${zero}<path d="${aire}" fill="url(#f62ga)"/><path d="${d}" fill="none" stroke="${COL62.tre}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ ${iMax!==iMin?lab(iMax,'max.',-9)+lab(iMin,'min.',16):''}<text x="${pl}" y="${H-5}" font-size="11.5" fill="var(--muted)">${esc(P[0].ph)}</text><text x="${W-pr}" y="${H-5}" font-size="11.5" text-anchor="end" fill="var(--muted)">${esc(P[P.length-1].ph)}</text>${cols}</svg>`;
+}
+function flux62(){
+ const M=[];const idx=new Map();
+ for(const l of S.ledger.slice().reverse()){const m=moisLedger62(l.ph);if(!idx.has(m)){idx.set(m,M.length);M.push({m,r:0,d:0});}const o=M[idx.get(m)];if(l.montant>=0)o.r+=l.montant;else o.d-=l.montant;}
+ if(!M.length)return`<p class="small muted f62-vide">Aucune opération cette année.</p>`;
+ const W=440,H=200,pl=6,pr=6,mid=(H-18)/2,amp=(H-18)/2-8;const mx=Math.max(1,...M.map(o=>Math.max(o.r,o.d)));const cw=(W-pl-pr)/M.length,bw=Math.min(30,cw*.6);
+ let s=`<line x1="${pl}" y1="${mid}" x2="${W-pr}" y2="${mid}" stroke="var(--line)"/>`;
+ M.forEach((o,i)=>{const cx=pl+cw*i+cw/2,hr=o.r/mx*amp,hd=o.d/mx*amp;
+  if(hr>.5)s+=`<path d="M${(cx-bw/2).toFixed(1)} ${mid-1} V${(mid-1-hr+4).toFixed(1)} q0 -4 4 -4 H${(cx+bw/2-4).toFixed(1)} q4 0 4 4 V${mid-1} Z" fill="${COL62.rec}"/>`;
+  if(hd>.5)s+=`<path d="M${(cx-bw/2).toFixed(1)} ${mid+1} V${(mid+1+hd-4).toFixed(1)} q0 4 4 4 H${(cx+bw/2-4).toFixed(1)} q4 0 4 -4 V${mid+1} Z" fill="${COL62.dep}"/>`;
+  s+=`<text x="${cx.toFixed(1)}" y="${H-3}" font-size="12" text-anchor="middle" fill="var(--muted)">${esc(o.m.length>9?o.m.slice(0,8)+'.':o.m)}</text>`;
+  s+=`<rect x="${(cx-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent" data-tip="${esc(o.m)} · recettes ${moneyS(o.r)} · dépenses ${moneyS(o.d)} · solde ${o.r-o.d>=0?'+':'−'}${moneyS(Math.abs(o.r-o.d))} FCFA"/>`;});
+ return`<svg class="f62-flux" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recettes et dépenses par mois">${s}</svg>`;
+}
+function repart62(signe){
+ const T={};let tot=0;for(const l of S.ledger){if(signe>0?l.montant<=0:l.montant>=0)continue;const c=cat62(l),v=Math.abs(l.montant);T[c]=(T[c]||0)+v;tot+=v;}
+ const L=Object.entries(T).sort((a,b)=>b[1]-a[1]);if(!L.length)return`<p class="small muted">Rien pour l’instant.</p>`;
+ const col=signe>0?COL62.rec:COL62.dep;const mx=L[0][1];
+ return`<div class="f62-rep">${L.map(([c,v])=>`<div class="f62-rl" data-tip="${esc(c)} : ${moneyS(v)} FCFA (${Math.round(v/tot*100)} %)"><span class="f62-rn">${esc(c)}</span><span class="f62-rb"><i style="width:${(v/mx*100).toFixed(1)}%;background:${col}"></i></span><span class="f62-rv">${moneyS(v)} <small>${Math.round(v/tot*100)} %</small></span></div>`).join('')}</div>`;
+}
+function sante62(){
+ const cm=coutMensuel();const mois=cm>0?S.tresor/cm:99;
+ if(S.tresor<0)return{t:'Critique',c:'#dc2626',i:'⛔',m:'Trésorerie négative : demandez l’aide de l’État ou réduisez les dépenses.',mois};
+ if(mois<1)return{t:'Tendue',c:'#ea580c',i:'⚠',m:'Moins d’un mois de fonctionnement en caisse.',mois};
+ if(mois<3)return{t:'Fragile',c:'#d97706',i:'◔',m:'Quelques mois d’avance seulement : prudence sur les chantiers.',mois};
+ if(mois<6)return{t:'Saine',c:'#16a34a',i:'✓',m:'La caisse couvre plusieurs mois de fonctionnement.',mois};
+ return{t:'Très saine',c:'#15803d',i:'★',m:'Belle réserve : c’est le moment d’investir.',mois};
+}
+function calendrier62(){
+ const pub=S.type==='public';const MO=['sept.','oct.','nov.','déc.','janv.','févr.','mars','avr.','mai','juin','juil.'];
+ const ev=pub?{0:['Frais d’APEE','Budget de l’État (1re tranche)','Dotation annuelle'],6:['Budget de l’État (2e tranche)']}:{0:['1re tranche de scolarité (50 %)','Dotation annuelle'],4:['2e tranche (30 %)'],7:['3e tranche (20 %)']};
+ const cur=S.semaine>=1&&S.semaine<=36?(()=>{try{const m=dateSem(S.semaine).getMonth();return(m+12-8)%12;}catch(e){return-1;}})():-1;
+ return`<div class="f62-cal">${MO.map((m,i)=>`<div class="f62-cm ${ev[i]?'ev':''} ${i===cur?'cur':''}" ${ev[i]?`data-tip="${esc(ev[i].join(' · '))}"`:''}><span>${m}</span><i></i>${ev[i]?`<small>${esc(ev[i][0])}${ev[i].length>1?' +'+(ev[i].length-1):''}</small>`:''}</div>`).join('')}</div><p class="small muted" style="margin:6px 0 0">Chaque mois : salaires, surveillants, fonctionnement et entretien.${pub?' Les bâtiments sont cofinancés à 50 % par le budget d’investissement public (BIP).':''}</p>`;
+}
+function tFinances62(){
+ const pub=S.type==='public';
+ const rec=sum(S.ledger.filter(l=>l.montant>0).map(l=>l.montant)),dep=-sum(S.ledger.filter(l=>l.montant<0).map(l=>l.montant));const net=rec-dep;
+ const se=serie62();const H=sante62();const cm=coutMensuel();const rc=recouvrement();
+ const masse=sum(S.profs.filter(p=>p.statut!=='fonctionnaire').map(p=>p.sal))+S.surveillants*45000;
+ const F=UI.f62F||'tout';
+ const sol=new Map(se.soldes.map(x=>[x.l,x.bal]));
+ const lignes=S.ledger.filter(l=>F==='tout'||(F==='rec'?l.montant>0:l.montant<0));
+ const r=30,C=2*Math.PI*r;
+ return`<div class="stack f62" style="gap:18px">
+ <section class="f62-hero"><div class="f62-hl"><span class="eyebrow">Trésorerie de l’établissement</span><div class="f62-tres ${S.tresor<0?'neg':''}"><b data-f62n="${Math.round(S.tresor)}" data-fmt="M">${moneyS(S.tresor)}</b><span>FCFA</span></div>
+  <div class="f62-sante" style="--c:${H.c}"><span class="f62-badge">${H.i} ${H.t}</span><span class="small">${H.m}${S.tresor>=0&&cm>0?` Autonomie : <b>${H.mois>=24?'plus de 24':f2(H.mois).replace(/,00$/,'')}</b> mois de fonctionnement.`:''}</span></div>
+  <div class="f62-mini"><span><i style="background:${COL62.rec}"></i>Recettes <b>+${moneyS(rec)}</b></span><span><i style="background:${COL62.dep}"></i>Dépenses <b>−${moneyS(dep)}</b></span><span class="${net>=0?'vert':'rouge'}">Résultat <b>${net>=0?'+':'−'}${moneyS(Math.abs(net))}</b></span></div></div>
+  <div class="f62-hr"><div class="f62-ct"><b>Évolution de la trésorerie · ${S.annee}–${S.annee+1}</b><span class="small muted">Survolez la courbe</span></div>${courbe62(se)}</div>
+ </section>
+ <div class="f62-kpis">
+  <div class="f62-kpi"><span>Coût mensuel estimé</span><b>${moneyS(cm)}</b><small>salaires, surveillants, budgets</small></div>
+  <div class="f62-kpi"><span>Masse salariale</span><b>${moneyS(masse)}</b><small>par mois (hors fonctionnaires)</small></div>
+  <div class="f62-kpi f62-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${rc>=.8?'#16a34a':rc>=.65?'#d97706':'#dc2626'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*rc).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><div><span>Recouvrement des frais</span><b>${Math.round(rc*100)} %</b><small>${rc>=.8?'les familles paient bien':rc>=.65?'des impayés':'beaucoup d’impayés'}</small></div></div>
+  <div class="f62-kpi"><span>${pub?'Frais d’APEE':'Scolarité (1er cycle)'}</span><b>${moneyS(S.frais)}</b><small>par élève et par an</small></div>
+ </div>
+ <div class="f62-duo">
+  <div class="card stack"><div class="f62-ct"><b>Flux de l’année, mois par mois</b><span class="f62-leg"><span><i style="background:${COL62.rec}"></i>Recettes</span><span><i style="background:${COL62.dep}"></i>Dépenses</span></span></div>${flux62()}</div>
+  <div class="card stack"><b>D’où vient l’argent ?</b>${repart62(1)}<b style="margin-top:8px">Où va l’argent ?</b>${repart62(-1)}</div>
+ </div>
+ <div class="card stack"><b>Calendrier des recettes</b>${calendrier62()}</div>
+ <div class="grid">${cardAide()}${cardOptions()}
+  <div class="card stack"><h3>Réglages</h3>
+   <label class="f" for="fin-frais">${pub?'Frais d’APEE par élève et par an (FCFA)':'Scolarité annuelle au 1er cycle (FCFA, +25 % au 2nd cycle)'}<input id="fin-frais" type="number" step="500" min="${pub?5000:30000}" max="${pub?40000:300000}" value="${S.frais}" data-in="frais"></label>
+   <p class="small muted">${pub?'Au-delà de 20 000 FCFA, les parents protestent à chaque rentrée.':'Une scolarité élevée réduit le nombre de candidats et le taux de recouvrement.'} Prise en compte à la prochaine échéance.</p>
+   <label class="f" for="fin-taille">Taille maximale d’une division<input id="fin-taille" type="number" min="25" max="120" value="${S.tailleMax}" data-in="taille"></label>
+   <p class="small muted">Utilisée à la rentrée pour répartir les élèves. Au-delà de 55 élèves, les notes baissent.</p>
+   ${budgetBloc()}
+   <label class="row" for="fin-soutien"><input id="fin-soutien" type="checkbox" data-in="soutien" ${S.soutien?'checked':''}> Cours de soutien toute l’année pour les classes d’examen (120 000 FCFA/mois)</label>
+  </div></div>
+ <div class="card stack"><div class="row between"><h3 style="margin:0">Livre de comptes ${S.annee}–${S.annee+1}</h3><div class="inf6-filtres">${[['tout','Tout',S.ledger.length],['rec','Recettes',S.ledger.filter(l=>l.montant>0).length],['dep','Dépenses',S.ledger.filter(l=>l.montant<0).length]].map(([k,l,n])=>`<button class="inf6-chip" data-act="f62-f" data-f="${k}" aria-pressed="${F===k}">${l} <span>${n}</span></button>`).join('')}</div></div>
+ <div class="scroll"><table class="tbl f62-livre"><thead><tr><th>Période</th><th>Opération</th><th>Catégorie</th><th class="n">Montant (FCFA)</th><th class="n">Solde</th></tr></thead><tbody>
+ ${lignes.map(l=>`<tr><td class="muted">${esc(l.ph)}</td><td>${esc(l.label)}</td><td><span class="f62-cat" style="--c:${l.montant<0?COL62.dep:COL62.rec}">${esc(cat62(l))}</span></td><td class="n ${l.montant<0?'rouge':'vert'}">${l.montant<0?'−':'+'}${nf(Math.abs(l.montant))}</td><td class="n muted">${nf(sol.get(l)??0)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Aucune opération.</td></tr>'}
+ </tbody></table></div></div></div>`;
+}
+tFinances=function(){try{return tFinances62();}catch(err){console.warn('V62 finances',err);return'<p class="note">Finances indisponibles.</p>';}};
+
+/* ---------- Infobulles des graphiques ---------- */
+if(typeof document!=='undefined'&&document.addEventListener){
+ let tip=null;const montrer=(el,x,y)=>{if(!tip){tip=document.createElement('div');tip.className='tip62';tip.setAttribute('role','tooltip');document.body.appendChild(tip);}tip.textContent=el.getAttribute('data-tip');tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';tip.style.top=Math.max(6,y-h-14)+'px';};
+ document.addEventListener('mousemove',e=>{const el=e.target&&e.target.closest&&e.target.closest('[data-tip]');if(el&&el.closest('.f62,.adm62'))montrer(el,e.clientX,e.clientY);else if(tip)tip.hidden=true;},{passive:true});
+ document.addEventListener('touchstart',e=>{const el=e.target&&e.target.closest&&e.target.closest('[data-tip]');if(el&&el.closest('.f62,.adm62')){const t=e.touches[0];montrer(el,t.clientX,t.clientY);}else if(tip)tip.hidden=true;},{passive:true});
+}
+
+(function(){if(document.getElementById('v62css'))return;const st=document.createElement('style');st.id='v62css';st.textContent=`
+.fx62{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10050}
+.tip62{position:fixed;z-index:10060;pointer-events:none;background:rgba(15,23,42,.94);color:#f8fafc;font-size:.8rem;line-height:1.35;padding:6px 10px;border-radius:8px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* --- Gala du concours --- */
+.adm62{--g62-gris:color-mix(in srgb,var(--muted) 45%,transparent)}
+.g62-hero{position:relative;overflow:hidden;border-radius:18px;padding:22px 18px 18px;margin-bottom:14px;color:#fef9c3;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#3b0764 0%,#1e1b4b 38%,#0b0820 100%);border:1px solid #a16207;box-shadow:0 0 0 1px rgba(250,204,21,.25) inset,0 18px 50px -20px rgba(250,204,21,.45)}
+.g62-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#fde68a,#b45309,#facc15,#fff7cc,#a16207,#fde68a);background-size:300% 300%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:g62bord 6s linear infinite;pointer-events:none}
+@keyframes g62bord{to{background-position:300% 0}}
+.g62-faisceaux{position:absolute;inset:0;pointer-events:none}.g62-faisceaux i{position:absolute;top:-30%;width:46%;height:160%;background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(253,230,138,.22) 12deg,transparent 26deg);filter:blur(4px);transform-origin:50% 0;animation:g62spot 7s ease-in-out infinite alternate}
+.g62-faisceaux i:first-child{left:-6%}.g62-faisceaux i:last-child{right:-6%;animation-delay:-3.5s;animation-direction:alternate-reverse}
+@keyframes g62spot{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.g62-etoiles{position:absolute;inset:0;pointer-events:none}.g62-etoiles i{position:absolute;width:calc(6px*var(--s));height:calc(6px*var(--s));background:radial-gradient(circle,#fff 0 18%,#fde68a 30%,transparent 70%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:g62scint 3.2s ease-in-out infinite}
+@keyframes g62scint{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.g62-titre{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+.g62-laurier{width:44px;height:88px;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(250,204,21,.4))}.g62-laurier.d{transform:scaleX(-1)}
+.g62-sur{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#fde68a;opacity:.85}
+.g62-or{margin:4px 0;font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1.1;font-weight:900;background:linear-gradient(100deg,#b45309 0%,#facc15 22%,#fff7cc 38%,#facc15 52%,#a16207 70%,#fde68a 88%,#b45309 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g62brille 4.5s linear infinite;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(250,204,21,.35))}
+@keyframes g62brille{to{background-position:250% center}}
+.g62-sess{font-size:.85rem;color:#fef3c7;opacity:.9}
+.g62-proclame{position:relative;display:inline-block;margin-top:8px;padding:.2rem .9rem;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.6);color:#fde68a;font-weight:700;font-size:.78rem;letter-spacing:.08em}
+.g62-meds{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:16px}
+.g62-med{display:flex;flex-direction:column;align-items:center;gap:1px;padding:12px 8px;border-radius:14px;background:linear-gradient(180deg,rgba(250,204,21,.14),rgba(250,204,21,.03));border:1px solid rgba(250,204,21,.38)}
+.g62-med b{font-size:1.6rem;font-weight:900;color:#fde68a;line-height:1.1;font-variant-numeric:tabular-nums}.g62-med span{font-size:.72rem;color:#fef3c7;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.g62-med small{font-size:.72rem;font-weight:700}.g62-med small.up{color:#4ade80}.g62-med small.down{color:#f87171}
+.g62-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.g62-btn-or{position:relative;overflow:hidden;border:1px solid #a16207!important;color:#1c1300!important;font-weight:800!important;background:linear-gradient(100deg,#b45309,#facc15 30%,#fff3b0 45%,#facc15 60%,#ca8a04)!important;background-size:220% auto!important;animation:g62brille 3.5s linear infinite;box-shadow:0 6px 20px -8px rgba(250,204,21,.8)}
+.g62-btn-or:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.g62-podium{margin:4px 0 16px;padding:14px 10px 0;border-radius:16px;background:radial-gradient(90% 120% at 50% 100%,rgba(250,204,21,.14),transparent 70%);border:1px solid color-mix(in srgb,#facc15 30%,var(--line))}
+.g62-podium h3{margin:0 0 10px;text-align:center;font-size:1rem}.g62-podium h3 span{background:linear-gradient(90deg,#ca8a04,#facc15,#ca8a04);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g62-marches{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px}
+.g62-place{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;animation:g62monte .8s cubic-bezier(.2,.9,.3,1.3) both}
+.g62-place.p1{animation-delay:.25s}.g62-place.p2{animation-delay:.1s}.g62-place.p3{animation-delay:.4s}
+@keyframes g62monte{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.g62-place b{font-size:.86rem;line-height:1.2;overflow-wrap:anywhere}.g62-note{font-weight:900;font-size:1.05rem;font-variant-numeric:tabular-nums}.g62-note small{font-size:.7rem;color:var(--muted);font-weight:600}
+.g62-ava{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#1c1300;box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--m),0 8px 18px -6px var(--m)}
+.g62-place.p1 .g62-ava{width:72px;height:72px;font-size:1.3rem}
+.g62-ava em{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.78rem;background:var(--m);color:#1c1300;box-shadow:0 0 0 2px var(--sheet)}
+.g62-place.m-or{--m:#facc15}.g62-place.m-ar{--m:#cbd5e1}.g62-place.m-br{--m:#d97706}
+.m-or .g62-ava{background:radial-gradient(circle at 30% 25%,#fff7cc,#facc15 55%,#a16207)}.m-ar .g62-ava{background:radial-gradient(circle at 30% 25%,#fff,#cbd5e1 55%,#64748b)}.m-br .g62-ava{background:radial-gradient(circle at 30% 25%,#fed7aa,#d97706 55%,#7c2d12)}
+.g62-socle{width:100%;margin-top:6px;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--m) 55%,var(--sheet)),color-mix(in srgb,var(--m) 18%,var(--sheet)));border:1px solid color-mix(in srgb,var(--m) 60%,transparent);border-bottom:0}
+.g62-socle span{font-size:1.4rem;font-weight:900;color:var(--ink)}.g62-socle small{font-size:.66rem;color:var(--muted)}
+.p1 .g62-socle{height:100px}.p2 .g62-socle{height:78px}.p3 .g62-socle{height:62px}.g62-socle{overflow:hidden}
+.g62-pool{position:relative;padding:14px;border-radius:16px;margin-bottom:12px;background:var(--sheet);border:1px solid color-mix(in srgb,#facc15 35%,var(--line));box-shadow:0 10px 30px -18px rgba(250,204,21,.6)}
+.g62-pool-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}.g62-pool-h p{margin:2px 0 0}
+.g62-chip{font-size:.74rem;padding:.2rem .6rem;border-radius:999px;background:color-mix(in srgb,#facc15 14%,var(--sheet));border:1px solid color-mix(in srgb,#facc15 45%,transparent);white-space:nowrap}
+.g62-pool-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:center;margin:10px 0 6px}
+.g62-histo{width:100%;height:auto;display:block}
+.g62-bigs{display:grid;gap:6px}
+.g62-big{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:10px;background:var(--soft)}.g62-big span{font-size:.72rem;color:var(--muted);flex:1}.g62-big b{font-size:1.3rem;font-weight:900;font-variant-numeric:tabular-nums;animation:g62pouls .35s ease}.g62-big small{font-size:.7rem;color:var(--muted)}
+@keyframes g62pouls{from{transform:scale(1.18);color:#facc15}}
+.g62-lab{display:block;margin-top:4px}
+.g62-range{width:100%;accent-color:#eab308;height:22px}
+.g62-range::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#a16207,#facc15,#fff3b0)}
+.g62-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7cc,#facc15 60%,#a16207);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.g62-range{-webkit-appearance:none;appearance:none;background:transparent}
+.g62-range::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#a16207,#facc15,#fff3b0)}
+.g62-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7cc,#facc15 60%,#a16207);border:2px solid #fff}
+/* --- Proclamation --- */
+#g62-show{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;overflow-y:auto;overflow-x:hidden;padding:20px;background:radial-gradient(110% 80% at 50% 0%,#4c1d95 0%,#1e1b4b 40%,#05030f 100%);color:#fef9c3;text-align:center;animation:g62ouvre .5s ease both}
+@keyframes g62ouvre{from{opacity:0}}
+.g62-scene{position:relative;max-width:640px;width:100%}
+.g62-points{display:flex;justify-content:center;gap:10px;margin-top:18px}.g62-points i{width:14px;height:14px;border-radius:50%;background:#facc15;animation:g62pt 1s ease-in-out infinite}.g62-points i:nth-child(2){animation-delay:.18s}.g62-points i:nth-child(3){animation-delay:.36s}
+@keyframes g62pt{50%{transform:translateY(-12px);opacity:.4}}
+.g62-suspense .g62-or{font-size:clamp(1.6rem,6vw,2.8rem)}
+.g62-revel{animation:g62zoom .9s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes g62zoom{from{opacity:0;transform:scale(.6)}}
+.g62-medaille{width:120px;height:120px;margin:10px auto 4px;filter:drop-shadow(0 0 26px rgba(250,204,21,.75));animation:g62tourne 6s ease-in-out infinite}
+@keyframes g62tourne{0%,100%{transform:rotateY(-28deg) scale(1)}50%{transform:rotateY(28deg) scale(1.06)}}
+.g62-nom{font-size:clamp(1.8rem,7vw,3.2rem)!important}
+.g62-score{font-size:2.2rem;font-weight:900;color:#fde68a;font-variant-numeric:tabular-nums}.g62-score small{font-size:1rem;opacity:.75}
+.g62-autres{list-style:none;padding:0;margin:14px auto 6px;max-width:520px;display:grid;gap:6px}
+.g62-autres li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.3);text-align:left}
+.g62-autres span{flex:1;font-size:.76rem;opacity:.85}.g62-autres b{color:#fde68a}.g62-autres em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.g62-bravo{margin:12px 0 16px;color:#fef3c7}
+#g62-show .g62-faisceaux i{background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(253,230,138,.3) 12deg,transparent 26deg)}
+#g62-show.revele{animation:g62flash .7s ease}
+@keyframes g62flash{0%{box-shadow:inset 0 0 0 100vmax rgba(255,247,204,.65)}100%{box-shadow:inset 0 0 0 100vmax rgba(255,247,204,0)}}
+@media (max-width:640px){.g62-pool-g{grid-template-columns:1fr}.g62-bigs{grid-template-columns:repeat(3,1fr)}.g62-big{flex-direction:column;align-items:flex-start;gap:0}.g62-big b{font-size:1.1rem}.g62-laurier{width:30px;height:62px}.g62-meds{grid-template-columns:1fr 1fr}.g62-med b{font-size:1.3rem}.g62-ava{width:48px;height:48px}.g62-place.p1 .g62-ava{width:58px;height:58px}.g62-socle small{display:none}.g62-place b{font-size:.78rem}.p1 .g62-socle{height:84px}.p2 .g62-socle{height:62px}.p3 .g62-socle{height:46px}}
+/* --- Finances --- */
+.f62-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;padding:20px;border-radius:var(--r-lg,16px);border:1px solid var(--line);background:radial-gradient(100% 140% at 0% 0%,color-mix(in srgb,#00a888 16%,transparent),transparent 60%),var(--sheet);box-shadow:var(--shadow)}
+.f62-tres{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}.f62-tres b{font-size:clamp(2rem,5vw,2.9rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.f62-tres span{color:var(--muted);font-weight:700}
+.f62-tres.neg b{color:#dc2626}
+.f62-sante{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,var(--sheet))}
+.f62-badge{align-self:flex-start;font-weight:800;font-size:.8rem;padding:.15rem .6rem;border-radius:999px;background:var(--c);color:#fff}
+.f62-mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem}.f62-mini i,.f62-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.f62-hr{min-width:0}.f62-ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.f62-courbe,.f62-flux{width:100%;height:auto;display:block}
+.f62-col line,.f62-col circle{opacity:0;transition:opacity .12s}.f62-col:hover line,.f62-col:hover circle{opacity:1}
+.f62-vide{padding:30px 0;text-align:center}
+.f62-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.f62-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow)}
+.f62-kpi span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.f62-kpi b{font-size:1.35rem;font-variant-numeric:tabular-nums}.f62-kpi small{font-size:.74rem;color:var(--muted)}
+.f62-ring{flex-direction:row;align-items:center;gap:12px}.f62-ring svg{width:64px;height:64px;flex:0 0 auto}.f62-ring>div{display:flex;flex-direction:column;gap:2px}
+.f62-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.f62-leg{display:flex;gap:12px;font-size:.8rem;color:var(--muted)}
+.f62-rep{display:grid;gap:7px}.f62-rl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.84rem}
+.f62-rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f62-rb{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.f62-rb i{display:block;height:100%;border-radius:0 4px 4px 0}
+.f62-rv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.f62-rv small{color:var(--muted);margin-left:4px}
+.f62-cal{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:6px}
+.f62-cm{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:10px;background:var(--soft);font-size:.74rem;text-align:center;min-width:0}
+.f62-cm i{width:9px;height:9px;border-radius:50%;background:var(--line)}.f62-cm.ev i{background:${'#338ced'};box-shadow:0 0 0 4px color-mix(in srgb,#338ced 25%,transparent)}
+.f62-cm small{font-size:.62rem;line-height:1.2;color:var(--muted);overflow-wrap:anywhere}.f62-cm.cur{outline:2px solid #00a888;outline-offset:-2px}
+.f62-cat{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;white-space:nowrap}.f62-cat::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+@media (max-width:760px){.f62-hero{grid-template-columns:1fr}.f62-cal{grid-template-columns:repeat(6,minmax(0,1fr))}.f62-cm small{display:none}.f62-rl{grid-template-columns:minmax(0,1fr) auto}.f62-rb{grid-column:1/-1;order:3}}
+@media (prefers-reduced-motion:reduce){.g62-hero::after,.g62-faisceaux i,.g62-etoiles i,.g62-or,.g62-btn-or,.g62-medaille,.g62-place,.g62-points i{animation:none}}
+`;document.head.appendChild(st);})();
+setTimeout(()=>{try{
+ A['g62-proclame']=()=>{try{reveilSG61();}catch(e){}proclamer62();};
+ A['g62-fermer']=()=>{const o=document.getElementById('g62-show');if(o)o.remove();render();};
+ A['f62-f']=d=>{UI.f62F=['tout','rec','dep'].includes(d.f)?d.f:'tout';render();};
+}catch(e){console.warn('V62 actions',e);}},0);
 
 /* ================= Actions ================= */
 const A={

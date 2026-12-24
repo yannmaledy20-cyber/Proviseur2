@@ -2,6 +2,21 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 62 : le gala des concours et la nouvelle page Finances
+- **Concours d’admission en mode gala** : bandeau violet et or, titre doré qui scintille, lauriers, projecteurs qui balaient la scène et étoiles. Des médaillons dorés affichent le nombre de candidats (avec l’évolution par rapport à l’an dernier), les places attribuées, le taux d’admission et la moyenne des candidats. Une pluie de confettis accompagne l’ouverture des admissions.
+- **Podium des majors** du concours d’entrée en 6e : or, argent et bronze, avec les initiales dans une médaille, la note et une marche par place.
+- **Chaque concours** a son histogramme des notes. Les admis apparaissent en doré, une ligne pointillée marque la barre d’admission, et une infobulle s’affiche au survol. Trois grands chiffres (admis, barre d’admission, taux de sélection) se mettent à jour en direct quand on fait glisser le curseur doré.
+- **Bouton « Proclamer les résultats »** : la scène plonge dans le noir, un roulement de tambour annonce « Et le major du concours est… », puis la médaille d’or et le nom du major apparaissent, avec ceux des autres concours. Clairon, fanfare, bouchon de champagne, cris de joie, applaudissements, confettis et feux d’artifice. La proclamation peut être rejouée.
+- **Page Finances refaite** :
+  - la trésorerie en grand, avec un badge de santé (*critique*, *tendue*, *fragile*, *saine*, *très saine*) et le nombre de mois de fonctionnement couverts ;
+  - la courbe de la trésorerie sur l’année, qui affiche le solde au survol ;
+  - les recettes et les dépenses mois par mois (barres au-dessus et en dessous de l’axe) ;
+  - « D’où vient l’argent ? » et « Où va l’argent ? » par catégorie (personnel, bâtiments, pédagogie, social, fonctionnement…) ;
+  - le recouvrement des frais en anneau et un calendrier des recettes de septembre à juillet ;
+  - un livre de comptes filtrable (tout, recettes, dépenses), avec la catégorie et le solde après chaque opération.
+- Un son de caisse enregistreuse accompagne l’ouverture de l’onglet Finances. Les animations se calment si le système demande moins de mouvement.
+- Sons : BigSoundBank (Joseph Sardin), licence CC0 (domaine public). La fanfare est synthétisée par le jeu. Voir `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 61 : des sons dans la gestion et une nouvelle page Infrastructure
 - **Sons de la gestion** : le jeu n’est plus silencieux entre deux visites 3D. Chaque action a son petit son : clic des boutons, page qui tourne en changeant d’onglet, cloche de l’école à chaque nouvelle semaine, marteau puis carillon à la fin d’un chantier, signature au recrutement, pièces quand l’argent rentre, notification quand un événement arrive, coup de maillet au conseil de classe, roulement de tambour puis applaudissements à la proclamation des résultats, petit son grave quand une mauvaise nouvelle tombe.
 - **Ambiance de fond** : oiseaux, rumeur des salles de classe, récréation au loin, et de temps en temps une moto qui passe, un coq ou un tam-tam. L’ambiance suit l’heure (aube, jour, soir, nuit) et le calendrier : pas de récréation pendant les vacances. Elle se coupe pendant les visites 3D, qui ont leur propre son, et quand l’onglet du navigateur est caché.
@@ -255,7 +270,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 43 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 44 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
