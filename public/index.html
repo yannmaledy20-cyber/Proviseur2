@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 59';
+const VERSION_JEU='Version 60';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11497,6 +11497,137 @@ ${L(EN?'School':'Établissement',esc(S.nom))}<div class="r58-l2">${L(EN?'Centre'
    return`<tr><td>${el?`<img class="v40-img" data-v40="p|e|${el.id}" alt="" width="30" height="38" loading="lazy">`:''}</td><td class="n">${tableV33(c,an)}</td><td>${esc(c.nom)}</td><td>${esc(c.div||'')}</td><td class="n ${EN?'':nCls(c.moy)}">${c.fraude?'—':EN?pas:f2(tronq58(c.moy))}</td><td>${c.fraude?'<span class="chip bad">Annulé (fraude)</span>':c.admis?`<span class="chip ok">${esc(EN?'Passed':c.mention?'Admis · '+c.mention:'Admis')}</span>`:`<span class="chip">${EN?'Failed':'Ajourné'}</span>`}</td><td><button class="btn sm" data-act="rel-voir" data-id="${c.id}">Relevé</button></td></tr>`;}).join('')}</tbody></table></div>`,
   `<button class="btn primary" data-act="rel-retour">${st===S.pending?'← Résultats':'Fermer'}</button>`);
  }catch(e){console.warn('V58 relevés',e);return _rr58(st);}};}
+
+/* ================= V60 : les copies (devoirs de séquence et copies d'examen) ================= */
+/* Devoir : copie double à grands carreaux (Seyès), écriture de l'élève (encre, soin, ratures selon le niveau),
+   correction au stylo rouge (points dans la marge, coches, soulignements, commentaires, note entourée, visa).
+   Examen : copie officielle imprimée avec coin à rabattre (anonymat), numéro d'anonymat tamponné, cadre du correcteur. */
+const MOIS60=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function css60(){try{if(typeof document==='undefined'||!document.head||!document.createElement||document.getElementById('cp60css'))return;const st=document.createElement('style');st.id='cp60css';st.textContent=`
+.form:has(.cp6){max-width:min(820px,97vw)!important;width:min(820px,97vw)}
+.cp6-pile{position:relative;max-width:720px;margin:6px auto 4px;padding:0 6px 10px}
+.cp6-pile::before,.cp6-pile::after{content:"";position:absolute;inset:8px 2px 2px 10px;background:#f6f1e1;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.35);transform:rotate(1.6deg)}
+.cp6-pile::after{inset:5px 8px 6px 4px;background:#faf6ea;transform:rotate(-1.1deg)}
+.cp6{--enc:#1e3a8a;--rouge:#d0141b;--l:30px;position:relative;z-index:1;background-color:#fffdf7;color:var(--enc);border-radius:2px;box-shadow:0 10px 26px rgba(0,0,0,.42);text-align:left;overflow:hidden;
+ background-image:linear-gradient(90deg,transparent 73px,#e05a6a 73px,#e05a6a 74.5px,transparent 74.5px),
+ repeating-linear-gradient(180deg,transparent 0 calc(var(--l) - 1px),rgba(75,110,190,.42) calc(var(--l) - 1px) var(--l)),
+ repeating-linear-gradient(180deg,transparent 0 calc(var(--l)/4 - 1px),rgba(120,160,220,.17) calc(var(--l)/4 - 1px) calc(var(--l)/4)),
+ repeating-linear-gradient(90deg,transparent 0 calc(var(--l) - 1px),rgba(120,160,220,.2) calc(var(--l) - 1px) var(--l));
+ background-position:0 0,0 14px,0 14px,74px 0;padding:14px 22px 26px 86px;font-size:17px;line-height:var(--l)}
+.cp6::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 0,rgba(160,130,60,.08),transparent 40%),radial-gradient(ellipse at 0 100%,rgba(160,130,60,.07),transparent 45%)}
+.cp6-m{font-family:"Segoe Print","Ink Free","Bradley Hand","Noteworthy","Comic Neue","Comic Sans MS",cursive;color:var(--enc)}
+.cp6-r{font-family:"Ink Free","Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive;color:var(--rouge);font-weight:700}
+.cp6-tete{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:var(--l)}
+.cp6-tete .g{font-size:15px}
+.cp6-tete .g b{font-weight:400}
+.cp6-ti{text-align:center;margin:0 0 calc(var(--l)/2)}
+.cp6-ti span{display:inline-block;font-size:19px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-style:double}
+.cp6-ti small{display:block;font-size:14px;margin-top:-4px}
+.cp6-note{position:relative;width:118px;height:84px;display:grid;place-items:center;transform:rotate(-7deg);margin:-4px 4px 0 0}
+.cp6-note svg{position:absolute;inset:0;width:100%;height:100%}
+.cp6-note .v{font-size:27px;line-height:1;position:relative}
+.cp6-note .v small{font-size:15px}
+.cp6-appr{font-size:16px;line-height:24px;transform:rotate(-1.6deg);transform-origin:left;margin:-6px 0 calc(var(--l)/2);max-width:78%}
+.cp6-appr .vis{display:inline-block;margin-left:10px;vertical-align:middle}
+.cp6-ex{position:relative;margin-bottom:calc(var(--l)/2)}
+.cp6-ex h5{margin:0;font-size:17px;font-weight:400;line-height:var(--l)}
+.cp6-ex h5 u{text-decoration-thickness:1.4px;text-underline-offset:4px}
+.cp6-ex h5 .cons{font-size:15px;opacity:.92}
+.cp6-rep{position:relative}
+.cp6-rep.faux{text-decoration:underline wavy var(--rouge);text-decoration-thickness:1.3px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.cp6-rep.part .fin{border-bottom:2px solid var(--rouge)}
+.cp6-rat{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85;margin-right:6px}
+.cp6-pts{position:absolute;left:-84px;top:0;width:70px;text-align:center;font-size:16px;line-height:var(--l);transform:rotate(-4deg)}
+.cp6-pts i{display:block;font-style:normal;font-size:13px;line-height:16px;margin-top:-4px}
+.cp6-ck{display:inline-block;margin-left:8px;font-size:22px;line-height:1;transform:rotate(-8deg) translateY(2px)}
+.cp6-com{display:inline-block;margin-left:10px;font-size:15px;transform:rotate(-3deg)}
+.cp6-tache{position:absolute;width:22px;height:16px;border-radius:50% 40% 55% 45%;background:radial-gradient(circle at 40% 40%,var(--enc),transparent 70%);opacity:.32;pointer-events:none}
+.cp6-tot{display:flex;justify-content:flex-end;gap:14px;align-items:center;margin-top:calc(var(--l)/2);font-size:17px}
+.cp6-tot b{font-weight:700;border-bottom:3px double var(--rouge);padding:0 4px}
+.cp6-vis{display:inline-block;vertical-align:middle}
+.cp6-vis svg{width:90px;height:34px}
+/* copie d'examen */
+.cp6.ex{padding-top:0}
+.cp6-off{margin:0 -22px 12px -86px;background:#fff;border-bottom:2px solid var(--oc,#1e3a8a);color:#1c1917;font-family:Georgia,"Times New Roman",serif}
+.cp6-band{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 14px 6px;font-size:10.5px;line-height:1.35;text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.cp6-band b{font-size:11.5px}.cp6-band i{text-transform:none}
+.cp6-band .ti{font:700 15px/1.2 Georgia,serif;letter-spacing:.2em;color:var(--oc,#1e3a8a)}
+.cp6-grid{display:grid;grid-template-columns:1.25fr 1fr;border-top:1px solid #a8a29e}
+.cp6-rabat{position:relative;padding:8px 14px 10px;border-right:2px dashed #78716c;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(0,0,0,.025) 9px 10px)}
+.cp6-rabat .lab{font:700 9.5px/1.2 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#78716c;margin-bottom:4px}
+.cp6-rabat .cis{position:absolute;right:-11px;top:-2px;font-size:15px;color:#57534e;transform:rotate(90deg)}
+.cp6-champ{display:flex;gap:6px;align-items:baseline;font-size:11px;line-height:26px;border-bottom:1px dotted #a8a29e}
+.cp6-champ span{white-space:nowrap;color:#44403c;font-variant:small-caps;letter-spacing:.03em}
+.cp6-champ b{font-weight:400;font-size:15px;color:var(--enc)}
+.cp6-corr{padding:8px 14px 10px;position:relative}
+.cp6-corr .lab{font:700 9.5px/1.2 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#991b1b;margin-bottom:4px}
+.cp6-cnote{display:flex;align-items:center;gap:10px;border:1.5px solid #991b1b;border-radius:3px;padding:2px 10px;margin:4px 0 6px}
+.cp6-cnote span{font:11px Georgia,serif;color:#44403c;font-variant:small-caps}
+.cp6-cnote b{font-size:26px;line-height:38px;white-space:nowrap}
+.cp6-anon{position:absolute;font:700 13px/1 "Courier New",monospace;color:#6d28d9;border:2px solid #6d28d9;border-radius:3px;padding:3px 6px;transform:rotate(-6deg);opacity:.8;mix-blend-mode:multiply;letter-spacing:.06em;background:rgba(255,255,255,.2)}
+.cp6-infos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;padding:4px 14px 8px;border-top:1px solid #d6d3d1}
+.cp6-consigne{font:italic 10.5px/1.4 Georgia,serif;color:#57534e;padding:0 14px 8px}
+@media (max-width:640px){.cp6{--l:26px;font-size:15px;padding:12px 12px 20px 58px;background-image:linear-gradient(90deg,transparent 48px,#e05a6a 48px,#e05a6a 49.5px,transparent 49.5px),repeating-linear-gradient(180deg,transparent 0 calc(var(--l) - 1px),rgba(75,110,190,.42) calc(var(--l) - 1px) var(--l)),repeating-linear-gradient(180deg,transparent 0 calc(var(--l)/4 - 1px),rgba(120,160,220,.17) calc(var(--l)/4 - 1px) calc(var(--l)/4)),repeating-linear-gradient(90deg,transparent 0 calc(var(--l) - 1px),rgba(120,160,220,.2) calc(var(--l) - 1px) var(--l));background-position:0 0,0 12px,0 12px,49px 0}
+ .cp6-pts{left:-58px;width:50px;font-size:13px}.cp6-note{width:92px;height:66px}.cp6-note .v{font-size:21px}.cp6-note .v small{font-size:12px}.cp6-tete .g{font-size:13px}.cp6-ex h5{font-size:15px}.cp6-ex h5 .cons{font-size:13px}.cp6-appr{max-width:100%}
+ .cp6-off{margin:0 -12px 10px -58px}.cp6-band{grid-template-columns:1fr auto}.cp6-band>div:last-child{display:none}.cp6-grid{grid-template-columns:1fr}.cp6-rabat{border-right:none;border-bottom:2px dashed #78716c}.cp6-rabat .cis{right:8px;top:auto;bottom:-12px;transform:none}.cp6-cnote b{font-size:20px}.cp6-infos{grid-template-columns:1fr 1fr}}
+`;document.head.appendChild(st);}catch(e){}}
+css60();
+function initiales60(n){return String(n||'').replace(/^(M\.|Mme|Mlle|Dr)\s+/,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('.')+'.';}
+function visa60(seed,nom){const r=rng(seed);let d=`M4 ${22+r()*4}`,x=4;for(let i=0;i<4;i++){x+=10+r()*8;d+=` q ${3+r()*5} ${-16-r()*8} ${8+r()*5} ${r()*12-2}`;}d+=` M6 ${30+r()*2} l ${x-2} ${-4+r()*3}`;
+ return`<span class="cp6-vis cp6-r" title="Visa"><span style="font-size:14px;margin-right:2px">${esc(initiales60(nom))}</span><svg viewBox="0 0 ${x+12} 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;}
+const RAT60=['donc','car','le','on a','parce que','alors','x ='];
+const renderCopie60=function(cd){
+ const e=cd.e||{},EN=cd.EN,ex=cd.ex,r=rng((e.id||1)*977+(cd.s||'').length*131+(ex?7:cd.q==null?3:cd.q*11));
+ const soin=cd.note>=14?2:cd.note>=9?1:0;
+ const enc=r()<.2?'#141414':r()<.5?'#1d3a9e':'#203f8f';
+ const rot=(r()-.5)*(soin===0?1.2:.5);
+ const sexe=e.sexe==='F';
+ const ex60=cd.exs.map((x,i)=>{
+  const t=x.max?x.pts/x.max:0,part=!x.faux&&t<.6;
+  const rat=(soin===0&&r()<.55)||(soin===1&&r()<.25)?`<s class="cp6-rat">${esc(RAT60[Math.floor(r()*RAT60.length)])}</s>`:'';
+  let rep=esc(x.rep);if(part){const k=rep.lastIndexOf(' ',Math.floor(rep.length*.55));if(k>4)rep=rep.slice(0,k)+' <span class="fin">'+rep.slice(k+1)+'</span>';}
+  const ck=t>=.6?`<span class="cp6-ck cp6-r">✓</span>`:x.faux?`<span class="cp6-ck cp6-r">✗</span>`:`<span class="cp6-ck cp6-r" style="font-size:18px">~</span>`;
+  const tache=soin===0&&r()<.35?`<span class="cp6-tache" style="left:${20+Math.floor(r()*60)}%;top:${Math.floor(r()*24)}px"></span>`:'';
+  const pts=EN&&ex?`${ptsTxt(x.pts*5)}<i>/${x.max*5}</i>`:`${ptsTxt(x.pts)}<i>/${x.max}</i>`;
+  return`<div class="cp6-ex">${tache}<span class="cp6-pts cp6-r">${pts}</span>
+<h5 class="cp6-m"><u>${EN?'Question':({PHILO:'Sujet',FR:'Question',LIT:'Question',HG:'Question',ECM:'Question'}[cd.s]||'Exercice')} ${i+1}</u> : <span class="cons">${esc(x.q)}</span></h5>
+<div class="cp6-m cp6-rep ${x.faux?'faux':part?'part':''}" style="transform:rotate(${(rot+(r()-.5)*.4).toFixed(2)}deg)">${rat}${rep}</div>
+<div>${ck}<span class="cp6-com cp6-r">${esc(x.com)}</span></div></div>`;}).join('');
+ const tot=EN&&ex?`${ptsTxt(Math.round(cd.note*5*4)/4)} / 100`:`${f2(cd.note)} / 20`;
+ if(!ex){
+  const q=cd.q,mois=[9,10,0,1,3,4][q==null?0:q]??9,an=(S.annee||2026)+(mois<8?1:0),jour=5+Math.floor(r()*20);
+  const matm=/^[A-Z]{2,}/.test(cd.mat)?cd.mat:cd.mat.charAt(0).toLowerCase()+cd.mat.slice(1);const titre=q!=null?(EN?`${cd.mat} test N°${q+1}`:`Devoir de ${matm} n°${q+1}`):(EN?`${cd.mat} class test`:`Interrogation écrite de ${matm}`);
+  const sous=q!=null?(EN?`Sequence ${q+1}`:`${q+1}${q?'e':'re'} séquence`):'';
+  const cercle=`<svg viewBox="0 0 118 84" aria-hidden="true"><path d="M60 6 C 100 4,116 26,112 46 C 108 70,80 80,54 79 C 22 78,4 62,6 40 C 8 20,30 8,66 9" fill="none" stroke="#d0141b" stroke-width="3" stroke-linecap="round"/></svg>`;
+  return`<div class="cp6-pile"><div class="cp6" style="--enc:${enc}">
+<div class="cp6-tete"><div class="g cp6-m">${EN?'Name':'Nom'} : <b>${esc(e.nom||'')}</b><br>${EN?'Class':'Classe'} : <b>${esc(e.div||e.level||'')}</b><br>${esc(REG().v)}, ${EN?`${jour} ${['January','February','March','April','May','June','July','August','September','October','November','December'][mois]} ${an}`:`le ${jour} ${MOIS60[mois]} ${an}`}</div>
+<div class="cp6-note cp6-r">${cercle}<span class="v">${f2(cd.note)}<small>/20</small></span></div></div>
+<div class="cp6-appr cp6-r">${esc(cd.appr)}<span class="vis">${visa60((cd.prof&&cd.prof.id||1)*31+(e.id||1),cd.prof?cd.prof.nom:'')}</span></div>
+<div class="cp6-ti cp6-m"><span>${esc(titre)}</span>${sous?`<small>${esc(sous)}</small>`:''}</div>
+${ex60}
+<div class="cp6-tot cp6-r">${EN?'Total':'Total'} : <b>${tot}</b>${visa60((cd.prof&&cd.prof.id||1)*17+(e.id||1)*3,cd.prof?cd.prof.nom:'')}</div>
+</div></div>`;}
+ /* Copie d'examen officielle */
+ const exn=EXAM_OF[e.level]||'Examen officiel',O=(typeof ORG_V33!=='undefined'&&ORG_V33[exn])||{org:EN?'Cameroon GCE Board':'Office du Baccalauréat du Cameroun',sig:'OBC'};
+ const oc=(typeof TH58!=='undefined'&&TH58[exn]&&TH58[exn].c)||'#1e3a8a';
+ const anon=`${(O.sig||'EX').slice(0,2)} ${String(10000+((e.id||1)*7349)%89999)}`,corr=1000+((e.id||1)*7)%8999;
+ const nT=typeof tableV33==='function'?tableV33({id:e.id},S.annee+1):String(100000+((e.id||1)*37)%899999);
+ const N=typeof naiss58==='function'?naiss58(e,15):null;
+ const F=(l,v)=>`<div class="cp6-champ"><span>${l}</span><b class="cp6-m">${v}</b></div>`;
+ return`<div class="cp6-pile"><div class="cp6 ex" style="--enc:${enc};--oc:${oc}">
+<div class="cp6-off"><div class="cp6-band"><div><b>${EN?'Republic of Cameroon':'République du Cameroun'}</b><br><i>${EN?'Peace – Work – Fatherland':'Paix – Travail – Patrie'}</i></div><div><div>${esc(O.org)}</div><div class="ti">${EN?'ANSWER BOOKLET':'COPIE D’EXAMEN'}</div></div><div>Session ${S.annee+1}<br>${esc(exn)}</div></div>
+<div class="cp6-grid"><div class="cp6-rabat"><span class="cis">✂</span><div class="lab">${EN?'Fold and seal before handing in · do not write in this box':'Partie à rabattre et à coller par le candidat · ne rien écrire dans ce cadre'}</div>
+${F(EN?'Surname and names':'Nom et prénoms',esc(e.nom||''))}${F(EN?'Date and place of birth':'Date et lieu de naissance',N?`${String(N.j).padStart(2,'0')}/${String(N.m).padStart(2,'0')}/${N.a} · ${esc(N.lieu)}`:'—')}${F(EN?'Index number':'N° de table',nT)}
+<span class="cp6-anon" style="right:16px;bottom:8px">${anon}</span></div>
+<div class="cp6-corr"><div class="lab">${EN?'For the examiner only':'Cadre réservé au correcteur'}</div><div class="cp6-cnote"><span>${EN?'Total mark':'Note sur 20'}</span><b class="cp6-r">${EN?tot:f2(cd.note)}</b>${cd.gce?`<span>Grade</span><b class="cp6-r">${cd.gce}</b>`:''}</div>
+<div class="cp6-champ"><span>${EN?'Examiner no.':'Correcteur n°'}</span><b class="cp6-r" style="font-size:14px">${corr}</b></div><div class="cp6-champ"><span>${EN?'Signature':'Visa'}</span>${visa60(corr*13,'Correcteur '+corr)}</div>
+<span class="cp6-anon" style="right:14px;bottom:10px">${anon}</span></div></div>
+<div class="cp6-infos">${F(EN?'Subject':'Épreuve',esc(cd.mat))}${F(EN?'Option':'Série',esc(e.serie||'—'))}${F('Centre',esc(REG().v))}${F(EN?'Booklet':'Intercalaire',`1 / 1`)}</div>
+<div class="cp6-consigne">${EN?'Write on both sides. Use blue or black ink only. Any sign of identification on the script leads to cancellation.':'Écrire au recto et au verso. Encre bleue ou noire uniquement. Tout signe distinctif sur la copie entraîne son annulation.'}</div></div>
+${ex60}
+<div class="cp6-tot cp6-r">${EN?'Total':'Total'} : <b>${tot}</b><span style="font-size:14px">${EN?'Examiner':'Correcteur'} n° ${corr}</span></div>
+</div></div>`;};
+{const _rc60=renderCopie;renderCopie=function(cd){try{return renderCopie60(cd);}catch(err){console.warn('V60 copie',err);return _rc60(cd);}};}
 
 /* ================= Actions ================= */
 const A={

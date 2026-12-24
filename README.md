@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 60 : les copies
+- **Copies de devoir** : vraies copies doubles à grands carreaux (Seyès), avec marge rouge. Une légère pile de feuilles est visible derrière.
+- **Écriture de l’élève** : en-tête manuscrit (nom, classe, « Douala, le 14 octobre 2026 »), titre souligné (« Devoir de mathématiques n°1 · 1re séquence ») et réponses à l’encre bleue ou noire. Le soin dépend du niveau : un bon élève écrit proprement, un élève en difficulté fait des ratures, des taches d’encre et une écriture plus penchée.
+- **Correction au stylo rouge** : points de chaque exercice dans la marge, coches (✓, ✗ ou ~), réponses fausses soulignées en vagues, fins de réponse incomplètes soulignées, commentaires (« Revoir la méthode », « Soignez la rédaction »…). La note est entourée, l’appréciation figure en haut avec le visa (initiales et paraphe) de l’enseignant·e, et le total est souligné deux fois.
+- **Copies d’examen** (BEPC, Probatoire, Bac) : copie officielle imprimée par l’office, avec le **coin à rabattre et à coller** (nom, date et lieu de naissance, numéro de table) et le **numéro d’anonymat** tamponné sur les deux parties. Elle comporte aussi le cadre réservé au correcteur (note, numéro, visa), l’épreuve, la série, le centre et la consigne officielle.
+- **GCE** : « Answer booklet » en anglais, avec les points sur 100 et le grade.
+- Selon la matière, les parties s’appellent « Exercice », « Question » ou « Sujet » (philosophie). Affichage adapté au téléphone.
+
 ## Nouveautés de la version 59 : moyenne de passage au libre choix
 - Au conseil de classe de fin d’année, la **moyenne annuelle exigée pour passer en classe supérieure** se règle librement **de 8,5 à 13/20**. Avant, la limite était 11. On peut utiliser le curseur ou taper la valeur exacte (par exemple 12,40). Le nombre d’admis, de redoublants et d’exclus se met à jour en direct.
 - Les conséquences suivent le niveau d’exigence : sous 9,5, l’Inspection juge le repêchage trop large. Au-dessus de 10,25, les parents protestent, plus fort au-delà de 11,25 et encore plus au-delà de 12,25. À ce dernier niveau, l’Inspection rappelle aussi d’éviter les redoublements massifs.
@@ -238,7 +246,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 41 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 42 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
