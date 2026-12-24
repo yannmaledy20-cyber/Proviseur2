@@ -2,6 +2,33 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 64 : l’extérieur des résidences retapé
+- **Toits et façades** :
+  - vrais toits à quatre pans en tuiles de terre cuite, avec débord, bandeau, gouttières et faîtage ;
+  - murs en crépi teinté, soubassement en pierre et bandeau terracotta entre les étages ;
+  - fenêtres avec encadrements moulurés, appuis et grilles de protection décorées, persiennes en bois à l’étage.
+- **Le duplex** :
+  - véranda à colonnes et balcon à balustres en béton ;
+  - porte d’entrée en bois massif avec imposte vitrée et appliques ;
+  - garage avec porte roulante et toit-terrasse à balustres, voiture bâchée devant.
+- **La villa** :
+  - pierres naturelles, lames de bois et carrelage bleu sous l’eau de la piscine ;
+  - paillote en chaume avec table et chaises au fond du jardin ;
+  - caméra et projecteur de sécurité, bornes lumineuses le long de l’allée.
+- **L’immeuble** (appartement ou location) : balcons à balustres, guérite du gardien, groupe électrogène, cour pavée avec places de stationnement.
+- **Clôture et entrée** :
+  - mur à claustras ajourés sur socle en pierre (lames de bois pour la villa) ;
+  - portique d’entrée à piliers de pierre et petit toit de tuiles ;
+  - portail en fer forgé à pointes dorées.
+  - L’enseigne « Chez vous » est devenue une plaque sombre aux lettres dorées sous le linteau.
+- **Jardin** :
+  - pelouse, cour en pavés autobloquants et massifs en terre de latérite bordés de pierre ;
+  - arbustes, fougères, anthuriums en pots de terre cuite et fleurs ;
+  - manguier avec banc et chaises plastiques à son ombre, bananiers au fond du jardin, palmiers, haies taillées ;
+  - linge en pagne qui sèche, citerne d’eau sur pied, climatiseurs, compteur électrique et tuyau d’arrosage.
+- Sans les graphismes réalistes, les textures restent affichées ; les modèles 3D (plantes, chaises, voiture…) n’apparaissent qu’avec.
+- Textures et modèles : Poly Haven, licence CC0 (domaine public). Voir `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 63 : les résidences retapées, le parcours scolaire et l’entretien
 - **Intérieurs meublés** pour les quatre logements (location, appartement 2 chambres, duplex, villa) : canapés, fauteuils, table basse, meuble télé, table à manger et chaises, chevets, cuisinière, micro-ondes, bouilloire, vase, coussins, plantes et lustres en vrais modèles 3D.
 - **Sols différents selon le standing** : carreaux en terre cuite dans la location, carrelage crème posé en diagonale et stratifié dans l’appartement, parquet à bâtons rompus dans le duplex, marbre dans la villa. La cuisine a sa crédence en faïence, son évier, sa hotte et ses placards.
@@ -298,7 +325,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 45 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 46 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

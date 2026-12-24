@@ -65,6 +65,16 @@ Résidences retapées (mod63/ et tex63/, version 63) : Poly Haven, https://polyh
   climatiseur extérieur, lanternes, jardinières). Pagnes wax, tapis ndop, tableaux, vues des fenêtres et
   écran de télévision sont dessinés par le jeu.
 
+Extérieur des résidences (mod64/ et tex64/, version 64) : Poly Haven, https://polyhaven.com — licence CC0
+  (domaine public). Modèles : shrub_03, shrub_04, fern_02, anthurium_botany_01, planter_pot_clay,
+  security_light, security_camera_01, street_lamp_02, plastic_monobloc_chair_01, painted_wooden_bench,
+  portable_generator, covered_car, utility_box_01, garden_hose_wall_mounted_01 (glTF 1k,
+  maillage simplifié, textures réduites à 512 px). Textures : clay_roof_tiles_02 (tuile), white_stucco (stuc),
+  japanese_stone_wall (pierre), interlocking_concrete_pavers (paves), leafy_grass (gazon), oak_wood_planks
+  (bois), red_laterite_soil_stones (laterite), patio_tiles (patio), thatch_roof_angled (chaume), ramenées à
+  512 px. Claustras, feuilles de bananier, feuillage des manguiers, carrelage de la piscine, porte de garage et
+  pagnes du linge sont dessinés par le jeu.
+
 Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Creative Commons Attribution 4.0
   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modifications : matériaux refaits, plaques
   d'immatriculation retirées, roues séparées, maillage allégé, textures réduites, mise à l'échelle.
