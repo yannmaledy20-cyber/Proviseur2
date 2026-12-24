@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 61 : des sons dans la gestion et une nouvelle page Infrastructure
+- **Sons de la gestion** : le jeu n’est plus silencieux entre deux visites 3D. Chaque action a son petit son : clic des boutons, page qui tourne en changeant d’onglet, cloche de l’école à chaque nouvelle semaine, marteau puis carillon à la fin d’un chantier, signature au recrutement, pièces quand l’argent rentre, notification quand un événement arrive, coup de maillet au conseil de classe, roulement de tambour puis applaudissements à la proclamation des résultats, petit son grave quand une mauvaise nouvelle tombe.
+- **Ambiance de fond** : oiseaux, rumeur des salles de classe, récréation au loin, et de temps en temps une moto qui passe, un coq ou un tam-tam. L’ambiance suit l’heure (aube, jour, soir, nuit) et le calendrier : pas de récréation pendant les vacances. Elle se coupe pendant les visites 3D, qui ont leur propre son, et quand l’onglet du navigateur est caché.
+- **Bouton « Son »** dans l’en-tête : *tout* (ambiance et effets), *effets* seulement, ou *coupé*. Le choix est retenu.
+- **Page Infrastructure refaite** : un bandeau « Patrimoine de l’établissement » avec l’état des bâtiments en anneau, les salles en service, les places confortables et le taux d’occupation, le nombre d’équipements, la valeur du patrimoine et la trésorerie. Une frise montre en couleur les bâtiments construits et en gris ceux qui restent à bâtir.
+- Les alertes (salle endommagée à réparer, bâtiments dégradés, effectifs pléthoriques) sont regroupées en haut. Le plan du campus et l’entretien (rénovations, double vacation) sont côte à côte.
+- **Catalogue des constructions** : chaque bâtiment a sa propre illustration (salle à toit de tôle, château d’eau, panneaux solaires, gymnase vitré, bus de ramassage, infirmerie…), sa catégorie (Pédagogie, Vie scolaire, Eau, santé, énergie, Sport, Administration) et un ruban d’état : *Disponible*, *Fonds insuffisants*, *Verrouillé* ou *En service*. Quand les fonds manquent, une barre indique la somme qui manque. On peut filtrer par état et par catégorie. Un bâtiment qui vient d’être construit s’illumine.
+- Sons : BigSoundBank (Joseph Sardin), licence CC0 (domaine public). Voir `public/assets/LICENCES.txt`.
+
 ## Nouveautés de la version 60 : les copies
 - **Copies de devoir** : vraies copies doubles à grands carreaux (Seyès), avec marge rouge. Une légère pile de feuilles est visible derrière.
 - **Écriture de l’élève** : en-tête manuscrit (nom, classe, « Douala, le 14 octobre 2026 »), titre souligné (« Devoir de mathématiques n°1 · 1re séquence ») et réponses à l’encre bleue ou noire. Le soin dépend du niveau : un bon élève écrit proprement, un élève en difficulté fait des ratures, des taches d’encre et une écriture plus penchée.
@@ -246,7 +255,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 42 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 43 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

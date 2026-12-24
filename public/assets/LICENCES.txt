@@ -37,6 +37,15 @@ Ambiance sonore (sons45/, version 45) : BigSoundBank (Joseph Sardin), https://bi
   Extraits découpés en boucles avec fondus (MP3 64 kb/s). Depuis la version 50, la voix de l'enseignant
   vient d'enregistrements LibriVox (voir voix50/ plus bas) ; la synthèse vocale du navigateur ne sert plus qu'en secours.
 
+Sons de la gestion (sons61/, version 61) : BigSoundBank (Joseph Sardin), https://bigsoundbank.com — licence
+  CC0 (domaine public). Enregistrements : Raspberry Mouse, Single Click (#1735), Pages that turn #6 (#2213),
+  Bronze bell #1 (#2703), Coins #1 (#0193), Nail and Hammer #1 (#0005), Gavel, 1 blow (#1588),
+  Pencil, signature #1 (#3236), Applause about 25-50 people #1 (#0812), Chimes "Dream" #1 (#2079),
+  Notification, "LaSoLisa" #4 (#2066), Bass Tom, #1 (#2338), Rooster Song (#0283), Motorcycle (#0281),
+  Whoosh #3 (#1795), Djembe: hand on the edge (#0561), Drum Roll 1 S (#2400).
+  Extraits découpés, avec fondus et volume harmonisé (MP3 mono 64 kb/s). L'ambiance réutilise aussi
+  oiseaux, cour et murmure de sons45/.
+
 Voitures de la ville (cars46/, version 46) : modèles Sketchfab sous licence Creative Commons Attribution 4.0
   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modifications : matériaux refaits, plaques
   d'immatriculation retirées, roues séparées, maillage allégé, textures réduites, mise à l'échelle.
