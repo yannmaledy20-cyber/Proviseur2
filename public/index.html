@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 57';
+const VERSION_JEU='Version 58';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11303,6 +11303,200 @@ try{if(typeof document!=='undefined'&&document.head&&document.createElement&&!do
 try{if(typeof window!=='undefined'&&typeof document!=='undefined'&&document.addEventListener){setTimeout(verifierMajV56,4000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifierMajV56();});window.addEventListener&&window.addEventListener('online',verifierMajV56);}}catch(e){}
 try{if(typeof location!=='undefined'&&/[?&]maj=\d+/.test(location.search)&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+
+/* ================= V58 : relevés de notes des examens officiels (BEPC, Probatoire, Bac, GCE) ================= */
+/* Un document d'office d'examen, distinct du bulletin scolaire : pas de rang ni de comparaison, moyenne de délibération,
+   papier sécurisé (cadre de rosaces, rosace guillochée, micro-texte, numéro de série). Document de jeu, sans valeur officielle. */
+const LIEUX58=['Douala','Yaoundé','Bafoussam','Garoua','Bamenda','Ebolowa','Bertoua','Maroua','Ngaoundéré','Buea','Kribi','Edéa','Nkongsamba','Dschang','Limbe','Kumba'];
+function naiss58(e,ageDef){const r=rng((e.id||1)*104729+17),j=1+Math.floor(r()*28),m=1+Math.floor(r()*12),age=e.age!=null?e.age:(ageDef||15);
+ return{j,m,a:(S.annee||2026)-age-(m>8?1:0),lieu:r()<.55?REG().v:LIEUX58[Math.floor(r()*LIEUX58.length)]};}
+const TH58={BEPC:{c:'#14532d',c2:'#15803d',lettre:'B'},Probatoire:{c:'#1e3a8a',c2:'#2563eb',lettre:'P'},'Baccalauréat':{c:'#7f1d1d',c2:'#b91c1c',lettre:'BA'},
+ 'GCE O Level':{c:'#4c1d95',c2:'#7c3aed',lettre:'GO'},'GCE A Level':{c:'#134e4a',c2:'#0d9488',lettre:'GA'}};
+const SIGN58={BEPC:'Le Directeur des Examens, des Concours et de la Certification',Probatoire:'Le Directeur de l’Office du Baccalauréat du Cameroun','Baccalauréat':'Le Directeur de l’Office du Baccalauréat du Cameroun','GCE O Level':'The Registrar','GCE A Level':'The Registrar'};
+/* Moyenne de délibération fixée par le jury (l'admission se décide à partir de 10/20 dans le jeu) */
+const DELIB58=10;
+/* Nombres en lettres (0 à 99), pour écrire la moyenne comme sur les documents officiels */
+function lettres58(n){const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
+ if(n<20)return U[n];if(n<70){const d=Math.floor(n/10),u=n%10;return D[d]+(u===0?'':u===1?' et un':'-'+U[u]);}
+ if(n<80)return n===71?'soixante et onze':'soixante-'+U[n-60];if(n===80)return'quatre-vingts';return'quatre-vingt-'+U[n-80];}
+function moyLettres58(v){const c=Math.round(v*100),e=Math.floor(c/100),d=c%100;return lettres58(e)+(d?' virgule '+(d<10?'zéro '+lettres58(d):lettres58(d)):'');}
+const tronq58=v=>Math.floor(v*100+1e-9)/100;
+function qr58(seed,n){n=n||25;const r=rng(seed),M=[...Array(n)].map(()=>Array(n).fill(0));
+ const fin=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++)M[y+i][x+j]=(i===0||i===6||j===0||j===6||(i>1&&i<5&&j>1&&j<5))?1:0;};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)M[y][x]=r()<.48?1:0;
+ for(const [x,y] of[[0,0],[n-7,0],[0,n-7]]){for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){const yy=y+i,xx=x+j;if(yy>=0&&yy<n&&xx>=0&&xx<n)M[yy][xx]=0;}fin(x,y);}
+ for(let i=8;i<n-8;i++){M[6][i]=i%2?0:1;M[i][6]=i%2?0:1;}
+ let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x} ${y}h1v1h-1z`;
+ return`<svg viewBox="-2 -2 ${n+4} ${n+4}" width="70" height="70" aria-hidden="true" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1c1917"/></svg>`;}
+/* Cadre : chaîne de rosaces (border-image qui se répète quelle que soit la taille) */
+function cadre58(col){const ros=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="6" /><circle r="3.4"/>${[0,30,60,90,120,150].map(a=>`<ellipse rx="6" ry="1.7" transform="rotate(${a})"/>`).join('')}</g>`;
+ const c=[[7,7],[21,7],[35,7],[7,21],[35,21],[7,35],[21,35],[35,35]].map(p=>ros(p[0],p[1])).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42"><g fill="none" stroke="${col}" stroke-width=".55">${c}<path d="M0 .6H42M0 13.4H42M0 28.6H42M0 41.4H42M.6 0V42M13.4 0V42M28.6 0V42M41.4 0V42" stroke-width=".8"/></g></svg>`;
+ return`url('data:image/svg+xml,${encodeURIComponent(svg)}')`;}
+/* Rosace guillochée (hypotrochoïdes) en filigrane */
+function rosace58(col){let p='';const tr=(R,r,d,k,rot)=>{let s='';const N=900;for(let i=0;i<=N;i++){const t=i/N*2*Math.PI*k,x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);
+   const X=x*Math.cos(rot)-y*Math.sin(rot),Y=x*Math.sin(rot)+y*Math.cos(rot);s+=(i?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1);}return s;};
+ p+=`<path d="${tr(120,45,70,3,0)}"/><path d="${tr(120,45,58,3,.2)}"/><path d="${tr(96,36,52,3,.1)}"/><path d="${tr(70,25,38,5,0)}"/>`;
+ return`<svg class="r58-ros" viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="${col}" stroke-width=".7">${p}<circle r="186" stroke-width="1.2"/><circle r="180"/></g></svg>`;}
+function css58(){try{if(typeof document==='undefined'||!document.head||!document.createElement||document.getElementById('r58css'))return;const st=document.createElement('style');st.id='r58css';st.textContent=`
+.form:has(.r58){max-width:min(920px,97vw)!important;width:min(920px,97vw)}
+.r58{--c:#1e3a8a;position:relative;overflow:hidden;background:#fbf7ea;background-image:radial-gradient(ellipse at 50% 40%,#fffdf6 0,#fbf7ea 55%,#f1ead4 100%);color:#1c1917;padding:46px 48px 46px;font-family:Georgia,"Times New Roman",serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);border-radius:2px}
+.r58-cadre{position:absolute;inset:12px;border:14px solid transparent;border-image-slice:14;border-image-repeat:round;pointer-events:none;opacity:.8}
+.r58-filet{position:absolute;inset:30px;border:1px solid var(--c);pointer-events:none;opacity:.6}
+.r58-micro{position:absolute;left:34px;right:34px;height:7px;overflow:hidden;white-space:nowrap;font:600 5.5px/7px Arial,sans-serif;letter-spacing:.06em;color:var(--c);opacity:.55;pointer-events:none}
+.r58-micro.h{top:31px}.r58-micro.b{bottom:31px}
+.r58-ros{position:absolute;left:50%;top:56%;width:min(560px,82%);transform:translate(-50%,-50%);opacity:.085;pointer-events:none}
+.r58-fil{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-30deg);font:700 15px/1 Arial,sans-serif;letter-spacing:.32em;color:var(--c);opacity:.1;pointer-events:none;white-space:nowrap}
+.r58-in{position:relative}
+.r58-serie{position:absolute;right:0;top:-10px;font:700 .82rem/1 "Courier New",monospace;color:#b91c1c;letter-spacing:.12em}
+.r58-tete{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;margin-top:14px;text-align:center;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.55;color:#292524}
+.r58-tete b{font-size:.68rem}.r58-tete i{text-transform:none;letter-spacing:.03em}.r58-tete .tr{display:block;margin:2px auto;width:46px;border-top:1px solid #57534e}
+.r58-org{margin:14px 0 0;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.r58-titre{text-align:center;margin:16px 0 4px}
+.r58-titre h3{margin:0;font:700 1.9rem/1.1 Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#1c1917}
+.r58-titre .en{display:block;font:italic .78rem Georgia,serif;letter-spacing:.14em;color:#57534e;margin-top:4px}
+.r58-orne{display:block;margin:8px auto 0;width:220px;height:16px;color:var(--c)}
+.r58-dipl{text-align:center;font:italic 1rem Georgia,serif;margin:8px 0 2px}
+.r58-sess{text-align:center;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#44403c}
+.r58-id{display:grid;grid-template-columns:1fr 104px;gap:22px;margin:20px 0 16px;align-items:start}
+.r58-ch{font-size:.86rem;line-height:1.25}
+.r58-l{display:flex;align-items:baseline;gap:6px;margin:0 0 7px}
+.r58-l span{font-variant:small-caps;letter-spacing:.04em;color:#44403c;white-space:nowrap}
+.r58-l i{flex:1;border-bottom:1px dotted #78716c;transform:translateY(-3px);min-width:12px}
+.r58-l b{font-weight:700;text-align:right}
+.r58-l2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.r58-photo{position:relative;width:104px}
+.r58-photo .cad{width:104px;height:128px;border:1px solid #57534e;padding:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);box-sizing:border-box}
+.r58-photo .cad>img,.r58-photo .cad>svg{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;filter:saturate(.9) contrast(1.02)}
+.r58-photo .cad>em{display:none}
+.r58-photo .sec{position:absolute;left:-26px;bottom:-22px;width:70px;height:70px;color:var(--c);opacity:.35;pointer-events:none}
+.r58-ini{width:100%;height:100%;display:grid;place-items:center;font:700 2rem Georgia,serif;color:#44403c;background:#e7e5e4}
+.r58-tbw{overflow-x:auto}
+.r58-t{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;background:rgba(255,253,246,.55)}
+.r58-t thead th{border-top:2.5px double #1c1917;border-bottom:1px solid #1c1917;padding:7px 8px;font-variant:small-caps;font-weight:700;letter-spacing:.05em;text-align:center;white-space:nowrap}
+.r58-t th:first-child,.r58-t td:first-child{text-align:left}
+.r58-t td{padding:5px 8px;border-bottom:1px solid rgba(28,25,23,.16);text-align:center}
+.r58-t td:first-child{border-right:1px solid rgba(28,25,23,.16)}
+.r58-t td small{color:#78716c;font-style:italic}
+.r58-t tr.g td{font-style:italic;font-size:.76rem;letter-spacing:.08em;color:var(--c);border-bottom:1px solid rgba(28,25,23,.3);padding-top:9px}
+.r58-t tfoot td{border-top:1px solid #1c1917;border-bottom:2.5px double #1c1917;font-weight:700;padding:7px 8px}
+.r58-t .gr{font:700 1.05rem Georgia,serif;letter-spacing:.04em}
+.r58-t .code{font:600 .74rem "Courier New",monospace;color:#57534e}
+.r58-res{display:grid;grid-template-columns:1.25fr 1fr;margin-top:16px;border:2.5px double #1c1917;background:rgba(255,253,246,.65)}
+.r58-res>div{padding:12px 16px}.r58-res>div+div{border-left:1px solid #1c1917}
+.r58-res .r58-l{font-size:.86rem;margin-bottom:6px}
+.r58-moy{font-size:1.15rem}
+.r58-ltr{font-style:italic;font-size:.78rem;color:#44403c;margin:-2px 0 8px}
+.r58-dec{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.r58-dec .t{font-variant:small-caps;letter-spacing:.08em;color:#44403c;font-size:.86rem}
+.r58-dec .v{font:700 1.6rem/1.15 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;margin:6px 0 2px}
+.r58-dec .v.ok{color:#14532d}.r58-dec .v.ko{color:#7f1d1d}
+.r58-dec .m{font-size:.92rem}.r58-dec .m b{font-variant:small-caps;letter-spacing:.05em}
+.r58-dec .n{font-size:.74rem;color:#57534e;font-style:italic;margin-top:6px}
+.r58-annule{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-16deg);border:5px double #b91c1c;color:#b91c1c;padding:6px 26px;font:700 2.8rem/1 Georgia,serif;letter-spacing:.24em;opacity:.7;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap}
+.r58-pied{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:end;margin-top:20px}
+.r58-ver{text-align:center;font-size:.56rem;color:#57534e;line-height:1.35}.r58-ver b{display:block;color:#1c1917;font:700 .64rem "Courier New",monospace;letter-spacing:.06em}
+.r58-holo{width:58px;height:58px;border-radius:50%;background:conic-gradient(from 0deg,#f0abfc,#93c5fd,#86efac,#fde68a,#fca5a5,#f0abfc);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.25);display:grid;place-items:center;font:900 .44rem/1.2 Arial,sans-serif;color:rgba(30,41,59,.75);text-align:center;letter-spacing:.06em;animation:b54h 7s linear infinite;align-self:center}
+.r58-sig{position:relative;text-align:center;font-size:.82rem;min-width:270px;min-height:150px}
+.r58-sig b{display:block;font-weight:700;font-size:.8rem;max-width:280px;margin:4px auto 0;line-height:1.3}
+.r58-sig .cachet{position:absolute;left:50%;bottom:-4px;width:108px;height:108px;margin-left:-6px;color:var(--c2);opacity:.55;transform:rotate(-14deg);mix-blend-mode:multiply}
+.r58-sig .sg{position:absolute;left:50%;bottom:20px;margin-left:-96px}
+.r58-avert{margin-top:16px;padding-top:7px;border-top:1px solid rgba(28,25,23,.3);font-size:.62rem;font-style:italic;color:#57534e;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.r58-sum{--c:#1e3a8a;--c2:#2563eb;display:grid;grid-template-columns:auto 1fr 1fr;gap:14px;align-items:center;background:#fbf7ea;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:10px;padding:12px 14px;margin:10px 0;color:#1c1917;font-family:Georgia,serif}
+.r58-sum h4{margin:0 0 6px;font:700 .7rem Georgia,serif;font-variant:small-caps;letter-spacing:.1em;color:var(--c)}
+.r58-hb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.72rem}.r58-hb i{display:block;height:7px;border-radius:4px;background:var(--c2)}
+.r58-lst img.v40-img{width:30px;height:38px;border-radius:4px;object-fit:cover;object-position:50% 25%}
+@media (max-width:760px){.r58{padding:34px 20px 34px}.r58-cadre{inset:6px;border-width:10px}.r58-filet{inset:18px}.r58-micro{left:20px;right:20px}.r58-micro.h{top:19px}.r58-micro.b{bottom:19px}
+ .r58-tete{grid-template-columns:1fr auto}.r58-tete>div:last-child{display:none}.r58-titre h3{font-size:1.25rem;letter-spacing:.16em}.r58-serie{top:-20px;font-size:.7rem}
+ .r58-id{grid-template-columns:1fr 78px;gap:12px}.r58-photo,.r58-photo .cad{width:78px}.r58-photo .cad{height:96px}.r58-l2{grid-template-columns:1fr}.r58-ch{font-size:.8rem}.r58-l{flex-wrap:wrap}.r58-l i{display:none}.r58-l b{text-align:left}
+ .r58-t{font-size:.76rem}.r58-t td,.r58-t thead th{padding:5px 4px}.r58-t thead th{white-space:normal;font-size:.7rem;letter-spacing:0}.r58-t td:first-child{word-break:normal;hyphens:auto}.r58-res{grid-template-columns:1fr}.r58-res>div+div{border-left:none;border-top:1px solid #1c1917}
+ .r58-pied{grid-template-columns:1fr}.r58-ver{display:none}.r58-sig{min-width:0}.r58-annule{font-size:1.7rem}.r58-sum{grid-template-columns:1fr}}
+@media print{body.v35-imprime .form>header,body.v35-imprime .form>footer,body.v35-imprime .r58-noprint{display:none!important}body.v35-imprime .form{box-shadow:none!important;max-width:none!important;width:200mm!important;margin:0 auto!important;background:#fff!important;border:none!important}body.v35-imprime .form>.body{padding:0!important;overflow:visible!important;max-height:none!important}body.v35-imprime .r58{box-shadow:none}body.v35-imprime .r58 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.v35-imprime .r58-holo{animation:none}}
+`;document.head.appendChild(st);}catch(e){}}
+css58();
+
+function releveHtml58(ex,c,an,o){
+ const O=ORG_V33[ex],EN=!!O.en,TH=TH58[ex]||TH58.Probatoire,coefs=coefsOf(gkey(O.lv,c.serie)),el=S.eleves.find(e=>e.id===c.id);
+ const N=c.notes||(el&&el.examen&&el.examen.notes),G=c.gce||(el&&el.examen&&el.examen.gce);
+ if(!N)return'<p class="small muted">Relevé non disponible : les notes de cette session n’ont pas été archivées.</p>';
+ const fem=(c.sexe||el?.sexe)==='F',lvO=O.lv==='Form 5',MAT=EN?MAT_EN:MATIERES;
+ const subj=Object.keys(coefs).filter(s=>N[s]!=null),ecrits=subj.filter(s=>s!=='EPS'),sport=subj.filter(s=>s==='EPS');
+ const nT=tableV33(c,an),r=rng((c.id||1)*733+an),jury=1+Math.floor(r()*38),serie=String(1000000+Math.floor(r()*8999999)),verif=(((c.id||1)*2654435761+an*40503)>>>0).toString(36).toUpperCase().slice(0,8).padEnd(8,'X');
+ const Nn=naiss58(el||{id:c.id},AGE[O.lv]+(el&&el.redouble?1:0)),uid='r58'+String(c.id)+ex.length,dn=`${String(Nn.j).padStart(2,'0')}/${String(Nn.m).padStart(2,'0')}/${Nn.a}`;
+ const sv=c.serie&&c.serie!=='Générale'?c.serie:'';
+ const L=(lab,val)=>`<div class="r58-l"><span>${lab}</span><i></i><b>${val}</b></div>`;
+ const micro=(EN?'REPUBLIC OF CAMEROON · CAMEROON GCE BOARD · ':'RÉPUBLIQUE DU CAMEROUN · '+O.org.toUpperCase()+' · ').repeat(14);
+ const orne=`<svg class="r58-orne" viewBox="0 0 220 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M4 8H86M134 8H216"/><path d="M86 8c8-8 16-8 24 0s16 8 24 0M86 8c8 8 16 8 24 0s16-8 24 0"/><circle cx="110" cy="8" r="2.4" fill="currentColor"/></g></svg>`;
+ let corps,res;
+ if(!EN){
+  let tot=0,tc=0;const ligne=s=>{const k=coefs[s],v=N[s];tot+=v*k;tc+=k;return`<tr><td>${esc(MAT[s]||s)}${s==='LL'&&el?` <small>(${esc(langueEleveV34(el))})</small>`:''}</td><td>${k}</td><td>${f2(v)}</td><td>${f2(v*k)}</td></tr>`;};
+  const rows=(ecrits.length?`<tr class="g"><td colspan="4">Épreuves écrites</td></tr>${ecrits.map(ligne).join('')}`:'')+(sport.length?`<tr class="g"><td colspan="4">Éducation physique et sportive</td></tr>${sport.map(ligne).join('')}`:'');
+  const moy=tc?tot/tc:c.moy,mA=tronq58(moy);
+  corps=`<div class="r58-tbw"><table class="r58-t"><thead><tr><th>Épreuves</th><th>Coef.</th><th>Notes sur 20</th><th>Notes × coef.</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td>Totaux</td><td>${tc}</td><td></td><td>${f2(tot)}</td></tr></tfoot></table></div>`;
+  const dec=c.fraude?'Annulé':c.admis?`Admis${fem?'e':''}`:`Ajourné${fem?'e':''}`;
+  const note=c.fraude?'Fraude constatée : résultats annulés par le jury.':c.admis?(ex==='BEPC'?`Admis${fem?'e':''} au Brevet d’études du premier cycle.`:ex==='Probatoire'?`Autorisé${fem?'e':''} à s’inscrire en classe de Terminale.`:`Déclaré${fem?'e':''} ${fem?'bachelière':'bachelier'} de l’enseignement secondaire général.`)
+   :`Points manquants : ${f2(Math.max(.01,DELIB58*tc-tot))} sur ${f2(DELIB58*tc)} requis.`;
+  res=`<div class="r58-res"><div>${L('Total des points',`${f2(tot)} / ${tc*20}`)}${L('Total des coefficients',tc)}
+<div class="r58-l r58-moy"><span>Moyenne obtenue</span><i></i><b>${c.fraude?'—':f2(mA)+' / 20'}</b></div>${c.fraude?'':`<p class="r58-ltr">Soit ${moyLettres58(mA)} sur vingt</p>`}
+${L('Moyenne de délibération',`${f2(DELIB58)} / 20`)}${L('Jury',`n° ${jury} · ${esc(REG().v)}`)}</div>
+<div class="r58-dec"><div class="t">Décision du jury</div><div class="v ${c.admis&&!c.fraude?'ok':'ko'}">${dec}</div>${c.admis&&!c.fraude&&c.mention?`<div class="m">Mention : <b>${esc(c.mention)}</b></div>`:''}<div class="n">${note}</div></div></div>`;
+ }else{
+  const PT=lvO?{A:3,B:2,C:1}:{A:5,B:4,C:3,D:2,E:1},ok=lvO?'ABC':'ABCDE';let pts=0,passes=0;
+  const code=s=>String((lvO?500:700)+((s.charCodeAt(0)*7+s.length*13+(s.charCodeAt(1)||0))%90));
+  const rows=ecrits.map(s=>{const g=G&&G[s]||'—';if(PT[g])pts+=PT[g];if(ok.includes(g))passes++;return`<tr><td>${esc(MAT[s]||s)}${s==='LL'&&el?` <small>(${esc(langueEleveV34(el))})</small>`:''}</td><td class="code">${code(s)}</td><td class="gr">${g}</td><td>${ok.includes(g)?'Pass':'—'}</td></tr>`;}).join('');
+  corps=`<div class="r58-tbw"><table class="r58-t"><thead><tr><th>Subject</th><th>Paper code</th><th>Grade</th><th>Remark</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td>Subjects passed</td><td></td><td>${passes}</td><td>${pts} point${pts>1?'s':''}</td></tr></tfoot></table></div>`;
+  const dec=c.fraude?'Withheld':c.admis?'Passed':'Failed';
+  res=`<div class="r58-res"><div>${L('Subjects sat',ecrits.length)}${L('Subjects passed',passes)}${L('Grade points',pts)}
+${L('Minimum requirement',lvO?'4 subjects (A–C) incl. English':'2 subjects (A–E)')}${L('Centre',esc(REG().v))}</div>
+<div class="r58-dec"><div class="t">Result</div><div class="v ${c.admis&&!c.fraude?'ok':'ko'}">${dec}</div><div class="n">${c.fraude?'Examination malpractice: results cancelled by the Board.':`Grades ${lvO?'A, B and C':'A to E'} are passing grades.`}</div></div></div>`;
+ }
+ return`<div class="r58" style="--c:${TH.c};--c2:${TH.c2}"><div class="r58-cadre" style="border-image-source:${cadre58(TH.c)}"></div><div class="r58-filet"></div>
+<div class="r58-micro h">${micro}</div><div class="r58-micro b">${micro}</div>${rosace58(TH.c)}<div class="r58-fil">DOCUMENT DE JEU · SANS VALEUR OFFICIELLE</div>
+<div class="r58-in"><div class="r58-serie">N° ${TH.lettre} ${serie}</div>
+<div class="r58-tete"><div><b>République du Cameroun</b><br><i>Paix – Travail – Patrie</i><span class="tr"></span>Ministère des Enseignements secondaires</div><div>${armes54(58)}</div><div><b>Republic of Cameroon</b><br><i>Peace – Work – Fatherland</i><span class="tr"></span>Ministry of Secondary Education</div></div>
+<div class="r58-org">${esc(O.org)}</div>
+<div class="r58-titre"><h3>${EN?'Statement of results':'Relevé de notes'}</h3><span class="en">${EN?'Relevé de notes':'Statement of results'}</span>${orne}</div>
+<p class="r58-dipl">${esc(O.dipl)}</p><p class="r58-sess">${sv?(EN?esc(sv)+' · ':'Série '+esc(sv)+' · '):''}${EN?'June':'Session de juin'} ${an}</p>
+<div class="r58-id"><div class="r58-ch">${L(EN?'Name of candidate':'Nom et prénoms',esc(c.nom))}
+<div class="r58-l2">${L(EN?'Index number':'N° de table',nT)}${L(EN?'Sex':'Sexe',fem?(EN?'Female':'Féminin'):(EN?'Male':'Masculin'))}
+${L(EN?'Date of birth':fem?'Née le':'Né le',dn)}${L(EN?'Place of birth':'À',esc(Nn.lieu))}</div>
+${L(EN?'School':'Établissement',esc(S.nom))}<div class="r58-l2">${L(EN?'Centre':'Centre d’examen',esc(REG().v))}${L(EN?'Class':'Classe',esc(c.div||O.lv))}</div></div>
+<div class="r58-photo"><div class="cad">${el?`<img class="v40-img" data-v40="p|e|${el.id}" alt="Photo de ${esc(c.nom)}" width="96" height="120"><em>${esc(initiales(c.nom))}</em>`:`<div class="r58-ini">${esc(initiales(c.nom))}</div>`}</div>${cachetV33(O,uid+'p').replace('class="cachet"','class="sec"')}</div></div>
+<div style="position:relative">${corps}${c.fraude?`<div class="r58-annule">${EN?'CANCELLED':'ANNULÉ'}</div>`:''}</div>${res}
+<div class="r58-pied"><div class="r58-ver">${qr58((c.id||1)*31+an)}<b>${verif.slice(0,4)}-${verif.slice(4)}</b>${EN?'Verification code':'Code de vérification'}</div>
+<div>${S.holo54?`<div class="r58-holo">${EN?'SECURE':'SÉCURISÉ'}<br>★<br>${O.sig}</div>`:''}</div>
+<div class="r58-sig">${EN?`${esc(O.ville)}, 28 July ${an}`:`Fait à ${esc(O.ville)}, le 28 juillet ${an}`}<b>${esc(SIGN58[ex]||'')}</b>${cachetV33(O,uid)}<div class="sg">${signature54((c.id||1)*7+an)}</div></div></div>
+<div class="r58-avert"><span>${EN?'Only one statement is issued. Any alteration renders it void.':'Il n’est délivré qu’un seul exemplaire du présent relevé. Toute rature ou surcharge l’annule.'}</span><span>Document de jeu · sans valeur officielle</span></div>
+</div></div>`;}
+/* Le relevé individuel et la liste des candidats (sans rang) */
+{const _rr58=renderRelevesV33;renderRelevesV33=function(st){try{
+ const res=st.prec?S.resultatsPrec:S.resultats,an=st.prec?S.annee:S.annee+1;const ks=res?ORDRE_EX.filter(x=>res[x]):[];if(!ks.length)return _rr58(st);
+ const ex=ks.includes(st.ex)?st.ex:ks[0],o=res[ex],O=ORG_V33[ex],TH=TH58[ex]||TH58.Probatoire,EN=!!O.en;
+ if(st.vue==='releve'){const i=o.liste.findIndex(c=>c.id===st.rid),c=o.liste[i];if(!c)return _rr58(st);
+  const tri=o.liste.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr')),j=tri.findIndex(x=>x.id===c.id),av=tri[j-1],ap=tri[j+1];
+  return form(`${ex} · session ${an}`,`Relevé de notes · ${esc(c.nom)}`,`<div class="row r58-noprint" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm" data-act="doc-print">🖨 Imprimer le relevé</button></div>`+releveHtml58(ex,c,an,o),
+   `<button class="btn" data-act="rel-retour">← Liste des candidats</button>${av?`<button class="btn" data-act="rel-voir" data-id="${av.id}">Précédent</button>`:''}${ap?`<button class="btn primary" data-act="rel-voir" data-id="${ap.id}">Suivant</button>`:''}`);}
+ const mn=majNatV33(an,ex),taux=o.candidats?o.admis/o.candidats*100:0,C=2*Math.PI*30;
+ const ringT=`<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="#e7e5e4" stroke-width="8"/><circle cx="38" cy="38" r="30" fill="none" stroke="${TH.c2}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*taux/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1917">${Math.round(taux)} %</text></svg>`;
+ const MS=EN?['A','B','C','D','E','O','U','F'].filter(g=>o.grades&&o.grades[g]):['Excellent','Très Bien','Bien','Assez Bien','Passable'];
+ const vals=MS.map(m=>EN?(o.grades[m]||0):(o.mentions[m]||0)),mx=Math.max(1,...vals);
+ const hb=`<div class="r58-hb">${MS.map((m,i)=>`<span>${EN?'Grade '+m:m}</span><i style="width:${Math.max(2,vals[i]/mx*100)}%"></i><b>${vals[i]}</b>`).join('')}</div>`;
+ const ser=Object.entries(o.series||{}).filter(([k])=>k!=='Générale');
+ const resume=`<div class="r58-sum" style="--c:${TH.c};--c2:${TH.c2}"><div>${ringT}</div><div><h4>${o.admis} admis sur ${o.candidats} candidats</h4>
+ <div class="small">${o.fraudes?`${o.fraudes} résultat${o.fraudes>1?'s':''} annulé${o.fraudes>1?'s':''} pour fraude`:'Aucune fraude constatée'}${ser.length?' · '+ser.map(([k,v])=>`Série ${esc(k)} : ${v.a}/${v.c}`).join(' · '):''}</div>
+ ${EN?'':`<div class="small" style="margin-top:6px">Moyenne de délibération : <b>${f2(DELIB58)} / 20</b></div>`}</div><div><h4>${EN?'Grades':'Mentions'}</h4>${hb}</div></div>`;
+ const tri=o.liste.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));
+ return form(`Session ${an}`,'Relevés de notes officiels',
+  `<div class="row" style="gap:6px;flex-wrap:wrap">${ks.map(x=>`<button class="btn sm ${x===ex?'primary':''}" data-act="rel-ex" data-ex="${x}">${x}</button>`).join('')}</div>
+  <p class="small muted" style="margin:8px 0 0">${esc(O.org)} · ${esc(O.dipl)}. Candidats par ordre alphabétique : cliquez sur un nom pour ouvrir son relevé.</p>${resume}
+  ${mn?`<p class="note"><b>Major national :</b> ${majNatLigneV33(mn)}</p>`:''}
+  <div class="scroll"><table class="tbl r58-lst"><thead><tr><th></th><th class="n">N° table</th><th>Nom</th><th>Classe</th><th class="n">${EN?'Passes':'Moy.'}</th><th>Résultat</th><th></th></tr></thead><tbody>
+  ${tri.map(c=>{const el=S.eleves.find(e=>e.id===c.id);const pas=c.gce?Object.values(c.gce).filter(g=>(ex==='GCE O Level'?'ABC':'ABCDE').includes(g)).length:null;
+   return`<tr><td>${el?`<img class="v40-img" data-v40="p|e|${el.id}" alt="" width="30" height="38" loading="lazy">`:''}</td><td class="n">${tableV33(c,an)}</td><td>${esc(c.nom)}</td><td>${esc(c.div||'')}</td><td class="n ${EN?'':nCls(c.moy)}">${c.fraude?'—':EN?pas:f2(tronq58(c.moy))}</td><td>${c.fraude?'<span class="chip bad">Annulé (fraude)</span>':c.admis?`<span class="chip ok">${esc(EN?'Passed':c.mention?'Admis · '+c.mention:'Admis')}</span>`:`<span class="chip">${EN?'Failed':'Ajourné'}</span>`}</td><td><button class="btn sm" data-act="rel-voir" data-id="${c.id}">Relevé</button></td></tr>`;}).join('')}</tbody></table></div>`,
+  `<button class="btn primary" data-act="rel-retour">${st===S.pending?'← Résultats':'Fermer'}</button>`);
+ }catch(e){console.warn('V58 relevés',e);return _rr58(st);}};}
 
 /* ================= Actions ================= */
 const A={

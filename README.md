@@ -2,6 +2,19 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 58 : relevés de notes des examens officiels
+- **Nouveaux relevés de notes** pour le BEPC, le Probatoire, le Baccalauréat et le GCE (O et A Level). Ils sont pensés comme des documents délivrés par l’office d’examen (DECC, Office du Baccalauréat ou GCE Board), bien distincts des bulletins scolaires : ni rang, ni moyenne de classe, ni graphique.
+- **Papier sécurisé** : cadre en chaîne de rosaces, filet intérieur, micro-texte « République du Cameroun · nom de l’office », grande rosace guillochée en filigrane, numéro de série imprimé en rouge. Chaque examen a son encre : vert pour le BEPC, bleu pour le Probatoire, bordeaux pour le Bac, violet et turquoise pour le GCE.
+- **Mise en page officielle** : en-tête bilingue avec armoiries, nom de l’office, titre « Relevé de notes / Statement of results », diplôme, série et session.
+- **Identité du candidat** sur lignes pointillées : nom et prénoms, numéro de table, sexe, date et lieu de naissance, établissement, centre d’examen et classe. La photo 3D de l’élève porte le timbre sec de l’office.
+- **Tableau des épreuves** : épreuves écrites et EPS, coefficients, notes sur 20, notes × coefficient, totaux.
+- **Délibération** : total des points, total des coefficients, moyenne obtenue écrite aussi en lettres (« treize virgule soixante-huit sur vingt »), **moyenne de délibération (10,00 / 20)**, numéro du jury. La décision du jury suit : Admis·e avec la mention, Ajourné·e avec les points manquants, ou Annulé pour fraude, avec un tampon « ANNULÉ » sur les notes.
+- **GCE** : relevé en anglais avec codes d’épreuve et grades seulement (comme un vrai Statement of results), matières réussies, points et condition d’admission.
+- **Pied du relevé** : « Fait à Yaoundé (ou Buea), le 28 juillet », signature de la directrice ou du directeur de l’office avec cachet, code de vérification avec QR code, pastille holographique si les bulletins sécurisés sont acquis.
+- Bouton **Imprimer le relevé** et affichage adapté au téléphone.
+- **Liste des candidats** par ordre alphabétique, sans rang, avec photo. Un résumé de la session donne le taux de réussite, les mentions ou les grades, les résultats par série et la moyenne de délibération.
+- Ces relevés restent des documents de jeu, sans valeur officielle (mention visible sur chaque relevé).
+
 ## Nouveautés de la version 57 : graphismes réalistes sur les connexions lentes
 - Avant d’activer les graphismes réalistes, le jeu vérifie que le serveur fournit bien les ressources 3D. Jusqu’ici, **une seule coupure réseau** pendant cette vérification désactivait les graphismes réalistes pour toute la session, avec un message destiné au développeur (« vérifiez le dossier public/assets sur GitHub »). Désormais : jusqu’à 4 essais espacés (25 s maximum chacun), un échec réseau n’est plus définitif (la visite suivante réessaie), et le message dit simplement que la connexion est trop lente ou interrompue et que la visite continue en graphismes classiques.
 
@@ -221,7 +234,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 39 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 40 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
