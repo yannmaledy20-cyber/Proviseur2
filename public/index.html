@@ -4718,7 +4718,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 64';
+const VERSION_JEU='Version 65';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -9162,6 +9162,8 @@ async function voitures46(c){const T=THREE,ren=c.renderer;try{await realBase(T,r
 Object.assign(VOIT46.fich,{camry:'camry_40',w212:'mercedes_w212'});
 VOIT46.parType.berline=['corolla','camry','camry'];VOIT46.parType.taxi=['corolla','corolla','camry'];VOIT46.parType.luxe='w212';
 VOIT46.parCle.classec='w212';
+/* V65 : en ville, la voiture du joueur prend le même vrai modèle qu'au parking du lycée (VCLE54) */
+VOIT46.parCle.rav4='tucson';VOIT46.parCle.v8='tucson';
 VOIT46.rouesDe={w212:'corolla'};
 
 /* ================= V48 : personnages bien posés, étages habités, bureaux de direction, internat et infirmerie ================= */
