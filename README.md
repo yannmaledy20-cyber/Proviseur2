@@ -2,6 +2,22 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 70 : un calendrier allongé jusqu’aux résultats
+- L’année compte désormais 41 semaines :
+  - semaine 36 : épreuves des examens blancs ;
+  - semaine 37 : résultats des examens blancs, une semaine après (puis le choix du soutien avant les examens officiels) ;
+  - semaine 38 : épreuves écrites des examens officiels ;
+  - semaine 39 : correction des copies, rendues anonymes ;
+  - semaine 40 : délibérations des jurys ;
+  - semaine 41 : publication des résultats ;
+  - puis le bilan d’août.
+- La frise du calendrier et le bandeau de la semaine montrent ces cinq nouvelles étapes.
+- Pendant la correction, les délibérations et l’attente des résultats, l’établissement est vide d’élèves dans la visite 3D. Dans chaque salle, trois enseignants corrigent les copies anonymes d’autres établissements :
+  - vos propres professeurs d’abord, puis des correcteurs venus d’établissements voisins ;
+  - enveloppes scellées « copies anonymes », piles de copies et stylo rouge sur les pupitres ;
+  - le tableau indique « Centre de correction » et l’examen corrigé (BEPC, Probatoire, Baccalauréat ou GCE).
+- Un bouton « Voir la correction en 3D » ouvre la visite pendant ces semaines. Vos enseignants touchent une indemnité de correction, qui améliore un peu leur moral.
+
 ## Nouveautés de la version 69 : effectifs complets pendant les évaluations
 - Pendant les séquences, les écrans de surveillance montrent toute la classe dans chaque salle filmée, et non plus une dizaine d’élèves.
 - Le surveillant passe par l’allée centrale et s’arrête à chaque rangée pour distribuer les sujets puis ramasser les copies : il ne traverse plus les table-bancs ni les murs.
@@ -376,7 +392,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 51 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 52 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
