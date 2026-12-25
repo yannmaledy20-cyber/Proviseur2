@@ -1,6 +1,6 @@
 /* Service worker : le jeu fonctionne hors ligne ; l'API multijoueur n'est jamais mise en cache. */
-const JEU = 'Version 71'; // lu par le jeu pour proposer la mise à jour (garder égal à VERSION_JEU)
-const V = 'proviseur-v53', RES = 'proviseur-res-53', SHELL = ['./', 'index.html', 'net.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const JEU = 'Version 72'; // lu par le jeu pour proposer la mise à jour (garder égal à VERSION_JEU)
+const V = 'proviseur-v54', RES = 'proviseur-res-54', SHELL = ['./', 'index.html', 'net.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== RES).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

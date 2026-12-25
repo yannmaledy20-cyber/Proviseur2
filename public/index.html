@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 71';
+const VERSION_JEU='Version 72';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -13469,6 +13469,129 @@ function corrFin70(T,scene){const L=CORR70.items;if(!L.length)return;
 .c70-etapes b{font-size:.68rem;padding:.05rem .35rem;border-radius:6px;background:var(--line);color:var(--ink)}
 .c70-etapes .fait{color:inherit;opacity:.75}.c70-etapes .fait b{background:#16a34a;color:#fff}
 .c70-etapes .cours{color:inherit;font-weight:800;border-color:var(--accent,#ca8a04);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#ca8a04) 22%,transparent)}.c70-etapes .cours b{background:var(--accent,#ca8a04);color:#111}
+`;document.head.appendChild(st);})();
+
+/* ================= V72 : documents officiels refaits (sécurité, statistiques, dates cohérentes) ================= */
+const REG_EN72={Littoral:'Littoral',Centre:'Centre',Ouest:'West',Sud:'South',Est:'East',Adamaoua:'Adamawa',Nord:'North','Extrême-Nord':'Far North','Nord-Ouest':'North-West','Sud-Ouest':'South-West'};
+function orgEN72(fr){fr=fr||'';if(/Baccalaur/.test(fr))return'Cameroon Baccalaureate Board';if(/Examens, des Concours/.test(fr))return'Directorate of Examinations, Competitions and Certification';if(/General Certificate|GCE/.test(fr))return'Cameroon GCE Board';return'Regional Delegation for the '+esc(REG_EN72[REG().r]||REG().r);}
+/* date d'une semaine de la session (36 = examens blancs, 38 = épreuves, 41 = résultats) pour la session « an » */
+function dateSess72(an,w){const d=new Date(semainesAnnee(an-1)[35]);d.setDate(d.getDate()+7*(w-36));return d;}
+/* nombres en toutes lettres (formule d'arrêt des listes) */
+function nombreFR72(n){n=Math.floor(Math.abs(n));const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','dix','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+ const c100=x=>{if(x<20)return U[x];const d=Math.floor(x/10),u=x%10;if(d===7||d===9)return D[d]+(d===7&&u===1?'-et-':'-')+U[10+u];if(d===8)return'quatre-vingt'+(u?'-'+U[u]:'s');return D[d]+(u===1?'-et-un':u?'-'+U[u]:'');};
+ const c1000=x=>{const c=Math.floor(x/100),r=x%100;let t='';if(c)t=(c>1?U[c]+'-cent':'cent')+(r?'':(c>1?'s':''));if(r)t+=(t?'-':'')+c100(r);return t||'zéro';};
+ if(n<1000)return c1000(n);const m=Math.floor(n/1000),r=n%1000;return(m>1?c1000(m)+'-mille':'mille')+(r?'-'+c1000(r):'');}
+function nombreEN72(n){n=Math.floor(Math.abs(n));const U=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],D=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+ const c100=x=>x<20?U[x]:D[Math.floor(x/10)]+(x%10?'-'+U[x%10]:'');const c1000=x=>{const c=Math.floor(x/100),r=x%100;return(c?U[c]+' hundred'+(r?' and ':''):'')+(r||!c?c100(r):'');};
+ if(n<1000)return c1000(n);const m=Math.floor(n/1000),r=n%1000;return c1000(m)+' thousand'+(r?(r<100?' and ':' ')+c1000(r):'');}
+/* petit générateur pseudo-aléatoire déterministe */
+function alea72(seed){let h=2166136261;for(const ch of String(seed)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000;};}
+/* code de contrôle (décoratif) : grille 21 × 21 avec repères d'angle */
+function code72(seed){const r=alea72(seed),N=21;let c='';const rep=(x,y)=>{c+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const coin=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!coin&&r()<.48)c+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;}
+ rep(0,0);rep(14,0);rep(0,14);return`<svg viewBox="-1 -1 23 23" class="d-qr72" aria-hidden="true"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/>${c}</svg>`;}
+/* armoiries stylisées : écu aux trois couleurs, étoile, balance, rubans */
+const ARMES72=`<svg viewBox="0 0 80 92" aria-hidden="true"><path d="M40 90 L10 72 L6 20 L74 20 L70 72 Z" fill="#fff" stroke="#3f3f2a" stroke-width="1.6"/><clipPath id="ec72"><path d="M40 88 L11 71 L8 22 L72 22 L69 71 Z"/></clipPath><g clip-path="url(#ec72)"><rect x="0" y="0" width="29" height="92" fill="#007a5e"/><rect x="29" y="0" width="22" height="92" fill="#ce1126"/><rect x="51" y="0" width="29" height="92" fill="#fcd116"/></g><path d="M40 36 l3.2 9.8 h10.3 l-8.3 6 3.2 9.8 -8.4-6.1 -8.4 6.1 3.2-9.8 -8.3-6 h10.3z" fill="#fcd116" stroke="#6b5a00" stroke-width=".6"/><path d="M22 66 h36 M40 62 v12 M26 66 l-4 7 h8z M54 66 l-4 7 h8z" stroke="#1a1a1a" stroke-width="1.4" fill="none"/><path d="M2 14 Q40 2 78 14 L74 20 Q40 10 6 20 Z" fill="#fcd116" stroke="#6b5a00" stroke-width=".8"/><text x="40" y="15.5" text-anchor="middle" font-size="5" font-family="Georgia,serif" fill="#3f2a00" letter-spacing=".5">PAIX · TRAVAIL · PATRIE</text></svg>`;
+enteteV35=function(droite){return`<div class="d-entete"><div>République du Cameroun<br><i>Paix – Travail – Patrie</i><br>————<br>Ministère des Enseignements secondaires<br>————<br>${droite||'Délégation régionale du '+esc(REG().r)}</div><div class="d-arm">${ARMES72}</div><div>Republic of Cameroon<br><i>Peace – Work – Fatherland</i><br>————<br>Ministry of Secondary Education<br>————<br>${orgEN72(droite)}</div></div>`;};
+/* motif guilloché du cadre de sécurité */
+const GUIL72=(()=>{let p='';for(let k=0;k<6;k++){let d='M0 '+(15+k*1.2);for(let x=0;x<=60;x+=3)d+=` L${x} ${(15+Math.sin((x/60)*Math.PI*4+k*.9)*9+k*.4).toFixed(2)}`;p+=`<path d="${d}" fill="none" stroke="${k%2?'#0f6b4f':'#a8892c'}" stroke-width=".45" opacity=".85"/>`;}
+ return'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="30" viewBox="0 0 60 30">${p}</svg>`);})();
+const FILI72='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="#0f6b4f" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 3"/></g><path d="M100 46 l12 37 h39 l-31 23 12 37 -32-23 -32 23 12-37 -31-23 h39z" fill="#0f6b4f"/><text x="100" y="186" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#0f6b4f" letter-spacing="2">RÉPUBLIQUE DU CAMEROUN</text></svg>`);
+/* décor et code de contrôle ajoutés à chaque page */
+{const _rd=renderDocV35;renderDocV35=function(m){let h=_rd.apply(this,arguments);let n=0;const base=`${m.k}|${m.ex||''}|${m.an||''}|${m.i||''}|${S.nom}|${S.annee}`;
+ h=h.replace(/<div class="doc-a4">/g,()=>{n++;const seed=base+'|'+n,r=alea72(seed),ref=`${(m.k||'doc').toUpperCase().replace(/-/g,'')}-${S.annee}-${String(Math.floor(r()*90000)+10000)}`;
+  return`<div class="doc-a4 d72"><div class="d-deco72" aria-hidden="true"><i class="d-bande72"></i><i class="d-cadre72"></i><i class="d-fili72"></i></div><div class="d-ctrl72">${code72(seed)}<span><b>Code de contrôle</b>${ref}<br>${esc(S.nom)}</span></div>`;});
+ return h;};}
+/* liste officielle des admis : statistiques, séries, ordre alphabétique, formule d'arrêt */
+const MENT72={'Excellent':'#7c3aed','Très Bien':'#15803d','Bien':'#0f766e','Assez Bien':'#1d4ed8','Passable':'#57534e'};
+docResultatsExamen=function(ex,prec){
+ const res=prec?S.resultatsPrec:S.resultats,an=prec?S.annee:S.annee+1,o=res&&res[ex];if(!o)return'<div class="doc-a4"><p>Aucun résultat.</p></div>';
+ const O=ORG_V33[ex],EN=!!O.en,ad=o.liste.filter(c=>c.admis&&!c.fraude),mn=typeof majNatV33==='function'?majNatV33(an,ex):null;
+ const taux=o.candidats?100*ad.length/o.candidats:0,maj=ad.slice().sort((a,b)=>b.moy-a.moy)[0];
+ const series=Object.entries(o.series||{}).filter(([k,v])=>v&&v.c);const grp=[...new Set(ad.map(c=>c.serie||''))].sort();
+ const ment=['Excellent','Très Bien','Bien','Assez Bien','Passable'].map(k=>[k,(o.mentions||{})[k]||0]).filter(x=>x[1]);const mmax=Math.max(1,...ment.map(x=>x[1]));
+ const pub=dateSess72(an,41),nb=ad.length,lettres=EN?nombreEN72(nb):nombreFR72(nb);
+ const ligne=(c,j)=>`<tr${c===maj?' class="d-maj72"':''}><td class="n">${j+1}</td><td class="d-mono72">${typeof tableV33==='function'?tableV33(c,an):''}</td><td><b>${esc(String(c.nom).split(' ').filter(w=>w===w.toUpperCase()).join(' ')||c.nom)}</b> ${esc(String(c.nom).split(' ').filter(w=>w!==w.toUpperCase()).join(' '))}${c===maj?` <span class="d-etoile72">★ ${EN?'school top':'major de l’établissement'}</span>`:''}</td><td>${c.sexe==='F'?'F':'M'}</td><td class="n">${f2(c.moy)}</td><td>${c.mention?`<span class="d-ment72" style="--m:${MENT72[c.mention]||'#57534e'}">${esc(c.mention)}</span>`:''}</td></tr>`;
+ return`<div class="doc-a4">${enteteV35(esc(O.org))}
+ <h2 class="d-titre">${EN?'Official list of successful candidates':'Liste officielle des admis'}</h2><p class="d-sous">${esc(O.dipl)} · Session ${an}</p>
+ <div class="d-etab"><b>${esc(S.nom)}</b><span>${EN?'Examination centre':'Centre d’examen'} : ${esc(REG().v)} · ${EN?'Region':'Région'} ${esc(REG().r)}</span></div>
+ <div class="d-stats72"><div><span>${EN?'Candidates':'Candidats inscrits'}</span><b>${o.candidats}</b></div><div><span>${EN?'Passed':'Admis'}</span><b>${nb}</b></div><div><span>${EN?'Pass rate':'Taux de réussite'}</span><b>${f2(taux).replace(/,00$/,'')} %</b></div><div><span>${EN?'Disqualified':'Exclus pour fraude'}</span><b>${o.fraudes||0}</b></div></div>
+ <div class="d-duo72">
+  ${series.length>1||(series.length===1&&series[0][0]!=='Générale')?`<table class="d-t"><thead><tr><th>${EN?'Stream':'Série'}</th><th class="n">${EN?'Cand.':'Cand.'}</th><th class="n">${EN?'Passed':'Admis'}</th><th class="n">${EN?'Rate':'Taux'}</th></tr></thead><tbody>${series.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.c}</td><td class="n">${v.a}</td><td class="n">${Math.round(100*v.a/v.c)} %</td></tr>`).join('')}</tbody></table>`:''}
+  ${ment.length?`<div class="d-ments72"><span class="d-gris">${EN?'Grades':'Mentions obtenues'}</span>${ment.map(([k,v])=>`<div><span>${esc(k)}</span><i><em style="width:${100*v/mmax}%;background:${MENT72[k]}"></em></i><b>${v}</b></div>`).join('')}</div>`:''}
+ </div>
+ ${mn?`<p class="d-corps d-nat72"><b>${EN?'National top candidate':'Major national'} :</b> ${esc(mn.nom)} (${esc(mn.etab)}) · ${f2(mn.moy)}/20</p>`:''}
+ ${nb?grp.map(g=>{const L=ad.filter(c=>(c.serie||'')===g).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));return`${g?`<h3 class="d-h3">${EN?'Stream':'Série'} ${esc(g)} · ${L.length} ${EN?'successful':`admis`}</h3>`:''}<table class="d-t d-liste72"><thead><tr><th class="n">N°</th><th>${EN?'Index no.':'N° de table'}</th><th>${EN?'Surname and first name':'Nom et prénom'}</th><th>${EN?'Sex':'Sexe'}</th><th class="n">${EN?'Average':'Moyenne'}</th><th>${EN?'Grade':'Mention'}</th></tr></thead><tbody>${L.map(ligne).join('')}</tbody></table>`;}).join(''):`<p class="d-corps">${EN?'No successful candidate.':'Aucun candidat admis.'}</p>`}
+ <p class="d-arret72">${EN?`The present list is closed at <b>${lettres} (${nb})</b> successful candidate${nb>1?'s':''}, in alphabetical order within each stream.`:`Arrêtée la présente liste au nombre de <b>${lettres} (${nb})</b> candidat${nb>1?'s':''} déclaré${nb>1?'s':''} admis, classé${nb>1?'s':''} par ordre alphabétique dans chaque série.`}</p>
+ <p class="d-corps">${EN?'Published after the award meetings of the examination board, subject to any legal remedies.':'La présente liste est publiée à l’issue des délibérations du jury, sous réserve des recours réglementaires.'}</p>
+ <p class="d-lieu">${EN?`${esc(O.ville)}, ${pub.getDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][pub.getMonth()]} ${pub.getFullYear()}`:`Fait à ${esc(O.ville)}, le ${dateLongV35(pub).replace(/^\S+ /,'')}`}</p>
+ ${signBlocV35(QUAL_ORG_V35[O.sig],'',cachetV33(O,'li'+an+ex.length),an*7+ex.length)}${piedV35()}</div>`;};
+docAvisExamen=function(ex,an){
+ const O=ORG_V33[ex],lv=O.lv,EN=!!O.en,deb=dateSess72(an,38);
+ const ser=SERIES_OF[lv]?SERIES_OF[lv].filter(x=>S.eleves.some(e=>e.level===lv&&e.serie===x)):[null];const LS=ser.length?ser:(SERIES_OF[lv]||[null]);
+ const cal=se=>{const C=coefsOf(gkey(lv,se));const L=Object.entries(C).filter(([s])=>s!=='EPS').sort((a,b)=>b[1]-a[1]);let d=new Date(deb),slot=0;
+  return L.map(([s,k])=>{const j=new Date(d),h=slot===0?'7 h 30':'14 h 00';if(slot===1){d=plusJoursV35(d,1);slot=0;}else slot=1;return`<tr><td>${dateLongV35(j)}</td><td>${h}</td><td>${esc((EN?MAT_EN:MATIERES)[s]||s)}</td><td>${dureeV35(ex,s,k)}</td><td class="n">${k}</td></tr>`;}).join('')+(C.EPS?`<tr><td colspan="3">${EN?'Physical Education':'Éducation physique et sportive'}</td><td>${EN?'Practical, centre timetable':'Épreuve pratique, calendrier du centre'}</td><td class="n">${C.EPS}</td></tr>`:'');};
+ return`<div class="doc-a4">${enteteV35(esc(O.org))}
+ <h2 class="d-titre">${EN?'Notice · examination timetable':'Communiqué · calendrier des épreuves'}</h2><p class="d-sous">${esc(O.dipl)} · ${EN?'Session':'Session'} ${an}</p>
+ <p class="d-corps">${EN?`The Registrar of the Cameroon GCE Board informs candidates, parents and heads of schools that the ${esc(ex)} examination, session ${an}, will be written according to the timetable below. Candidates of <b>${esc(S.nom)}</b> sit at the ${esc(REG().v)} centre.`:`${esc(QUAL_ORG_V35[O.sig])} informe les candidats, les parents et les chefs d’établissement que les épreuves écrites du <b>${esc(ex)}</b>, session ${an}, se dérouleront selon le calendrier ci-dessous. Les candidats du <b>${esc(S.nom)}</b> composent au centre d’examen de ${esc(REG().v)}.`}</p>
+ ${LS.map(se=>`${se?`<p class="d-mini"><b>${EN?'Stream':'Série'} ${esc(se)}</b></p>`:''}<table class="d-t"><thead><tr><th>${EN?'Date':'Date'}</th><th>${EN?'Time':'Heure'}</th><th>${EN?'Subject':'Épreuve'}</th><th>${EN?'Duration':'Durée'}</th><th class="n">Coef.</th></tr></thead><tbody>${cal(se)}</tbody></table>`).join('')}
+ <h3 class="d-h3">${EN?'Conduct of the session':'Déroulement de la session'}</h3><table class="d-t d-sess72"><tbody>${[[38,EN?'Written papers':'Épreuves écrites',EN?'in the examination centres':'dans les centres d’examen'],[39,EN?'Marking':'Correction',EN?'anonymous scripts, marking centres':'copies anonymes, centres de correction'],[40,EN?'Award meetings':'Délibérations',EN?'examination boards':'jurys d’examen'],[41,EN?'Publication of results':'Publication des résultats',EN?'displayed in every centre':'affichage dans chaque centre et à la radio']].map(([w,l,d])=>`<tr><td><b>${l}</b><br><span class="d-gris">${d}</span></td><td>${EN?'Week of':'Semaine du'} <b>${dateLongV35(dateSess72(an,w))}</b></td></tr>`).join('')}</tbody></table>
+ <h3 class="d-h3">${EN?'Instructions to candidates':'Consignes aux candidats'}</h3><ul class="d-ul">${(EN?['Be at the centre 30 minutes before each paper, with your admission card and an identity document.','Mobile phones, smart watches and any documents are strictly forbidden in the examination hall.','Any candidate caught cheating will be disqualified and may be banned from future examinations.','Results will be published by the Board and displayed in each centre.']:['Se présenter au centre trente minutes avant chaque épreuve, muni de sa convocation et d’une pièce d’identité.','Les téléphones portables, montres connectées et documents sont strictement interdits dans les salles.','Toute fraude entraîne l’annulation de la composition et peut entraîner une interdiction de se présenter aux examens.','Les résultats seront publiés par voie d’affichage dans chaque centre et sur le site de l’organisme.']).map(x=>`<li>${x}</li>`).join('')}</ul>
+ <p class="d-lieu">${EN?`${esc(O.ville)}, 10 ${['January','February','March','April','May','June','July','August','September','October','November','December'][Math.max(0,deb.getMonth()-1)]} ${an}`:`Fait à ${esc(O.ville)}, le ${dateLongV35(new Date(an,deb.getMonth()-1,10)).replace(/^\S+ /,'')}`}</p>
+ ${signBlocV35(QUAL_ORG_V35[O.sig],'',cachetV33(O,'av'+an+ex.length),an+ex.length*11)}${piedV35()}</div>`;
+}
+;docResultatsConcours=function(i){
+ const a=(S.concours||[])[i||0];if(!a)return'<div class="doc-a4"><p>Aucun concours archivé.</p></div>';
+ const res=jourApresV35(a.annee,7,22,6);
+ return`<div class="doc-a4">${enteteV35()}${etabLigneV35()}
+ <h2 class="d-titre">Communiqué · résultats des concours</h2><p class="d-sous">Rentrée ${a.annee}–${a.annee+1}</p>
+ <p class="d-corps">Le Proviseur du <b>${esc(S.nom)}</b> publie la liste des candidats déclarés admis à l’issue des concours et admissions organisés le ${dateLongV35(res)}, par ordre de mérite.</p>
+ ${a.pools.map(p=>{const ad=p.liste.filter(x=>x.admis),att=p.liste.filter(x=>!x.admis).slice(0,8);const barre=ad.length?Math.min(...ad.map(x=>x.note)):null;return`<h3 class="d-h3">${esc(p.label)} · ${ad.length} admis sur ${p.candidats} candidats</h3><div class="d-stats72 mini"><div><span>Candidats</span><b>${p.candidats}</b></div><div><span>Admis</span><b>${ad.length}</b></div><div><span>Taux d’admission</span><b>${p.candidats?f2(100*ad.length/p.candidats).replace(/,00$/,''):'0'} %</b></div><div><span>Barre d’admission</span><b>${barre==null?'—':f2(barre)+'/20'}</b></div></div>
+  <table class="d-t"><thead><tr><th class="n">Rang</th><th>Nom et prénom</th><th>Sexe</th><th class="n">Note /20</th><th>Classe d’affectation</th></tr></thead><tbody>${ad.map((x,j)=>`<tr><td class="n">${j+1}</td><td>${esc(x.nom)}</td><td>${x.sexe}</td><td class="n">${f2(x.note)}</td><td>${esc(x.classe||'—')}</td></tr>`).join('')}</tbody></table>
+  ${att.length?`<p class="d-mini"><b>Liste d’attente :</b> ${att.map(x=>`${esc(x.nom)} (${f2(x.note)})`).join(' · ')}</p>`:''}`;}).join('')}
+ <p class="d-corps">Les candidats admis sont priés de confirmer leur inscription au secrétariat dans un délai de quinze jours. Passé ce délai, ils seront remplacés par les candidats de la liste d’attente.</p>
+ <p class="d-lieu">Fait à ${esc(REG().v)}, le ${dateLongV35(plusJoursV35(res,5)).replace(/^\S+ /,'')}</p>
+ ${signBlocV35('Le Proviseur',nomProviseurV35(),cachetEtabV35('r'+a.annee),a.annee*5+3)}${piedV35()}</div>`;
+}
+;(function(){if(document.getElementById('d72css'))return;const st=document.createElement('style');st.id='d72css';st.textContent=`
+.doc-vue{justify-content:flex-start!important}
+.doc-a4.d72{overflow:hidden;background:#fffdf6}
+.doc-a4.d72::before{inset:9mm;border:1px solid #cfc6ab}
+.d-deco72{position:absolute;inset:0;pointer-events:none;z-index:0}
+.doc-a4.d72>*:not(.d-deco72){position:relative;z-index:1}
+.doc-a4.d72>.d-pied{position:absolute}
+.d-bande72{position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#007a5e 0 33.33%,#ce1126 33.33% 66.66%,#fcd116 66.66%)}
+.d-cadre72{position:absolute;inset:4mm;background:url("${GUIL72}") 0 0/30px 15px repeat;opacity:.7;border:1px solid #b9a66a}.d-cadre72::after{content:"";position:absolute;inset:3.5mm;background:#fffdf6;border:1px solid #b9a66a}
+.d-fili72{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-46%) rotate(-8deg);background:url("${FILI72}") center/contain no-repeat;opacity:.055}
+.d-arm svg{width:62px;height:72px}
+.d-titre{position:relative;padding:0 0 6px}
+.doc-a4.d72 .d-titre::after{content:"";display:block;width:120px;height:7px;margin:6px auto 0;background:radial-gradient(circle,#a8892c 0 2px,transparent 2.5px) center/12px 7px repeat-x,linear-gradient(#a8892c,#a8892c) center/100% 1px no-repeat}
+.d-ctrl72{position:absolute!important;left:14mm;bottom:15mm;display:flex;align-items:center;gap:6px;font-family:system-ui,sans-serif;font-size:6.3pt;line-height:1.3;color:#57534e;text-align:left;max-width:52mm}
+.d-ctrl72 b{display:block;font-size:6.6pt;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1a}
+.d-qr72{width:15mm;height:15mm;flex:0 0 auto;shape-rendering:crispEdges}
+.doc-a4.d72 .d-entete{padding-right:0}
+.d-stats72{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:10px 0;border:1.5px solid #1a1a1a;border-radius:3px;overflow:hidden}
+.d-stats72>div{display:flex;flex-direction:column;align-items:center;padding:5px 4px;border-left:1px solid #bdb5a0;background:#fbf8ee}
+.d-stats72>div:first-child{border-left:0}
+.d-stats72 span{font-family:system-ui,sans-serif;font-size:6.6pt;text-transform:uppercase;letter-spacing:.06em;color:#57534e}
+.d-stats72 b{font-size:14pt;font-variant-numeric:tabular-nums}
+.d-stats72.mini{margin:4px 0 6px}.d-stats72.mini b{font-size:10.5pt}
+.d-duo72{display:grid;grid-template-columns:repeat(auto-fit,minmax(55mm,1fr));gap:10px;align-items:start;margin:4px 0}
+.d-ments72{display:flex;flex-direction:column;gap:3px;font-size:8.6pt;padding:4px 0}
+.d-ments72>div{display:grid;grid-template-columns:24mm 1fr 8mm;align-items:center;gap:6px}
+.d-ments72 i{display:block;height:7px;background:#ece5d2;border-radius:4px;overflow:hidden}.d-ments72 em{display:block;height:100%;border-radius:4px}
+.d-ments72 b{text-align:right;font-variant-numeric:tabular-nums}
+.d-gris{color:#78716c;font-size:8.2pt}
+.d-nat72{background:#fbf3d9;border-left:3px solid #a8892c;padding:4px 8px}
+.d-liste72{table-layout:fixed}.d-liste72 th:nth-child(1){width:7%}.d-liste72 th:nth-child(2){width:13%}.d-liste72 th:nth-child(3){width:44%}.d-liste72 th:nth-child(4){width:8%}.d-liste72 th:nth-child(5){width:11%}.d-liste72 th:nth-child(6){width:17%}
+.d-liste72 thead{display:table-header-group}.d-liste72 tr{break-inside:avoid;page-break-inside:avoid}
+.d-mono72{font-family:"Courier New",monospace;letter-spacing:.04em}
+.d-ment72{display:inline-block;font-family:system-ui,sans-serif;font-size:7.2pt;font-weight:700;padding:1px 6px;border-radius:999px;color:var(--m);background:color-mix(in srgb,var(--m) 12%,#fff);border:1px solid color-mix(in srgb,var(--m) 35%,#fff)}
+.d-maj72 td{background:#fdf6dc!important}
+.d-etoile72{font-family:system-ui,sans-serif;font-size:7pt;font-weight:700;color:#a16207;white-space:nowrap}
+.d-arret72{margin:10px 0 4px;padding:6px 10px;border:1px dashed #a8a29e;background:#fbf8ee;font-style:italic}
+.d-sess72 td:first-child{width:52%}
+@media (max-width:640px){.d-ctrl72{position:static!important;margin:0 0 6px;max-width:none}.d-stats72{grid-template-columns:repeat(2,1fr)}.d-cadre72{inset:2mm}.d-cadre72::after{inset:2mm}}
 `;document.head.appendChild(st);})();
 
 /* ================= Actions ================= */

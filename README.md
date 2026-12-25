@@ -2,6 +2,22 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 72 : des documents officiels refaits
+- Toutes les pages :
+  - cadre de sécurité guilloché, bande aux couleurs nationales et filigrane de la République du Cameroun ;
+  - armoiries redessinées (écu vert-rouge-jaune, étoile, balance, ruban « Paix · Travail · Patrie ») ;
+  - en-tête bilingue correct : l’organisme d’examen apparaît aussi en anglais (Cameroon Baccalaureate Board, Cameroon GCE Board…) ;
+  - code de contrôle et référence de document en bas de page (« document de jeu, sans valeur officielle » reste indiqué).
+- Listes officielles des admis :
+  - encadré de la session : candidats inscrits, admis, taux de réussite, exclus pour fraude ;
+  - tableau par série et barres des mentions obtenues ;
+  - admis classés par série puis par ordre alphabétique, nom en capitales, mention en pastille colorée, major de l’établissement signalé ;
+  - formule d’arrêt réglementaire avec le nombre en toutes lettres : « Arrêtée la présente liste au nombre de vingt-trois (23) candidats… » ;
+  - date de publication alignée sur le calendrier du jeu (semaine 41).
+- Calendriers des épreuves : les épreuves écrites commencent la semaine 38 du jeu. Un nouveau tableau « Déroulement de la session » indique les semaines des épreuves, de la correction, des délibérations et de la publication des résultats.
+- Résultats des concours : encadré par concours avec le nombre de candidats, les admis, le taux d’admission et la barre d’admission.
+- La visionneuse s’ouvre en haut du document : l’en-tête des longues listes n’est plus caché.
+
 ## Nouveautés de la version 71 : le calme pendant la correction
 - Pendant la correction, les délibérations et l’attente des résultats, la visite 3D est silencieuse : plus de cris d’enfants dans la cour ni de brouhaha.
 - On n’entend plus que les oiseaux dehors et, dans les salles, le grattement des stylos des correcteurs.
@@ -397,7 +413,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 53 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 54 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
