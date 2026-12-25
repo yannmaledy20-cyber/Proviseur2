@@ -2,6 +2,18 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 73 : la page Classements refaite
+- Palmarès de la session :
+  - médailles du rang régional et du rang national (or, argent, bronze sur le podium) avec l’évolution par rapport à l’an dernier ;
+  - taux global comparé au minimum exigé, écart avec le premier de la région, avec l’établissement juste devant et celui juste derrière.
+- Taux de réussite de l’établissement au BEPC, au Probatoire, au Baccalauréat et au GCE.
+- Podium régional, puis la « course régionale » : tous les établissements de la région en barres, avec le minimum de 35 %. La liste s’ouvre sur votre établissement.
+- Répartition nationale des taux de réussite, avec un repère « Vous êtes ici ».
+- Classement national (les 10 premiers et votre voisinage), avec médailles pour les trois premiers.
+- Courbe de votre parcours au classement, année après année, avec vos meilleurs rangs.
+- Majors de la session : majors nationaux et majors de l’établissement.
+- Avant le premier bilan, la page présente vos rivaux de la région, classés par niveau.
+
 ## Nouveautés de la version 72 : des documents officiels refaits
 - Toutes les pages :
   - cadre de sécurité guilloché, bande aux couleurs nationales et filigrane de la République du Cameroun ;
@@ -413,7 +425,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 54 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 55 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
