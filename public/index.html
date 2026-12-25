@@ -3392,7 +3392,7 @@ function initVisite(ov){
  ov.prepend(renderer.domElement);V3.renderer=renderer;
  const scene=new T.Scene();scene.background=new T.Color(0x9fd3f5);scene.fog=new T.Fog(0x9fd3f5,45,150);
  const cam=new T.PerspectiveCamera(72,W()/H(),.1,320);cam.rotation.order='YXZ';let POST=null;const rendu=()=>POST?POST.render():renderer.render(scene,cam);
- const FXV=fxScene(scene,T,renderer,{taille:Q3==='ultra'?30:36,ombre:Q3!=='legere',ultra:Q3==='ultra',pasOmbre:3,visite:true});const SONV=fxSon();V3.son=SONV;try{SONV.ambiance();}catch(e){}
+ const FXV=fxScene(scene,T,renderer,{taille:Q3==='ultra'?30:36,ombre:Q3!=='legere',ultra:Q3==='ultra',pasOmbre:3,visite:true});const SONV=fxSon();V3.son=SONV;try{if(!(typeof EXC70==='function'&&EXC70()))SONV.ambiance();}catch(e){}
  {const bs=ov.querySelector('#v3-son');if(bs)bs.onclick=()=>{SONV.couper(!SONV.etat.coupe);bs.textContent='Son : '+(SONV.etat.coupe?'non':'oui');};}
  const mats={},geos={};
  const M=c=>mats[c]||(mats[c]=(k=>{const i=k.indexOf('|'),col=i>0?k.slice(i+1):k;const m=Q3==='ultra'?new T.MeshStandardMaterial({color:col,roughness:.86,metalness:0,envMapIntensity:.5}):new T.MeshLambertMaterial({color:col});if(i>0)m.userData.role=k.slice(0,i);return m;})(c));const SG={};const sg=(k,f)=>SG[k]||(SG[k]=f());
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 70';
+const VERSION_JEU='Version 71';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -9098,15 +9098,15 @@ function son45(c){const SV=V3&&V3.son;if(!SV||!SV._ctx||typeof fetch!=='function
   const pos=V3.pos;if(!pos)return;const coupe=SV.etat.coupe;
   let sal=null;for(const s of EX43.salles||[])if(dansSalle43(s,pos)){sal=s;break;}
   const P45=V3.pieces45||{};let piece=null;for(const k in P45){const r=P45[k];if(Math.abs(pos.x-r.cx)<r.w/2&&Math.abs(pos.z-r.cz)<r.d/2&&!(V3.etage>0)){piece=k;break;}}
-  const dedans=!!(sal||piece)||(V3.etage||0)>0;
+  const dedans=!!(sal||piece)||(V3.etage||0)>0||(typeof salle66==='function'&&salle66(pos,(V3.etage||0)*HF_V));
   /* cour et oiseaux : forts dehors, étouffés dedans */
-  regle('cour',dedans?.07:.42);regle('cour2',dedans?.04:.22);regle('oiseaux',dedans?.03:.2);
+  {const v70=(typeof EXC70==='function'&&EXC70())?0:1;regle('cour',v70*(dedans?.07:.42));regle('cour2',v70*(dedans?.04:.22));}regle('oiseaux',dedans?.03:.2);
   for(const n of['cour','cour2','oiseaux']){const f=couches[n+'_f'];if(f)f.frequency.setTargetAtTime(dedans?700:18000,ctx.currentTime,.4);}
   const ex=sal&&sal.ex,compo=ex&&ex.etat==='composition',distrib=ex&&(ex.etat==='distribution'||ex.etat==='ramassage');
   /* classe ordinaire : bavardages, craie, voix ; évaluation : stylos, pages, toux */
   const prof=sal&&sal.g,ecrit=!!(prof&&prof.userData.ecrit);
   regle('murmure',sal?(ex?(distrib?.12:compo?0:.05):(ecrit?.07:.14)):piece==='info'?.05:0);
-  regle('crayon',compo?.55:(sal&&!ex&&ecrit?.22:0),.4);regle('crayon2',compo?.35:0,.4);
+  regle('crayon',compo?.55:(sal&&!ex&&ecrit?.22:(typeof EXC70==='function'&&EXC70()&&salle66(pos,(V3.etage||0)*HF_V)?.16:0)),.4);regle('crayon2',compo?.35:0,.4);
   regle('craie',sal&&!ex&&ecrit?.4:0,.15);
   if(ecrit&&!ecrivait&&sal&&!ex)coup('craie',.35,0);ecrivait=ecrit;
   if(compo){tPage-=DT;tToux-=DT;tChaise-=DT;

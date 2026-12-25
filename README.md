@@ -2,6 +2,11 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 71 : le calme pendant la correction
+- Pendant la correction, les délibérations et l’attente des résultats, la visite 3D est silencieuse : plus de cris d’enfants dans la cour ni de brouhaha.
+- On n’entend plus que les oiseaux dehors et, dans les salles, le grattement des stylos des correcteurs.
+- Les salles de classe vides sont désormais reconnues comme « intérieur » : les bruits du dehors y sont étouffés.
+
 ## Nouveautés de la version 70 : un calendrier allongé jusqu’aux résultats
 - L’année compte désormais 41 semaines :
   - semaine 36 : épreuves des examens blancs ;
@@ -392,7 +397,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 52 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 53 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
