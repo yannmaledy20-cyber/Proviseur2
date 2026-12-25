@@ -3843,7 +3843,7 @@ function initVisite(ov){
   const R0=R0de(r),y0=r.f*HF;V3.ventilos.push({x:R0.cx,z:R0.cz,y:y0+HF-.15});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(['Leçon : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,y0+1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
   if(typeof ecrit51==='function'){const [qx,qz]=pt(R0,0,-R0.L/2-.108);ecrit51(scene,[`Salle ${i+1}`,d.nom],qx,y0+2.96,qz,rotF(R0.f)+Math.PI,2.3);}else{const [px,pz]=pt(R0,0,-R0.L/2-.45);panneau([`Salle ${i+1}`,d.nom],px,y0+3.95,pz,3.4,.85);}
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;
    assis66.push({x,z,y0,f:r.f,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
@@ -3862,7 +3862,7 @@ function initVisite(ov){
  const coul=['#cbd5e1','#bfdbfe','#fde68a','#bbf7d0','#fecaca','#e9d5ff'];
  divs.forEach((d,i)=>{const an=i>=frD.length;if(LIB&&!an){meublerLibre(LIB[i],d,i);return;}const [x0,z0,w,dd,pc]=an?SLX[i-frD.length]:slots[i];const R0=salle(x0,z0,w,dd,pc,an?`Classroom ${i-frD.length+1}`:`Salle ${i+1}`,coul[i%coul.length],d.nom);V3.ventilos.push({x:R0.cx,z:R0.cz,y:3.2});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(anglo(d.level)?['Lesson 4: Quadratic equations','Comprehension passage','Photosynthesis','Newton’s laws of motion','Essay writing','Revision: Sequence '+(S.seqFaites+1)]:['Leçon 4 : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;assis66.push({x,z,y0:0,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
   if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 66';
+const VERSION_JEU='Version 67';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -8531,7 +8531,7 @@ function decor43(c){
  if(!ev){_pc(g,ctx);return;}
  try{examPrep43(sal);}catch(e){console.warn('V43',e);sal.ev=null;_pc(g,ctx);}
 };}
-function sieges43(sal){const R0=sal.ctx.R0,pas=(R0.Wd-2.8)/3;return j=>({u:-(R0.Wd/2-1.4)+(j%4)*pas,v:R0.L/2-2.7-Math.floor(j/4)*1.25});}
+function sieges43(sal){if(sal.ctx.pl66&&sal.ctx.pl66.uv&&sal.ctx.pl66.uv.length){const U=sal.ctx.pl66.uv;return j=>U[j]||U[U.length-1];}const R0=sal.ctx.R0,pas=(R0.Wd-2.8)/3;return j=>({u:-(R0.Wd/2-1.4)+(j%4)*pas,v:R0.L/2-2.7-Math.floor(j/4)*1.25});}
 function tournee43(sal,sens){
  const R0=sal.ctx.R0,n=sal.n,pas=(R0.Wd-2.8)/3,cols=Math.min(4,Math.max(1,n)),rows=Math.ceil(n/4),se=sieges43(sal);
  const vF=R0.L/2-1.75,vB=R0.L/2-2.7-(rows-1)*1.25-.85,out=[];
@@ -9181,7 +9181,7 @@ function fesse48(T,c){const hy=c.hanche;let hx=0,hz=0,n=0,mn=1e9;
 
 /* Salles construites en plus des classes : salles d'étude (élèves en révision, pupitres, tableau) */
 function etude48(c){const {LIB,frD,divs,R0de,pt,rotF,HF,T,scene,texte,panneau,pupitre,perso3,walls,zones,box,tn,eleveOpts}=c;
- const vus=new Set();for(const d of divs)for(const id of (d.ids||[]))vus.add(id);
+ const vus=new Set();for(const d of divs)for(const id of (d.ids||[]).slice(0,16))vus.add(id);
  const libres=S.eleves.filter(e=>!vus.has(e.id)&&!anglo(e.level));let q=0;
  const sujets=['Exercices de mathématiques','Fiches de SVT','Lecture suivie','Préparation de la séquence','Révisions du BEPC','Révisions du baccalauréat'];
  for(let i=frD.length;i<LIB.length;i++){const r=LIB[i],R0=R0de(r),y0=r.f*HF,P=(u,v)=>pt(R0,u,v),rot=rotF(R0.f);
@@ -12996,7 +12996,8 @@ function bancs66(c){
  const used=Math.min(o.r,Math.max(1,Math.ceil(Math.min(n,2*o.b*o.s*o.r)/(2*o.b*o.s))));
  const desk=[];for(let ri=0;ri<used;ri++){desk.push({u:-(a+.22),v:rows[ri]},{u:a+.22,v:rows[ri]});}
  const tour=T0=>{T0.length=0;const vF=R0.L/2-1.75;T0.push({u:0,v:vF});for(let ri=0;ri<used;ri++){T0.push({u:0,v:rows[ri]+.42,pose:2*ri},{u:0,v:rows[ri]+.42,pose:2*ri+1});}T0.push({u:0,v:vF});};
- return{places,desk,tour,conf:o};
+ const uv=seats.slice(0,n).map(x=>({u:x.u,v:x.v}));
+ return{places,uv,desk,tour,conf:o};
 }
 /* Le joueur est-il dans une salle de classe ? (mode réaliste : toute la classe n'est dessinée qu'à l'intérieur) */
 function salle66(pos,ey){const B=typeof V3!=='undefined'&&V3&&V3.bat44;if(!B||!pos)return false;for(const b of B){if(!b.cls)continue;if(Math.abs((b.y0||0)-(ey||0))>1.5)continue;if(pos.x>b.x0-.3&&pos.x<b.x0+b.w+.3&&pos.z>b.z0-.3&&pos.z<b.z0+b.d+.3)return true;}return false;}
