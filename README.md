@@ -2,6 +2,31 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 76 : Règles, Journal et ordinateur du proviseur refaits
+
+- **Page Règles** : un en-tête avec les quatre chiffres à retenir (35 % de réussite exigée, 10/20 aux examens, seuil de passage réglable de 8,5 à 13, carrière de 50 ans). En dessous :
+  - l’échelle des notes en couleur, du blâme aux félicitations ;
+  - le calcul d’une note expliqué étape par étape (séquence, trimestre, année) ;
+  - les conditions de réussite de chaque examen (BEPC, Probatoire, Baccalauréat, GCE O et A Level) ;
+  - les règles de renvoi, d’avertissement et de mutation ;
+  - l’année en 41 semaines ;
+  - les coefficients en tableau coloré (plus la case est foncée, plus le coefficient pèse). La modification avancée en JSON est toujours là, repliée.
+- **Page Journal** : un en-tête avec le nombre d’entrées, de bonnes nouvelles et d’alertes, et un mini-graphique par rubrique. Chaque entrée a son icône et sa rubrique (Examens, Finances, Travaux, Personnel, Vie scolaire, Relations, Discipline, Élèves), groupée par année scolaire. On peut filtrer (bonnes nouvelles, alertes, informations) et rechercher un mot dans tout le journal.
+- **Proviseur-OS, l’ordinateur du bureau** :
+  - un écran de démarrage aux couleurs du drapeau ;
+  - de nouvelles icônes dessinées, en couleur ;
+  - des widgets sur le bureau : l’horloge, la date dans le jeu et la prochaine étape, la trésorerie, la réputation, les élèves, les points d’action, et les problèmes à traiter (un clic ouvre la bonne page) ;
+  - une barre des tâches avec applications épinglées, Wi-Fi, son et une batterie qui suit les points d’action ;
+  - une notification quand des délégués attendent une réponse ;
+  - les fenêtres s’ouvrent au centre et prennent la couleur de leur application.
+- **Nouvelle application Statistiques** : élèves par niveau, filles et garçons, moyenne par classe et taux de réussite année après année.
+- **Applications enrichies** :
+  - le Tableau de bord montre le radar de santé de l’établissement et les alertes ;
+  - la Comptabilité montre la courbe de trésorerie et les recettes et dépenses mois par mois ;
+  - la Messagerie a des dossiers (Urgent, Bonnes nouvelles) et des expéditeurs ;
+  - l’Intranet a un vrai bandeau du MINESEC ;
+  - trois nouveaux fonds d’écran (Aurore, Kribi, Ndop), plus « Mon campus » quand une photo du lycée existe.
+
 ## Nouveautés de la version 75 : la page Personnel refaite
 - En-tête des ressources humaines :
   - nombre d’enseignants, fonctionnaires et vacataires, surveillants, élèves par enseignant ;
@@ -454,7 +479,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 57 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 58 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
