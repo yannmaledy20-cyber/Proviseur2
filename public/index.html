@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 74';
+const VERSION_JEU='Version 75';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -10475,7 +10475,7 @@ function surveillanceSemaine52(){if(!S||!S.eleves||!S.eleves.length)return;const
  if(cov>=1)disc(.15);else if(cov<.5)disc(-.15);
  const p=cov*clamp((85-(S.discipline||50))/70,.08,.85);if(!s||Math.random()>p)return;
  const e=pick(S.eleves.filter(x=>x.div));if(!e)return;const f=pick(['retard','telephone','tenue','bagarre','graffiti','jeu','fume']),k=SANC52[f]||'rappel',P=PUNITIONS.find(q=>q.k===k);if(!P)return;
- P.f(e);e.sanctions=(e.sanctions||0)+1;log(`Surveillance de secteur : ${pick(nomsSurv52(Math.max(1,Math.min(s,N))))} a surpris ${e.nom} (${e.div||e.level}) · ${(FAUTES[f]||'indiscipline').toLowerCase()} · ${P.l.toLowerCase()}.`);}
+ P.f(e);e.sanctions=(e.sanctions||0)+1;log(`Surveillance de secteur : ${(pick(nomsSurv52(Math.max(1,Math.min(s,N))))||{}).nom||'Un surveillant'} a surpris ${e.nom} (${e.div||e.level}) · ${(FAUTES[f]||'indiscipline').toLowerCase()} · ${P.l.toLowerCase()}.`);}
 {const _ss52=semaineSuivante;semaineSuivante=function(){const r=_ss52.apply(this,arguments);try{surveillanceSemaine52();}catch(e){console.warn('V52 surveillance',e);}return r;};}
 
 /* ---------- Branchement dans la visite ---------- */
@@ -13831,6 +13831,60 @@ tPerso=function(){try{return tPerso74();}catch(e){console.warn('V74 ma vie',e);r
 .x74-bien>span{font-size:1.5rem;text-align:center}.x74-bien div{display:flex;flex-direction:column;min-width:0}.x74-bien small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x74-bien em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
 @media (max-width:640px){.x74-frise{grid-template-columns:repeat(3,minmax(0,1fr))}.x74-vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.x74-tr.won .x74-med{animation:none}}
+`;document.head.appendChild(st);})();
+
+/* ================= V75 : page Personnel refaite ================= */
+const COUL75={FR:'#2563eb',ANG:'#0891b2',MATH:'#7c3aed',PCT:'#db2777',SVT:'#16a34a',HG:'#b45309',ECM:'#0d9488',INFO:'#4f46e5',EPS:'#ea580c',PHILO:'#9333ea',LIT:'#be123c',LV2:'#0284c7',LL:'#a16207'};
+const coulMat75=k=>COUL75[k]||'#64748b';
+/* extrait un bloc <div>…</div> équilibré à partir d'un repère */
+function bloc75(h,rep){const i=h.indexOf(rep);if(i<0)return'';let d=0,j=i;const re=/<\/?div\b/g;re.lastIndex=i;let m;while((m=re.exec(h))){d+=m[0]==='<div'?1:-1;if(d===0){j=h.indexOf('>',m.index)+1;return h.slice(i,j);}}return'';}
+function tPersonnel75(){
+ const cov=couverture(),P=S.profs||[],masse=sum(P.filter(p=>p.statut!=='fonctionnaire').map(p=>p.sal)),mo=moral(),manque=cov.need-cov.cov;
+ const ratio=P.length?S.eleves.length/P.length:null;const old=_tPersonnel75();const gestion=bloc75(old,'<div class="card stack"><h3>Gestion de l’équipe</h3>');
+ const by=Object.entries(cov.by).sort((a,b)=>(b[1].need-b[1].cov)-(a[1].need-a[1].cov)||a[0].localeCompare(b[0]));const mx=Math.max(1,...by.map(([,o])=>o.need));
+ const dispo=k=>(S.marche||[]).filter(p=>p.mat===k).length;
+ const PT=P.slice().sort((a,b)=>a.mat.localeCompare(b.mat)||b.q-a.q);
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero r75-hero"><div class="p66-hl"><span class="eyebrow">Ressources humaines · ${S.annee}–${S.annee+1}</span><div class="p66-big">${n66(P.length)}<span>enseignant${P.length>1?'s':''}</span></div>
+  <p class="small muted">${manque?`<b class="rouge">${manque} cours</b> n’ont pas d’enseignant : recrutez parmi les candidats ci-dessous.`:'Tous les cours sont assurés. Veillez au moral de l’équipe.'}</p>
+  <div class="p66-chips" style="margin-top:8px"><span>${P.filter(p=>p.statut==='fonctionnaire').length} fonctionnaire${P.filter(p=>p.statut==='fonctionnaire').length>1?'s':''}</span><span>${P.filter(p=>p.statut!=='fonctionnaire').length} vacataire${P.filter(p=>p.statut!=='fonctionnaire').length>1?'s':''} ou contractuel${P.filter(p=>p.statut!=='fonctionnaire').length>1?'s':''}</span><span>${S.surveillants} surveillant${S.surveillants>1?'s':''}</span><span>${ratio==null?'—':Math.round(ratio)} élèves par enseignant</span></div></div>
+  <div class="p66-hk">
+   <div class="p66-kpi p66-kr">${ring66(cov.ratio*100,pc66(cov.ratio*100),'Cours assurés',56)}<div><span>Cours assurés</span><small>${cov.cov}/${cov.need} divisions-matières</small></div></div>
+   <div class="p66-kpi p66-kr">${ring66(mo,pc66(mo),'Moral',56)}<div><span>Moral moyen</span><small>${mo<45?'équipe démotivée':mo<65?'correct':'équipe motivée'}</small></div></div>
+   <div class="p66-kpi"><span>Masse salariale</span><b class="p66-t">${moneyS(masse)}</b><small>par mois, hors fonctionnaires</small></div>
+   <div class="p66-kpi"><span>Qualité moyenne</span><b class="p66-t">${P.length?'★'.repeat(Math.round(avg(P.map(p=>p.q))||0))||'—':'—'}</b><small>${P.length?f2(avg(P.map(p=>p.q))).replace(/,(\d)\d$/,',$1')+' sur 5':'aucun enseignant'}</small></div>
+  </div></section>
+ <div class="card p66-card"><div class="p66-ct"><b>Couverture des matières</b><span class="p66-leg"><span><i style="background:${C66.vert}"></i>Assurées</span><span><i style="background:${C66.rouge}"></i>Sans enseignant</span></span></div>
+  <div class="r75-cov">${by.map(([k,o])=>`<div class="r75-ln"><span class="r75-mat"><i style="background:${coulMat75(k)}"></i>${esc(MATIERES[k]||k)}</span><span class="r75-bar" style="width:${100*o.need/mx}%"><i style="width:${o.need?100*o.cov/o.need:0}%"></i></span><b class="${o.need>o.cov?'rouge':''}">${o.cov}/${o.need}</b><span class="r75-act">${o.need>o.cov?`<em>${o.need-o.cov} manquant${o.need-o.cov>1?'s':''}</em>${dispo(k)?` · ${dispo(k)} candidat${dispo(k)>1?'s':''}`:''}`:'<span class="vert">✓</span>'}</span></div>`).join('')}</div>
+  <p class="small muted">Une division = un cours à assurer. Un enseignant prend 5 divisions (4 pour un vacataire, 8 en EPS).</p></div>
+ <div class="p66-duo">${gestion||''}${cardEncadrement()}</div>
+ <div class="card p66-card"><div class="p66-ct"><b>Enseignants en poste</b><span class="small muted">${P.length} enseignant${P.length>1?'s':''} · classés par matière</span></div>
+  <div class="r75-equipe">${PT.map(p=>{const ch=S.load[p.id]||0,c=p.cap||5;return`<div class="r75-prof" style="--m:${coulMat75(p.mat)}"><div class="r75-tete"><span class="p66-av" style="background:${coulMat75(p.mat)}">${initiales66(p.nom)}</span><div><b>${esc(p.nom)}</b><small>${esc(MATIERES[p.mat]||p.mat)} · ${esc(p.grade||'')}</small></div></div>
+   <span class="stars">${stars(p.q)}</span>${p.trait&&p.connu?`<span class="small">${traitTxt(p)}</span>`:'<span class="small muted">Caractère inconnu : inspectez une classe</span>'}
+   <div class="r75-jauges"><span>Moral</span><i><em style="width:${Math.max(2,p.motiv)}%;background:${pc66(p.motiv)}"></em></i><b>${Math.round(p.motiv)}</b><span>Charge</span><i><em style="width:${Math.min(100,100*ch/c)}%;background:${ch>c?C66.rouge:C66.bleu}"></em></i><b>${ch}/${c}</b></div>
+   <div class="r75-pied"><span>${p.sal?moneyS(p.sal)+'/mois':'Payé par l’État'}${p.prime?' + prime':''}</span><span class="row" style="gap:4px"><button class="btn sm" data-act="copies-prof" data-id="${p.id}">Copies</button><button class="btn sm danger" data-act="fire" data-id="${p.id}">${p.statut==='fonctionnaire'?'Remettre à disposition':'Licencier'}</button></span></div></div>`;}).join('')||'<p class="muted">Aucun enseignant en poste.</p>'}</div></div>
+ <div class="card p66-card"><div class="p66-ct"><b>Candidats disponibles</b><button class="btn sm" data-act="refresh-marche">Nouvelle annonce · 20 000</button></div>
+  ${S.type==='public'?'<p class="small muted">Dans le public, vous recrutez des vacataires payés sur les fonds de l’APEE. Les fonctionnaires sont affectés par le MINESEC.</p>':''}
+  <div class="r75-equipe">${(S.marche||[]).map(p=>{const need=cov.by[p.mat],besoin=need&&need.need>need.cov;return`<div class="r75-prof cand ${besoin?'besoin':''}" style="--m:${coulMat75(p.mat)}"><div class="r75-tete"><span class="p66-av" style="background:${coulMat75(p.mat)}">${initiales66(p.nom)}</span><div><b>${esc(p.nom)}</b><small>${esc(MATIERES[p.mat]||p.mat)} · ${esc(p.grade||'')}</small></div></div>
+   <span class="stars">${stars(p.q)}</span><span class="small">${traitTxt(p)||'&nbsp;'}</span>${besoin?`<span class="r75-besoin">Matière en manque : ${need.need-need.cov} cours sans enseignant</span>`:''}
+   <div class="r75-pied"><span><b>${moneyS(p.sal)}</b>/mois</span><button class="btn sm ${besoin?'primary':''}" data-act="hire" data-id="${p.id}">Recruter</button></div></div>`;}).join('')||'<p class="muted">Aucun candidat : publiez une nouvelle annonce.</p>'}</div></div>
+ </div>`;}
+const _tPersonnel75=tPersonnel;tPersonnel=function(){try{return tPersonnel75();}catch(e){console.warn('V75 personnel',e);return _tPersonnel75();}};
+;(function(){if(document.getElementById('r75css'))return;const st=document.createElement('style');st.id='r75css';st.textContent=`
+.r75-hero{--h:#7c3aed}
+.r75-cov{display:flex;flex-direction:column;gap:7px}
+.r75-ln{display:grid;grid-template-columns:minmax(120px,190px) 1fr 54px minmax(120px,190px);align-items:center;gap:10px;font-size:.84rem}
+.r75-mat{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.r75-mat i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.r75-bar{display:block;height:12px;border-radius:99px;background:color-mix(in srgb,#dc2626 70%,transparent);overflow:hidden;min-width:8px}.r75-bar i{display:block;height:100%;background:#16a34a;border-radius:99px}
+.r75-ln b{text-align:right;font-variant-numeric:tabular-nums}.r75-act{font-size:.76rem;color:var(--muted)}.r75-act em{font-style:normal;font-weight:800;color:#dc2626}
+.r75-equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.r75-prof{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--m);background:var(--sheet)}
+.r75-tete{display:flex;align-items:center;gap:10px}.r75-tete>div{display:flex;flex-direction:column;min-width:0}.r75-tete small{color:var(--muted);font-size:.74rem}
+.r75-jauges{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:4px 8px;font-size:.72rem;color:var(--muted)}
+.r75-jauges i{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}.r75-jauges em{display:block;height:100%;border-radius:99px}.r75-jauges b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.r75-pied{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:.8rem}
+.r75-prof.besoin{box-shadow:0 0 0 2px color-mix(in srgb,#16a34a 45%,transparent)}.r75-besoin{font-size:.72rem;font-weight:800;color:#15803d;background:color-mix(in srgb,#16a34a 12%,transparent);padding:3px 8px;border-radius:8px}
+@media (max-width:640px){.r75-ln{grid-template-columns:110px 1fr 44px}.r75-act{display:none}}
 `;document.head.appendChild(st);})();
 
 /* ================= Actions ================= */

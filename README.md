@@ -2,6 +2,16 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 75 : la page Personnel refaite
+- En-tête des ressources humaines :
+  - nombre d’enseignants, fonctionnaires et vacataires, surveillants, élèves par enseignant ;
+  - cours assurés et moral moyen en anneaux, masse salariale, qualité moyenne.
+- Couverture des matières : une barre par matière (assurée en vert, manquante en rouge), avec le nombre de cours manquants et de candidats disponibles.
+- Enseignants en poste en cartes : couleur de la matière, statut, étoiles, caractère, jauges de moral et de charge, salaire, boutons Copies et Licencier.
+- Candidats disponibles en cartes : les matières en manque sont signalées et le bouton Recruter est mis en avant.
+- La gestion de l’équipe (primes, séminaire, demande d’enseignant, épreuves harmonisées, surveillants) et le taux d’encadrement restent sur la page.
+- Correction : le journal et la messagerie affichaient « [object Object] » à la place du nom du surveillant de secteur.
+
 ## Nouveautés de la version 74 : Examens, Trophées et Ma vie refaits · carrière de 50 ans
 - **Carrière** : elle dure désormais jusqu’à 50 ans au lieu de 30 (retraite au plus tard après 50 ans de carrière).
 - **Examens** :
@@ -444,7 +454,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 56 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 57 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
