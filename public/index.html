@@ -3843,16 +3843,16 @@ function initVisite(ov){
   const R0=R0de(r),y0=r.f*HF;V3.ventilos.push({x:R0.cx,z:R0.cz,y:y0+HF-.15});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(['Leçon : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,y0+1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
   if(typeof ecrit51==='function'){const [qx,qz]=pt(R0,0,-R0.L/2-.108);ecrit51(scene,[`Salle ${i+1}`,d.nom],qx,y0+2.96,qz,rotF(R0.f)+Math.PI,2.3);}else{const [px,pz]=pt(R0,0,-R0.L/2-.45);panneau([`Salle ${i+1}`,d.nom],px,y0+3.95,pz,3.4,.85);}
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);
-  L.forEach((e,j)=>{const col=j%4,row=Math.floor(j/4);const u=-(R0.Wd/2-1.4)+col*((R0.Wd-2.8)/3);const v=R0.L/2-2.7-row*1.25;const [x,z]=pt(R0,u,v);const [dx,dz]=pt(R0,u,v+.42);pupitre(dx,y0,dz,rotF(R0.f));
-   const g=perso3(x,z,{...eleveOpts(e),assis:true,rot:rotF(R0.f)});g.position.y+=y0;g.userData.etage=r.f;walls.push({a:dx-.45,b:dx+.45,c:dz-.25,d:dz+.25,f:r.f});});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});
+  L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;
+   assis66.push({x,z,y0,f:r.f,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
-  if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});g.position.y+=y0;g.userData.etage=r.f;try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tn});}catch(e){console.warn(e);}
+  if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});g.position.y+=y0;g.userData.etage=r.f;try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tn});}catch(e){console.warn(e);}
   zones.unshift({nom:`Salle ${i+1} · ${d.nom}`,a:r.x0,b:r.x0+r.w,c:r.z0,d:r.z0+r.d,f:r.f});
  }
 
  /* --- Salles de classe --- */
- const slots=[];
+ const assis66=[];const slots=[];
  for(let k=0;k<6;k++)slots.push([-30+k*10.2,24,9.4,8,'N']);
  for(let k=0;k<5;k++)slots.push([-50,-20+k*8.4,9,7.8,'E']);
  for(let k=0;k<5;k++)slots.push([41,-20+k*8.4,9,7.8,'W']);
@@ -3862,11 +3862,12 @@ function initVisite(ov){
  const coul=['#cbd5e1','#bfdbfe','#fde68a','#bbf7d0','#fecaca','#e9d5ff'];
  divs.forEach((d,i)=>{const an=i>=frD.length;if(LIB&&!an){meublerLibre(LIB[i],d,i);return;}const [x0,z0,w,dd,pc]=an?SLX[i-frD.length]:slots[i];const R0=salle(x0,z0,w,dd,pc,an?`Classroom ${i-frD.length+1}`:`Salle ${i+1}`,coul[i%coul.length],d.nom);V3.ventilos.push({x:R0.cx,z:R0.cz,y:3.2});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(anglo(d.level)?['Lesson 4: Quadratic equations','Comprehension passage','Photosynthesis','Newton’s laws of motion','Essay writing','Revision: Sequence '+(S.seqFaites+1)]:['Leçon 4 : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);
-  L.forEach((e,j)=>{const col=j%4,row=Math.floor(j/4);const u=-(R0.Wd/2-1.4)+col*((R0.Wd-2.8)/3);const v=R0.L/2-2.7-row*1.25;const [x,z]=pt(R0,u,v);const [dx,dz]=pt(R0,u,v+.42);pupitre(dx,0,dz,rotF(R0.f));perso3(x,z,{...eleveOpts(e),assis:true,rot:rotF(R0.f)});walls.push({a:dx-.45,b:dx+.45,c:dz-.25,d:dz+.25});});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});
+  L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;assis66.push({x,z,y0:0,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
-  if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
+  if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
  });
+ try{fin66({T,scene,persons,clickables,perso3,L:assis66});}catch(e){console.warn('V66 élèves assis',e);}
  if(LIB&&LIB.length>frD.length){try{etude48({LIB,frD,divs,R0de,pt,rotF,HF,T,scene,texte,panneau,pupitre,perso3,walls,zones,box,tn,eleveOpts});}catch(e){console.warn('salles d’étude',e);}}
  /* --- Équipements --- */
  if(S.bat.terrain){box(26,.03,16,'#22c55e',18,.03,2);box(.12,.04,16,'#ffffff',18,.06,2);for(const x of[5.2,30.8]){box(.12,2,.12,'#ffffff',x,1,-1.5);box(.12,2,.12,'#ffffff',x,1,5.5);box(.12,.12,7,'#ffffff',x,2,2);}zones.push({nom:'Terrain de sport',a:5,b:31,c:-6,d:10});}
@@ -4718,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 65';
+const VERSION_JEU='Version 66';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -6395,10 +6396,10 @@ function profClasseV35(g,ctx){
  const mat=ctx.mat||'MATH',EN=!!ctx.en,L=(EN?LECONS_EN_V35[mat]||LECONS_EN_V35.MATH:LECONS_V35[mat]||LECONS_V35.MATH).slice();
  const chalk=tableauChalkV35(T,ctx.tab,`${ctx.div} · ${dateSem(Math.max(1,Math.min(36,S.semaine||1))).toLocaleDateString(EN?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'})}`);chalk.lignes=L;
  const n=ctx.n||0,cols=Math.min(4,Math.max(1,n)),rows=Math.ceil(n/4),pas=(R0.Wd-2.8)/3;
- const desk=j=>{const c=j%4,r=Math.floor(j/4),u=-(R0.Wd/2-1.4)+c*pas,v=R0.L/2-2.7-r*1.25;return{u,v};};
+ const desk=j=>{if(ctx.pl66&&ctx.pl66.desk[j])return ctx.pl66.desk[j];const c=j%4,r=Math.floor(j/4),u=-(R0.Wd/2-1.4)+c*pas,v=R0.L/2-2.7-r*1.25;return{u,v};};
  const vFront=R0.L/2-1.75,vBack=R0.L/2-2.7-(rows-1)*1.25-.85;
  /* trajet de remise des copies : allées entre les colonnes, en serpentin */
- const tour=[];for(let c=0;c<cols;c++){const ua=-(R0.Wd/2-1.4)+c*pas+.68,ordre=[...Array(rows).keys()];if(c%2)ordre.reverse();tour.push({u:ua,v:c%2?vBack:vFront});for(const r of ordre){const j=r*4+c;if(j<n){const dk=desk(j);tour.push({u:ua,v:dk.v+.42,pose:j});}}tour.push({u:ua,v:c%2?vFront:vBack});}
+ const tour=[];for(let c=0;c<cols;c++){const ua=-(R0.Wd/2-1.4)+c*pas+.68,ordre=[...Array(rows).keys()];if(c%2)ordre.reverse();tour.push({u:ua,v:c%2?vBack:vFront});for(const r of ordre){const j=r*4+c;if(j<n){const dk=desk(j);tour.push({u:ua,v:dk.v+.42,pose:j});}}tour.push({u:ua,v:c%2?vFront:vBack});}if(ctx.pl66&&ctx.pl66.tour)ctx.pl66.tour(tour);
  const pile=new T.Mesh(new T.BoxGeometry(.24,.05,.32),new T.MeshStandardMaterial({color:0xf4f1e8,roughness:.9}));pile.position.set(.22,1.02,.32);pile.visible=false;pile.userData.dyn=true;g.add(pile);
  const feuilles=[],mFeuille=new T.MeshStandardMaterial({color:0xfbf8ef,roughness:.95,side:T.DoubleSide});
  const st={etat:'explique',t:0,dur:9,cible:null,chemin:[],i:0,n:0,pause:0,base:{u:1.4,v:R0.L/2-1}};
@@ -8077,14 +8078,15 @@ function realPeupler(c,R){
  const lod=()=>{const pos=V3.pos,ey=etageY();if(!pos)return;const d2=(x,z)=>(x-pos.x)*(x-pos.x)+(z-pos.z)*(z-pos.z);
   /* pupitres */
   const P2=PUP.map((d,i)=>({d,k:Math.min(Math.abs(d.y-ey)<1.5?d2(d.x,d.z):1e9+i,lodK43b(d.x,d.y,d.z))})).sort((a,b)=>a.k-b.k);let nh=0,nb=0;
-  for(const {d,k} of P2){if(nh<pupH[0].instanceMatrix.count&&k<K.int*K.int){place(pupH,nh++,d.x,d.y,d.z,d.r+Math.PI,1.18,.84,.82);}else{place([pupB],nb++,d.x,d.y,d.z,d.r,1);}}fin(pupH,nh);fin([pupB],nb);
+  for(const {d,k} of P2){if(nh<pupH[0].instanceMatrix.count&&k<K.int*K.int){place(pupH,nh++,d.x,d.y,d.z,d.r+Math.PI,d.L?1.18*d.L:1.18,.84,.82);}else{place([pupB],nb++,d.x,d.y,d.z,d.r,d.L?d.L/.85:1,1,1);}}fin(pupH,nh);fin([pupB],nb);
   /* élèves assis (modèle cuit) et chaises */
   const A2=ASSIS.filter(g=>g.visible!==false).map(g=>{const f=g.position.y+.36;return{g,f,k:Math.min(Math.abs(f-ey)<1.5?d2(g.position.x,g.position.z):1e9,lodK43b(g.position.x,f,g.position.z))};}).filter(a=>a.k<K.int*K.int).sort((a,b)=>a.k-b.k);
+  {const cap66=salle66(pos,ey)?1e9:Math.round(40*f);if(A2.length>cap66)A2.length=cap66;}
   const n={};let ne=0,na=0;
   for(const a of A2){const o=a.g.userData.opts,ad=a.g.userData.type!=='eleve',L=realLook(a.g),k=L.type,cu0=cuit[k],vr=cu0&&cu0.V&&cu0.V[a.g.userData.var43]?a.g.userData.var43:'assis',cu=cu0&&{X:cu0.X,L:cu0.V?cu0.V[vr]:cu0.L},nk=k+'|'+vr;n[nk]=n[nk]||0;if(!cu0||n[nk]>=cu.L[0].instanceMatrix.count)continue;
    const sc=taille(o,ad,L)/cu.X.haut,i=n[nk]++,ry=a.g.rotation.y;place(cu.L,i,a.g.position.x,a.f,a.g.position.z,ry,sc);const C=realCouleurs(T,P,cu.X,o,L);
    for(const im of cu.L){const r=im.userData.r;if(!realVoit(r,L,o)){im.setMatrixAt(i,Z0);continue;}const c=realCoulPart(r,C);if(c&&im.instanceColor)im.setColorAt(i,c);}
-   if(Math.abs(a.f-Math.round(a.f/HF_V)*HF_V)>.06){}else if(ad){if(!a.g.userData.sansChaise53&&na<24)place(chaiseA,na++,a.g.position.x,a.f,a.g.position.z,ry,1);}else if(ne<chaiseE[0].instanceMatrix.count)place(chaiseE,ne++,a.g.position.x-Math.sin(ry)*.08,a.f,a.g.position.z-Math.cos(ry)*.08,ry,.92);}
+   if(Math.abs(a.f-Math.round(a.f/HF_V)*HF_V)>.06){}else if(ad){if(!a.g.userData.sansChaise53&&na<24)place(chaiseA,na++,a.g.position.x,a.f,a.g.position.z,ry,1);}else if(!a.g.userData.sansChaise53&&ne<chaiseE[0].instanceMatrix.count)place(chaiseE,ne++,a.g.position.x-Math.sin(ry)*.08,a.f,a.g.position.z-Math.cos(ry)*.08,ry,.92);}
   for(const k in cuit){if(cuit[k].V)for(const vr in cuit[k].V)fin(cuit[k].V[vr],n[k+'|'+vr]||0);else fin(cuit[k].L,n[k+'|assis']||0);}fin(chaiseE,ne);fin(chaiseA,na);
   /* ventilateurs */
   venSel=VEN.filter(v=>v.y-ey>2&&v.y-ey<4.2).map(v=>({v,k:d2(v.x,v.z)})).filter(a=>a.k<K.int*K.int).sort((a,b)=>a.k-b.k).slice(0,6).map(a=>a.v);
@@ -9179,7 +9181,7 @@ function fesse48(T,c){const hy=c.hanche;let hx=0,hz=0,n=0,mn=1e9;
 
 /* Salles construites en plus des classes : salles d'étude (élèves en révision, pupitres, tableau) */
 function etude48(c){const {LIB,frD,divs,R0de,pt,rotF,HF,T,scene,texte,panneau,pupitre,perso3,walls,zones,box,tn,eleveOpts}=c;
- const vus=new Set();for(const d of divs)for(const id of (d.ids||[]).slice(0,16))vus.add(id);
+ const vus=new Set();for(const d of divs)for(const id of (d.ids||[]))vus.add(id);
  const libres=S.eleves.filter(e=>!vus.has(e.id)&&!anglo(e.level));let q=0;
  const sujets=['Exercices de mathématiques','Fiches de SVT','Lecture suivie','Préparation de la séquence','Révisions du BEPC','Révisions du baccalauréat'];
  for(let i=frD.length;i<LIB.length;i++){const r=LIB[i],R0=R0de(r),y0=r.f*HF,P=(u,v)=>pt(R0,u,v),rot=rotF(R0.f);
@@ -12961,6 +12963,402 @@ function maison64(c,k,cx,cz,z0){
    if(REAL){if(t.n)m.normalMap=t.n;if(t.a)m.roughnessMap=t.a;if(kind==='piscine'||kind==='patio'){m.roughness=.55;}}m.needsUpdate=true;}
   if(R.shadowMap)R.shadowMap.needsUpdate=true;}).catch(()=>{});
  glb63(c,MG);}
+
+/* ================= V66 : salles de classe à effectif complet (table-bancs camerounais) ================= */
+/* Range tout l'effectif d'une division dans sa salle : table-bancs de 2 à 5 places selon la place,
+   allée centrale dégagée (porte au fond), rangées serrées si la classe est pléthorique.
+   Renvoie les places [x,z] des élèves, dans l'ordre (premières rangées d'abord). */
+function bancs66(c){
+ const {R0,n,pt,rot,y0,box,REALV,V3,walls,f}=c;const yy=y0||0;
+ const v1=R0.L/2-2.45,vb=-R0.L/2+.8,a=.5,Sd=R0.Wd/2-.3-a,g=.3,W={2:.55,3:.5,4:.42,5:.36};
+ const opts=[];
+ for(const s of[2,3,4,5])for(const p of[.95,.85,.78]){const len=s*W[s]+.1,b=Math.floor((Sd+g)/(len+g)),r=Math.max(1,Math.floor((v1-vb)/p+1e-6)+1);if(b<1)continue;opts.push({s,p,len,b,r,cap:2*b*s*r});}
+ if(!opts.length)return{places:[],desk:[],rows:[]};
+ opts.sort((A,B)=>A.cap-B.cap||B.p-A.p);const o=opts.find(x=>x.cap>=n)||opts[opts.length-1];
+ const w=W[o.s],seats=[],rows=[];
+ const rect=(u0,u1,va,vbb)=>{let ax=1e9,bx=-1e9,cz=1e9,dz=-1e9;for(const [u,v] of[[u0,va],[u1,va],[u0,vbb],[u1,vbb]]){const [x,z]=pt(R0,u,v);ax=Math.min(ax,x);bx=Math.max(bx,x);cz=Math.min(cz,z);dz=Math.max(dz,z);}const R={a:ax,b:bx,c:cz,d:dz};if(f!=null)R.f=f;walls.push(R);};
+ const banc=(uc,v,len,desk)=>{
+  if(desk){const [dx,dz]=pt(R0,uc,v+.4);if(REALV)V3.pupitres.push({x:dx,y:yy,z:dz,r:rot,L:len});const m=box(len,.72,.42,REALV?'#92400f':'#92400e',dx,yy+.36,dz);if(m)m.rotation.y=rot;}
+  const [sx,sz]=pt(R0,uc,v-.04);const s1=box(len,.05,.3,'#7a4a24',sx,yy+.43,sz);if(s1)s1.rotation.y=rot;
+  for(const e of[-1,1]){const [lx,lz]=pt(R0,uc+e*(len/2-.06),v-.04);const l=box(.06,.42,.26,'#5b3a1a',lx,yy+.21,lz);if(l)l.rotation.y=rot;}
+  rect(uc-len/2,uc+len/2,v-.22,desk?v+.62:v+.14);};
+ for(let ri=0;ri<o.r;ri++){const v=v1-ri*o.p;rows.push(v);
+  for(const sd of[-1,1])for(let k=0;k<o.b;k++){const uc=sd*(a+o.len/2+k*(o.len+g));banc(uc,v,o.len,true);
+   for(let si=0;si<o.s;si++){const u=uc+(si-(o.s-1)/2)*w;seats.push({u,v,ri,d:Math.abs(u)});}}}
+ seats.sort((A,B)=>A.ri-B.ri||A.d-B.d);
+ /* classe pléthorique au-delà des places assises : un banc de plus contre le mur du fond */
+ if(n>seats.length){const vF=-R0.L/2+.42,m=Math.floor(Sd/.45);let k=0;
+  for(const sd of[-1,1]){const u0=sd*(a+.15),u1=sd*(a+.15+m*.45);banc((u0+u1)/2,vF,Math.abs(u1-u0),false);}
+  const extra=[];for(let i=0;i<m;i++)for(const sd of[-1,1])extra.push({u:sd*(a+.37+i*.45),v:vF,ri:o.r,d:i});
+  for(const e of extra){if(seats.length>=n)break;seats.push(e);k++;}}
+ const places=seats.slice(0,n).map(s=>pt(R0,s.u,s.v));
+ /* remise des copies : le professeur passe dans l'allée centrale et pose une copie de chaque côté */
+ const used=Math.min(o.r,Math.max(1,Math.ceil(Math.min(n,2*o.b*o.s*o.r)/(2*o.b*o.s))));
+ const desk=[];for(let ri=0;ri<used;ri++){desk.push({u:-(a+.22),v:rows[ri]},{u:a+.22,v:rows[ri]});}
+ const tour=T0=>{T0.length=0;const vF=R0.L/2-1.75;T0.push({u:0,v:vF});for(let ri=0;ri<used;ri++){T0.push({u:0,v:rows[ri]+.42,pose:2*ri},{u:0,v:rows[ri]+.42,pose:2*ri+1});}T0.push({u:0,v:vF});};
+ return{places,desk,tour,conf:o};
+}
+/* Le joueur est-il dans une salle de classe ? (mode réaliste : toute la classe n'est dessinée qu'à l'intérieur) */
+function salle66(pos,ey){const B=typeof V3!=='undefined'&&V3&&V3.bat44;if(!B||!pos)return false;for(const b of B){if(!b.cls)continue;if(Math.abs((b.y0||0)-(ey||0))>1.5)continue;if(pos.x>b.x0-.3&&pos.x<b.x0+b.w+.3&&pos.z>b.z0-.3&&pos.z<b.z0+b.d+.3)return true;}return false;}
+/* Élèves assis en instances : un modèle par apparence (teint, fille/garçon, coiffure), au lieu d'un personnage
+   complet par élève. Même rendu, chargement et affichage bien plus légers quand la classe est pléthorique. */
+let HIT66=null;
+function fin66(c){
+ const {T,scene,persons,clickables,perso3,L}=c;if(!L||!L.length)return;
+ const cle=o=>{const r=rng(((o.id||7)*131+(o.nom||'').length*7)|0),st=r();return o.peau+'|'+(o.fille?(st<.45?'f1':'f2'):(st<.35?'g1':'g2'))+'|'+(o.echelle||1);};
+ const par=new Map();for(const s of L){const k=cle(s.o);if(!par.has(k))par.set(k,[]);par.get(k).push(s);}
+ if(!HIT66)HIT66={g:new T.BoxGeometry(.55,1.1,.45),m:new T.MeshBasicMaterial({visible:false})};
+ const m4=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0),one=new T.Vector3(1,1,1),p=new T.Vector3(),out=new T.Matrix4();
+ for(const [k,G] of par){
+  /* modèle : un vrai personnage assis, construit une fois puis retiré de la scène */
+  const tpl=perso3(0,0,{...G[0].o,rot:0});scene.remove(tpl);for(const A of[persons,clickables]){const i=A.indexOf(tpl);if(i>=0)A.splice(i,1);}
+  tpl.updateMatrixWorld(true);const parts=[];tpl.traverse(m=>{if(m.isMesh)parts.push(m);});
+  const IM=parts.map(m=>{const im=new T.InstancedMesh(m.geometry,m.material,G.length);im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;im.userData.fus=true;im.userData.dyn=true;im.userData.loc=m.matrixWorld.clone();scene.add(im);return im;});
+  G.forEach((s,i)=>{q.setFromAxisAngle(Y,s.o.rot||0);m4.compose(p.set(s.x,s.y0||0,s.z),q,one);for(const im of IM){out.multiplyMatrices(m4,im.userData.loc);im.setMatrixAt(i,out);}
+   /* repère invisible : l'élève reste cliquable, et le mode réaliste le dessine à sa place */
+   const g=new T.Group();g.position.set(s.x,(s.y0||0)-.36,s.z);g.rotation.y=s.o.rot||0;g.scale.setScalar(s.o.echelle||1);
+   const hit=new T.Mesh(HIT66.g,HIT66.m);hit.position.y=1.05;hit.userData.dyn=true;hit.userData.racine=g;g.add(hit);
+   g.userData={nom:s.o.nom,sous:s.o.sous,id:s.o.id,type:'eleve',jambes:[],base:g.position.y,statique:true,opts:s.o,corps:[hit],sansChaise53:true};if(s.f!=null)g.userData.etage=s.f;
+   scene.add(g);persons.push(g);clickables.push(g);});
+  for(const im of IM)im.instanceMatrix.needsUpdate=true;}
+}
+
+/* ================= V66 : pages Tableau de bord, Classes, Vie scolaire, Pédagogie, Anciens élèves ================= */
+const C66={vert:'#16a34a',lime:'#65a30d',orange:'#d97706',rouge:'#dc2626',bleu:'#2563eb',or:'#ca8a04',violet:'#7c3aed',teal:'#0d9488',rose:'#db2777'};
+const col66=m=>m==null?'var(--muted)':m>=12?C66.vert:m>=10?C66.lime:m>=8?C66.orange:C66.rouge;
+const pc66=v=>v==null?'var(--muted)':v>=70?C66.vert:v>=45?C66.orange:C66.rouge;
+const seqT66=()=>S.seqFaites?S.seqFaites-1:null;
+const n66=(v,fmt)=>`<b data-n66="${v==null?'':v}" data-fmt="${fmt||''}">${v==null?'—':fmt==='f2'?f2(v):fmt==='%'?Math.round(v)+' %':nf(Math.round(v))}</b>`;
+const delta66=(a,b)=>a==null||b==null?'':Math.abs(a-b)<.005?'<span class="p66-d">= stable</span>':`<span class="p66-d ${a-b>=0?'up':'down'}">${a-b>=0?'▲':'▼'} ${f2(Math.abs(a-b))}</span>`;
+function ring66(v,c,lbl,sz){sz=sz||64;const r=sz/2-6,C=2*Math.PI*r,k=Math.max(0,Math.min(1,(v||0)/100));
+ return`<svg class="p66-ring" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" role="img" aria-label="${esc(lbl||'')} ${Math.round(v||0)} %"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*k).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" font-size="${sz/4.2}" font-weight="800" fill="currentColor">${v==null?'—':Math.round(v)}</text></svg>`;}
+function initiales66(n){try{return initiales(n||'?');}catch(e){return'?';}}
+/* statistiques par division, calculées une fois par affichage */
+function stats66(){
+ const t=seqT66(),em=new Map(S.eleves.map(e=>[e.id,e]));
+ return S.divisions.map(d=>{const L=d.ids.map(i=>em.get(i)).filter(Boolean),co=coefsOf(d.key),sub=Object.keys(co);
+  const moyAt=k=>L.map(e=>e.notes&&e.notes[k]?moyW(e.notes[k],co):null).filter(x=>x!=null);
+  const ms=t!=null?moyAt(t):[],mp=t!=null&&t>0?moyAt(t-1):[];
+  const ok=sub.filter(s=>S.affect[d.nom]?.[s]!=null).length;
+  return{d,L,co,sub,ns:sub.length,n:L.length,m:avg(ms),mp:avg(mp),ms,r10:ms.length?100*ms.filter(x=>x>=10).length/ms.length:null,ok,f:L.filter(e=>e.sexe==='F').length,
+   hum:avg(L.map(e=>e.humeur??50)),abs:avg(L.map(e=>e.abs||0)),red:L.filter(e=>e.redouble).length,assid:avg(L.map(e=>e.assid??.85))};});
+}
+function moyEcole66(k,ST){const a=[];for(const s of ST){if(k==null)continue;for(const e of s.L)if(e.notes&&e.notes[k]){const m=moyW(e.notes[k],s.co);if(m!=null)a.push(m);}}return a;}
+/* courbe simple (plusieurs séries) */
+function courbe66(series,o){o=o||{};const W=o.w||520,H=o.h||170,P=34,lo=o.lo??0,hi=o.hi??20,n=Math.max(1,...series.map(s=>s.v.length));
+ const x=i=>P+(n<2?(W-P-12)/2:i*(W-P-12)/(n-1)),y=v=>H-24-(v-lo)/(hi-lo)*(H-40);let g='';
+ for(let v=lo;v<=hi;v+=(hi-lo)/4){g+=`<line x1="${P}" x2="${W-8}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--line)"/><text x="${P-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(v)}</text>`;}
+ if(o.seuil!=null)g+=`<line x1="${P}" x2="${W-8}" y1="${y(o.seuil)}" y2="${y(o.seuil)}" stroke="${C66.rouge}" stroke-dasharray="4 4" opacity=".7"/>`;
+ (o.lab||[]).forEach((l,i)=>{if(i<n)g+=`<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)">${l}</text>`;});
+ for(const s of series){const pts=s.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);if(!pts.length)continue;
+  if(s.aire&&pts.length>1)g+=`<path d="M${pts[0][0]},${H-24} ${pts.map(p=>`L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')} L${pts[pts.length-1][0].toFixed(1)},${H-24} Z" fill="${s.c}" opacity=".12"/>`;
+  g+=`<polyline points="${pts.map(p=>p.map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="${s.fin?1.6:2.6}" ${s.fin?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${s.fin?3:4.2}" fill="${s.c}" stroke="var(--sheet)" stroke-width="2"><title>${esc(s.l)} · ${(o.lab||[])[i]||''} : ${o.pct?Math.round(v)+' %':f2(v)}</title></circle>`;});}
+ return`<svg class="p66-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'Courbe')}">${g}</svg>`;}
+const SEQL66=['S1','S2','S3','S4','S5','S6'];
+
+/* ---------- Tableau de bord ---------- */
+function radar66(ax){const W=300,c=150,R=104,n=ax.length;let g='';const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n,r=R*v/100;return[c+Math.cos(a)*r,c+Math.sin(a)*r];};
+ for(const k of[25,50,75,100])g+=`<polygon points="${ax.map((_,i)=>pt(i,k).map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--line)" ${k===100?'':'stroke-dasharray="3 4"'}/>`;
+ ax.forEach((a,i)=>{const [x,y]=pt(i,100),[lx,ly]=pt(i,123);g+=`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="var(--muted)">${esc(a[0])}</text>`;});
+ const P=ax.map((a,i)=>pt(i,Math.max(4,Math.min(100,a[1]))));
+ g+=`<polygon class="p66-rad" points="${P.map(p=>p.map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="color-mix(in srgb,var(--accent,#ca8a04) 30%,transparent)" stroke="var(--accent,#ca8a04)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ P.forEach((p,i)=>{g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${pc66(ax[i][1])}" stroke="var(--sheet)" stroke-width="2"><title>${esc(ax[i][0])} : ${Math.round(ax[i][1])}/100</title></circle>`;});
+ return`<svg class="p66-svg p66-radar" viewBox="-30 -14 360 328" role="img" aria-label="Santé de l’établissement">${g}</svg>`;}
+function alertes66(ST){const cov=couverture(),A=[];const pleth=ST.filter(s=>s.n>60);
+ if(cov.ratio<1)A.push(['bad','Cours sans enseignant',`${cov.need-cov.cov} cours ne sont pas assurés : recrutez des vacataires.`,'personnel']);
+ if(S.dv)A.push(['bad','Double vacation','Les salles manquent : une partie des élèves vient l’après-midi.','infra']);
+ if(S.surcharge)A.push(['bad','Niveaux regroupés','Faute de salles, des niveaux partagent une division.','infra']);
+ if(S.tresor<0)A.push(['bad','Trésorerie négative','Demandez l’aide de l’État ou réduisez les dépenses.','finances']);
+ if(pleth.length)A.push(['warn','Classes pléthoriques',`${pleth.length} classe${pleth.length>1?'s':''} de plus de 60 élèves : ${pleth.slice(0,4).map(s=>esc(s.d.nom)).join(', ')}.`,'infra']);
+ if(S.sallesHS)A.push(['warn','Salles endommagées',`${S.sallesHS} salle${S.sallesHS>1?'s':''} à réparer.`,'infra']);
+ if(moral()<50)A.push(['warn','Moral des enseignants bas','Une prime ou un séminaire remonterait l’ambiance.','personnel']);
+ if(S.etat<45)A.push(['warn','Bâtiments dégradés','Prévoyez des travaux d’entretien.','infra']);
+ if(S.discipline<35)A.push(['warn','Discipline relâchée','Lundi « Discipline », ronde ou contrôle des tenues.','vie']);
+ if(nonLus())A.push(['info','Messages des délégués',`${nonLus()} message${nonLus()>1?'s':''} attend${nonLus()>1?'ent':''} votre réponse.`,'vie']);
+ return A;}
+function cockpit66(){
+ const ST=stats66(),t=seqT66(),cov=couverture();const all=moyEcole66(t,ST),prev=t!=null&&t>0?moyEcole66(t-1,ST):[];
+ const mg=avg(all),mp=avg(prev),r10=all.length?100*all.filter(x=>x>=10).length/all.length:null;const F=S.eleves.filter(e=>e.sexe==='F').length;
+ const ax=[['Réputation',S.reputation],['Parents',S.rel.parents],['Inspection',S.rel.inspection],['Moral profs',moral()],['Discipline',S.discipline],['Bâtiments',S.etat],['Intégrité',S.integrite],['Cours assurés',cov.ratio*100]];
+ const sc=Math.round(avg(ax.map(a=>Math.max(0,Math.min(100,a[1])))));const A=alertes66(ST);
+ const best=ST.filter(s=>s.m!=null).sort((a,b)=>b.m-a.m)[0];
+ return`<section class="p66-band">
+ <div class="p66-kpis">
+  <div class="p66-kpi"><span>Élèves</span>${n66(S.eleves.length)}<small>${S.eleves.length?Math.round(100*F/S.eleves.length):0} % de filles · ${S.divisions.length} divisions</small></div>
+  <div class="p66-kpi"><span>Moyenne générale</span><div class="p66-row">${n66(mg,'f2')}${delta66(mg,mp)}</div><small>${t!=null?`${['1re','2e','3e','4e','5e','6e'][t]} séquence`:'après la 1re séquence'}</small></div>
+  <div class="p66-kpi p66-kr">${ring66(r10,pc66(r10==null?null:r10*1.2),'Élèves à 10 et plus',58)}<div><span>À 10 et plus</span><small>part des élèves qui ont la moyenne</small></div></div>
+  <div class="p66-kpi p66-kr">${ring66(cov.ratio*100,pc66(cov.ratio*100),'Cours assurés',58)}<div><span>Cours assurés</span><small>${cov.cov}/${cov.need} cours ont un enseignant</small></div></div>
+  <div class="p66-kpi"><span>Classe en tête</span><b class="p66-t">${best?esc(best.d.nom):'—'}</b><small>${best?`moyenne ${f2(best.m)} · ${best.n} élèves`:'pas encore de notes'}</small></div>
+ </div>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>Santé de l’établissement</b><span class="p66-score" style="--c:${pc66(sc)}">${sc}<small>/100</small></span></div>${radar66(ax)}<p class="small muted">Chaque branche va de 0 (centre) à 100 (bord). Survolez un point pour sa valeur.</p></div>
+  <div class="card p66-card"><div class="p66-ct"><b>Ce qui demande votre attention</b><span class="small muted">${A.length?A.length+' point'+(A.length>1?'s':''):'Tout va bien'}</span></div>
+   ${A.length?`<div class="p66-alerts">${A.map(([k,ti,tx,tab])=>`<button class="p66-al ${k}" data-act="tab" data-tab="${tab}"><i></i><span><b>${ti}</b><small>${tx}</small></span><em>Voir ›</em></button>`).join('')}</div>`:`<div class="p66-vide"><div class="p66-ok">✓</div><p>Aucune alerte cette semaine. L’établissement tourne bien.</p></div>`}</div>
+ </div>
+ <div class="card p66-card"><div class="p66-ct"><b>Les divisions en un coup d’œil</b><span class="small muted">Cliquez pour ouvrir la classe · taille maximale ${S.tailleMax} · ${sallesDispo()} salles</span></div>
+  <div class="p66-divs">${ST.map(s=>`<button class="p66-dv" data-act="goto-div" data-div="${esc(s.d.nom)}" style="--c:${col66(s.m)}"><span class="p66-dvh"><b>${esc(s.d.nom)}</b>${isExam(s.d.level)?`<em>${EXAM_OF[s.d.level]}</em>`:''}</span>
+   <span class="p66-dvm">${s.m==null?'—':f2(s.m)}${delta66(s.m,s.mp)}</span>
+   <span class="p66-eff"><i style="width:${Math.min(100,100*s.n/Math.max(1,S.tailleMax))}%;background:${s.n>60?C66.rouge:s.n>S.tailleMax*.85?C66.orange:C66.teal}"></i></span>
+   <span class="p66-dvf"><span>${s.n} élèves</span><span>${s.r10==null?'—':Math.round(s.r10)+' % ≥ 10'}</span><span class="${s.ok<s.ns?'rouge':''}">${s.ok}/${s.ns} cours</span></span></button>`).join('')}</div></div>
+ </section>`;}
+function tDash66(){
+ let old=_tDash66(),h='';const j=old.indexOf('<div class="stack" style="gap:16px">');if(j>0){h=old.slice(0,j);old=old.slice(j);}const i=old.indexOf('<div class="card"><div class="row between"><h3>Divisions</h3>');if(i>0)old=old.slice(0,i)+'</div>';
+ old=old.replace(/<div class="row">(<span class="chip (?:bad|warn)">[^<]*<\/span>)+<\/div>/,'');
+ return`<div class="stack p66" style="gap:18px">${h}${cockpit66()}${old}</div>`;}
+
+/* ---------- Classes ---------- */
+function histo66(ms){const B=new Array(10).fill(0);for(const m of ms)B[Math.max(0,Math.min(9,Math.floor(m/2)))]++;const mx=Math.max(1,...B),W=320,H=150;let g='';
+ B.forEach((v,i)=>{const bw=(W-20)/10,x=10+i*bw,h=v/mx*(H-40),c=i>=6?C66.vert:i>=5?C66.lime:i>=4?C66.orange:C66.rouge;g+=`<rect x="${(x+3).toFixed(1)}" y="${(H-22-h).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="4" fill="${c}"><title>${i*2} à ${i*2+2} : ${v} élève${v>1?'s':''}</title></rect>${v?`<text x="${(x+bw/2).toFixed(1)}" y="${(H-27-h).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${v}</text>`:''}<text x="${(x+bw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${i*2}</text>`;});
+ g+=`<line x1="${10+5*(W-20)/10}" x2="${10+5*(W-20)/10}" y1="8" y2="${H-22}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+ return`<svg class="p66-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Répartition des moyennes">${g}</svg>`;}
+function tClasses66(){
+ if(!S.divisions.length)return _tClasses66();
+ const ST=stats66();const s=ST.find(x=>x.d.nom===UI.div)||ST[0];const d=s.d;UI.div=d.nom;const t=seqT66(),pm=profMap();
+ const evo=[...Array(t==null?0:t+1).keys()].map(k=>avg(s.L.map(e=>e.notes&&e.notes[k]?moyW(e.notes[k],s.co):null).filter(x=>x!=null)));
+ const evoE=[...Array(t==null?0:t+1).keys()].map(k=>avg(moyEcole66(k,ST)));
+ const mat=s.sub.map(k=>({k,c:s.co[k],m:t==null?null:avg(s.L.map(e=>e.notes&&e.notes[t]?e.notes[t][k]:null).filter(x=>x!=null)),p:pm[S.affect[d.nom]?.[k]]}));
+ const cl=t==null?[]:s.L.map(e=>({e,m:e.notes&&e.notes[t]?moyW(e.notes[t],s.co):null})).filter(x=>x.m!=null).sort((a,b)=>b.m-a.m);
+ const top=cl.slice(0,3),bas=cl.filter(x=>x.m<10).slice(-6).reverse();const pod=[top[1],top[0],top[2]];
+ const old=_tClasses66();const a=old.indexOf('<div class="card t-blue stack"><label class="f" for="search">'),b=old.indexOf('<div class="row between"><label class="f" for="div-sel"'),c=old.indexOf('<div class="card"><div class="row between"><h3>Élèves</h3>');
+ const rech=a>=0&&b>a?old.slice(a,b):'',eleves=c>=0?old.slice(c,old.lastIndexOf('</div>')):'';
+ const G=s.n-s.f;
+ return`<div class="stack p66" style="gap:18px">
+ <nav class="p66-pills" aria-label="Divisions">${ST.map(x=>`<button class="p66-pill ${x===s?'on':''}" data-act="goto-div" data-div="${esc(x.d.nom)}"><i style="background:${col66(x.m)}"></i>${esc(x.d.nom)}<small>${x.n}</small></button>`).join('')}</nav>
+ <section class="p66-hero p66-hc">
+  <div class="p66-hl"><span class="eyebrow">Division · niveau ${esc(d.level)}${d.serie&&d.serie!=='null'?' · série '+esc(d.serie):''}</span>
+   <h2 class="p66-h2">${esc(d.nom)}${isExam(d.level)?`<span class="p66-exam">${EXAM_OF[d.level]}</span>`:''}${S.classeMois===d.nom?'<span class="p66-exam or">Classe du mois</span>':''}</h2>
+   <div class="p66-sexe" title="${s.f} filles, ${G} garçons"><i style="width:${s.n?100*s.f/s.n:50}%"></i></div>
+   <div class="p66-chips"><span><b>${s.n}</b> élèves</span><span><b>${s.f}</b> filles</span><span><b>${G}</b> garçons</span><span><b>${s.red}</b> redoublant${s.red>1?'s':''}</span><span class="${s.n>60?'rouge':''}"><b>${Math.round(100*s.n/Math.max(1,S.tailleMax))} %</b> de la taille max.</span></div>
+   <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm primary" data-act="photo" data-div="${esc(d.nom)}">Photo de classe</button>${top[0]?`<button class="btn sm" data-act="bulletin" data-id="${top[0].e.id}">Bulletin du major</button>`:''}</div></div>
+  <div class="p66-hk">
+   <div class="p66-kpi"><span>Moyenne de la classe</span><div class="p66-row">${n66(s.m,'f2')}${delta66(s.m,s.mp)}</div><small>${t!=null?'dernière séquence':'pas encore de notes'}</small></div>
+   <div class="p66-kpi p66-kr">${ring66(s.r10,pc66(s.r10==null?null:s.r10*1.2),'Élèves à 10 et plus',56)}<div><span>À 10 et plus</span><small>${s.ms.filter(x=>x>=10).length} élèves sur ${s.ms.length||s.n}</small></div></div>
+   <div class="p66-kpi p66-kr">${ring66((s.assid||0)*100,pc66((s.assid||0)*100),'Assiduité',56)}<div><span>Assiduité</span><small>${f2(s.abs)} h d’absence par élève</small></div></div>
+   <div class="p66-kpi p66-kr">${ring66(s.ns?100*s.ok/s.ns:0,pc66(s.ns?100*s.ok/s.ns:0),'Cours assurés',56)}<div><span>Cours assurés</span><small>${s.ok}/${s.ns} matières</small></div></div>
+  </div>
+ </section>
+ <div class="p66-trio">
+  <div class="card p66-card"><div class="p66-ct"><b>Évolution de la moyenne</b><span class="p66-leg"><span><i style="background:${C66.bleu}"></i>${esc(d.nom)}</span><span><i style="background:var(--muted)"></i>Établissement</span></span></div>${evo.length?courbe66([{l:'Établissement',v:evoE,c:'var(--muted)',fin:1},{l:d.nom,v:evo,c:C66.bleu,aire:1}],{lab:SEQL66,seuil:10,lo:0,hi:20,aria:'Évolution de la moyenne'}):'<div class="p66-vide small muted">La courbe apparaît après la 1re séquence.</div>'}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>Répartition des moyennes</b><span class="small muted">par tranche de 2 points</span></div>${cl.length?histo66(cl.map(x=>x.m)):'<div class="p66-vide small muted">Pas encore de notes.</div>'}</div>
+ </div>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>Moyennes par matière</b><span class="small muted">barre = moyenne · coef. entre parenthèses</span></div>
+   <div class="p66-bars">${mat.map(x=>`<div class="p66-bar" title="${esc(MATIERES[x.k])} : ${x.m==null?'pas de note':f2(x.m)}"><span class="p66-bl">${esc(MATIERES[x.k])} <small>(${x.c})</small></span><span class="p66-bt"><i style="width:${x.m==null?0:5*x.m}%;background:${col66(x.m)}"></i><em style="left:50%"></em></span><b style="color:${col66(x.m)}">${f2(x.m)}</b></div>`).join('')}</div></div>
+  <div class="card p66-card"><div class="p66-ct"><b>Le podium</b><span class="small muted">meilleures moyennes de la dernière séquence</span></div>
+   ${top.length?`<div class="p66-podium">${pod.map((x,i)=>x?`<button class="p66-pl p${[2,1,3][i]}" data-act="bulletin" data-id="${x.e.id}"><span class="p66-av">${initiales66(x.e.nom)}</span><b>${esc(x.e.nom)}</b><small>${f2(x.m)}</small><span class="p66-socle">${[2,1,3][i]}</span></button>`:'<span></span>').join('')}</div>`:'<div class="p66-vide small muted">Le podium s’affiche après la 1re séquence.</div>'}
+   ${bas.length?`<div class="p66-sub"><b>À accompagner</b><span class="small muted">moyenne sous 10 · cliquez pour un entretien</span></div><div class="p66-mini">${bas.map(x=>`<button class="p66-m" data-act="fiche" data-id="${x.e.id}" data-vue="entretien"><span class="p66-av sm">${initiales66(x.e.nom)}</span><span>${esc(x.e.nom)}</span><b style="color:${col66(x.m)}">${f2(x.m)}</b></button>`).join('')}</div>`:''}</div>
+ </div>
+ <div class="card p66-card"><div class="p66-ct"><b>Équipe pédagogique</b><span class="small muted">${s.ok}/${s.ns} matières assurées</span></div>
+  <div class="p66-team">${mat.map(x=>x.p?`<div class="p66-prof"><span class="p66-av">${initiales66(x.p.nom)}</span><span><b>${esc(x.p.nom)}</b><small>${esc(MATIERES[x.k])} · coef. ${x.c}</small><span class="stars">${stars(x.p.q)}</span></span></div>`:`<button class="p66-prof manque" data-act="tab" data-tab="personnel"><span class="p66-av">?</span><span><b>Non assuré</b><small>${esc(MATIERES[x.k])} · coef. ${x.c}</small><em>Recruter ›</em></span></button>`).join('')}</div></div>
+ ${rech}${eleves}</div>`;}
+
+/* ---------- Vie scolaire ---------- */
+function jauge66(v,lbl){const k=Math.max(0,Math.min(100,v||0))/100,a=Math.PI*(1-k),x=100+Math.cos(a)*78,y=100-Math.sin(a)*78,c=pc66(v);
+ return`<svg class="p66-jauge" viewBox="0 0 200 118" role="img" aria-label="${esc(lbl)} ${Math.round(v||0)}/100"><defs><linearGradient id="gj66" x1="0" x2="1"><stop offset="0" stop-color="${C66.rouge}"/><stop offset=".5" stop-color="${C66.orange}"/><stop offset="1" stop-color="${C66.vert}"/></linearGradient></defs>
+ <path d="M22 100 A78 78 0 0 1 178 100" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path d="M22 100 A78 78 0 0 1 178 100" fill="none" stroke="url(#gj66)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(245*k).toFixed(1)} 400"/>
+ <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="var(--sheet)" stroke="${c}" stroke-width="4"/><text x="100" y="92" text-anchor="middle" font-size="30" font-weight="900" fill="currentColor">${Math.round(v||0)}</text><text x="100" y="112" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(lbl)}</text></svg>`;}
+function barresDiv66(ST,f,o){const L=ST.map(s=>({s,v:f(s)})).filter(x=>x.v!=null);if(!L.length)return'<div class="p66-vide small muted">Pas encore de données.</div>';const mx=o.max||Math.max(1,...L.map(x=>x.v));
+ return`<div class="p66-cols">${L.map(x=>`<button class="p66-col" data-act="goto-div" data-div="${esc(x.s.d.nom)}" title="${esc(x.s.d.nom)} : ${o.fmt(x.v)}"><b class="p66-cv">${o.court?o.court(x.v):Math.round(x.v)}</b><span class="p66-cb"><i style="height:${Math.max(3,100*x.v/mx)}%;background:${o.c(x.v)}"></i></span><small>${esc(x.s.d.nom)}</small></button>`).join('')}</div>`;}
+function tVie66(){
+ const ST=stats66(),W=surveiller(),M=S.messages||[];const hum=avg(S.eleves.map(e=>e.humeur??50)),abs=avg(S.eleves.map(e=>e.abs||0)),assid=avg(S.eleves.map(e=>e.assid??.85));
+ const clubs=CLUBS.filter(c=>S.clubs&&S.clubs[c.k]).length;const climat=Math.round(.4*S.discipline+.35*(hum??50)+.25*((assid??.85)*100));
+ const ton=climat>=70?['Serein','Les élèves sont motivés et la cour est calme.']:climat>=50?['Correct','Quelques tensions, rien d’alarmant.']:climat>=35?['Tendu','Retards, bavardages, moral en berne : il faut agir.']:['Explosif','La cour gronde. Discipline et moral sont à reprendre en main.'];
+ let old=_tVie66();
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero p66-hv">
+  <div class="p66-hl"><span class="eyebrow">Climat scolaire · semaine ${S.semaine||0}</span>${jauge66(climat,'climat')}<div class="p66-ton" style="--c:${pc66(climat)}"><b>${ton[0]}</b><span class="small">${ton[1]}</span></div></div>
+  <div class="p66-hk">
+   <div class="p66-kpi p66-kr">${ring66(S.discipline,pc66(S.discipline),'Discipline',56)}<div><span>Discipline</span><small>tenue, ponctualité, respect</small></div></div>
+   <div class="p66-kpi p66-kr">${ring66(hum,pc66(hum),'Moral des élèves',56)}<div><span>Moral des élèves</span><small>moyenne de l’établissement</small></div></div>
+   <div class="p66-kpi"><span>Absences</span>${n66(abs,'f2')}<small>heures par élève depuis la rentrée</small></div>
+   <div class="p66-kpi"><span>Clubs actifs</span><div class="p66-row">${n66(clubs)}<small>/ ${CLUBS.length}</small></div><small>activités du mercredi</small></div>
+   <div class="p66-kpi ${nonLus()?'p66-hot':''}"><span>Messages des délégués</span>${n66(nonLus())}<small>en attente de réponse</small></div>
+   <div class="p66-kpi ${W.length>=5?'p66-hot':''}"><span>Élèves à surveiller</span>${n66(W.length)}<small>baisse de moyenne, absences, moral</small></div>
+  </div>
+ </section>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>Moral par classe</b><span class="small muted">sur 100 · cliquez pour ouvrir la classe</span></div>${barresDiv66(ST,s=>s.hum,{max:100,fmt:v=>Math.round(v)+'/100',c:pc66})}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>Absences par classe</b><span class="small muted">heures par élève</span></div>${barresDiv66(ST,s=>s.abs,{fmt:v=>f2(v)+' h',court:v=>v.toFixed(1).replace('.',','),c:v=>v>=8?C66.rouge:v>=4?C66.orange:C66.teal})}</div>
+ </div>
+ ${old}</div>`;}
+
+/* ---------- Pédagogie ---------- */
+function chaleur66(ST,t){if(t==null)return'<div class="p66-vide small muted">La carte de chaleur apparaît après la 1re séquence.</div>';
+ const ks=[];for(const s of ST)for(const k of s.sub)if(!ks.includes(k))ks.push(k);
+ const cell=(s,k)=>{if(!(k in s.co))return null;return avg(s.L.map(e=>e.notes&&e.notes[t]?e.notes[t][k]:null).filter(x=>x!=null));};
+ return`<div class="scroll"><table class="p66-heat"><thead><tr><th></th>${ks.map(k=>`<th title="${esc(MATIERES[k])}"><span>${esc(MATIERES[k])}</span></th>`).join('')}<th>Moy.</th></tr></thead><tbody>${ST.map(s=>`<tr><th><button class="p66-lk" data-act="goto-div" data-div="${esc(s.d.nom)}">${esc(s.d.nom)}</button></th>${ks.map(k=>{const v=cell(s,k);return v==null?'<td class="vide"></td>':`<td style="--c:${col66(v)}" title="${esc(s.d.nom)} · ${esc(MATIERES[k])} : ${f2(v)}">${f2(v).replace(/,\d\d$/,m=>','+m.slice(1,2))}</td>`;}).join('')}<td class="moy" style="--c:${col66(s.m)}">${f2(s.m)}</td></tr>`).join('')}</tbody></table></div>`;}
+function tPeda66(){
+ const ST=stats66(),t=seqT66(),cov=couverture();const all=moyEcole66(t,ST),prev=t!=null&&t>0?moyEcole66(t-1,ST):[];const mg=avg(all),mp=avg(prev),r10=all.length?100*all.filter(x=>x>=10).length/all.length:null;
+ const evo=[...Array(t==null?0:t+1).keys()].map(k=>{const a=moyEcole66(k,ST);return{m:avg(a),r:a.length?100*a.filter(x=>x>=10).length/a.length:null};});
+ const mats={};if(t!=null)for(const s of ST)for(const e of s.L){const n=e.notes&&e.notes[t];if(!n)continue;for(const k of s.sub)if(n[k]!=null){(mats[k]=mats[k]||[]).push(n[k]);}}
+ const ML=Object.entries(mats).map(([k,a])=>({k,m:avg(a)})).sort((a,b)=>b.m-a.m);
+ const C=Object.entries(S.coupe||{}).sort((a,b)=>b[1]-a[1]);const cmax=Math.max(1,...C.map(x=>x[1]));
+ const bar=(BAREMES[S.bareme]||BAREMES.normal||['Normal'])[0];
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero p66-hp">
+  <div class="p66-hl"><span class="eyebrow">Pilotage pédagogique · ${S.annee}–${S.annee+1}</span><div class="p66-big">${n66(mg,'f2')}<span>/20</span>${delta66(mg,mp)}</div><span class="small muted">moyenne générale de l’établissement${t!=null?` à la ${['1re','2e','3e','4e','5e','6e'][t]} séquence`:''}</span>
+   <div class="p66-chips" style="margin-top:10px"><span>Barème : <b>${esc(bar)}</b></span><span>Langues locales : <b>${(S.langues||[]).length}</b></span>${ML[0]?`<span>Point fort : <b>${esc(MATIERES[ML[0].k])}</b></span>`:''}${ML.length>1?`<span class="rouge">À renforcer : <b>${esc(MATIERES[ML[ML.length-1].k])}</b></span>`:''}</div></div>
+  <div class="p66-hk">
+   <div class="p66-kpi p66-kr">${ring66(r10,pc66(r10==null?null:r10*1.2),'Élèves à 10 et plus',56)}<div><span>À 10 et plus</span><small>${all.filter(x=>x>=10).length} élèves sur ${all.length||S.eleves.length}</small></div></div>
+   <div class="p66-kpi p66-kr">${ring66(cov.ratio*100,pc66(cov.ratio*100),'Cours assurés',56)}<div><span>Cours assurés</span><small>${cov.cov}/${cov.need}</small></div></div>
+   <div class="p66-kpi"><span>Moyenne la plus haute</span><b class="p66-t">${ML[0]?f2(ML[0].m):'—'}</b><small>${ML[0]?esc(MATIERES[ML[0].k]):'pas encore de notes'}</small></div>
+   <div class="p66-kpi"><span>Moyenne la plus basse</span><b class="p66-t rouge">${ML.length?f2(ML[ML.length-1].m):'—'}</b><small>${ML.length?esc(MATIERES[ML[ML.length-1].k]):'pas encore de notes'}</small></div>
+  </div>
+ </section>
+ <div class="card p66-card"><div class="p66-ct"><b>Carte de chaleur des résultats</b><span class="p66-leg"><span><i style="background:${C66.rouge}"></i>sous 8</span><span><i style="background:${C66.orange}"></i>8 à 10</span><span><i style="background:${C66.lime}"></i>10 à 12</span><span><i style="background:${C66.vert}"></i>12 et plus</span></span></div>${chaleur66(ST,t)}</div>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>Évolution sur l’année</b><span class="p66-leg"><span><i style="background:${C66.bleu}"></i>Moyenne</span><span><i style="background:${C66.vert}"></i>% à 10 et plus</span></span></div>${evo.length?courbe66([{l:'Moyenne',v:evo.map(x=>x.m),c:C66.bleu,aire:1}],{lab:SEQL66,seuil:10,aria:'Moyenne générale par séquence'})+courbe66([{l:'À 10 et plus',v:evo.map(x=>x.r),c:C66.vert,aire:1}],{lab:SEQL66,lo:0,hi:100,h:130,pct:1,aria:'Part des élèves à 10 et plus'}):'<div class="p66-vide small muted">Les courbes apparaissent après la 1re séquence.</div>'}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>Coupe des classes</b><span class="small muted">sacrée au bilan de fin d’année</span></div>
+   ${C.length?`<div class="p66-coupe">${C.slice(0,8).map(([n,p],i)=>`<button class="p66-cr" data-act="goto-div" data-div="${esc(n)}"><span class="p66-rg r${i+1}">${i+1}</span><span class="p66-cn">${esc(n)}</span><span class="p66-bt"><i style="width:${100*p/cmax}%;background:${i===0?'linear-gradient(90deg,#f59e0b,#facc15)':i===1?'linear-gradient(90deg,#94a3b8,#cbd5e1)':i===2?'linear-gradient(90deg,#b45309,#d97706)':C66.teal}"></i></span><b>${p} pts</b></button>`).join('')}</div>`:'<div class="p66-vide"><div class="p66-trophee">🏆</div><p class="small muted">Pas encore de points : les meilleures moyennes de chaque séquence en rapportent.</p></div>'}
+   ${(S.coupeHist||[]).length?`<p class="small">Palmarès : ${S.coupeHist.slice(-4).map(x=>`${x.annee} : <b>${esc(x.div)}</b>`).join(' · ')}</p>`:''}</div>
+ </div>
+ ${_tPeda66()}</div>`;}
+
+/* ---------- Anciens élèves ---------- */
+const METIERS66=[['Santé',/médecin|infirm|pharmac|sage-femme|dentiste|chirurg/i,'#dc2626','✚'],['Ingénierie',/ingénieur|informati|architecte|technicien/i,'#2563eb','⚙'],['Droit et administration',/magistrat|avocat|juriste|notaire|diplomate|administr|fonctionnaire/i,'#7c3aed','⚖'],['Sciences',/chercheu|scientifique|professeur d’université/i,'#0d9488','⚗'],['Sport',/footballeur|handballeur|entraîneur|sportif|athlète|basket/i,'#16a34a','⚽'],['Enseignement',/enseignant|professeur|instituteur/i,'#ca8a04','✎'],['Médias et arts',/journaliste|artiste|musicien|écrivain|cinéaste|chanteur|animat/i,'#db2777','✦'],['Affaires',/entrepreneur|commerçant|banquier|économiste|comptable|homme d’affaires|femme d’affaires/i,'#ea580c','◆'],['Aviation et armée',/pilote|officier|militaire|gendarme/i,'#0369a1','✈']];
+const metier66=a=>METIERS66.find(m=>m[1].test(a.devenir||''))||['Autres',/./,'#64748b','●'];
+function tAnciens66(){
+ const L=(S.alumni||[]).slice().sort((a,b)=>b.annee-a.annee||String(a.nom).localeCompare(String(b.nom)));const dons=L.filter(a=>a.don).length,cel=L.filter(a=>a.celebre).length;
+ const promos=[...new Set(L.map(a=>a.annee))].sort((a,b)=>b-a);
+ const cat={};for(const a of L){const m=metier66(a);cat[m[0]]=cat[m[0]]||{n:0,c:m[2],i:m[3]};cat[m[0]].n++;}
+ const CL=Object.entries(cat).sort((a,b)=>b[1].n-a[1].n);let acc=0;const R=52,Cc=2*Math.PI*R;
+ const donut=CL.length?`<svg class="p66-donut" viewBox="0 0 140 140" role="img" aria-label="Métiers des anciens"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--line)" stroke-width="18"/>${CL.map(([k,v])=>{const l=Cc*v.n/L.length,s=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${v.c}" stroke-width="18" stroke-dasharray="${Math.max(0,l-2).toFixed(1)} ${Cc.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 70 70)"><title>${esc(k)} : ${v.n}</title></circle>`;acc+=l;return s;}).join('')}<text x="70" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="currentColor">${L.length}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">anciens</text></svg>`:'';
+ const futurs=S.eleves.filter(e=>['Tle','Upper 6th'].includes(e.level)).map(e=>({e,m:lastMoy(e)})).filter(x=>x.m!=null).sort((a,b)=>b.m-a.m).slice(0,6);
+ const carte=a=>{const m=metier66(a);return`<div class="p66-anc ${a.celebre?'cel':''} ${a.don?'don':''}" style="--c:${m[2]}"><span class="p66-av lg" style="background:${m[2]}">${initiales66(a.nom)}<i>${m[3]}</i></span><span class="p66-at"><b>${esc(a.nom)}</b><small>${a.classe?esc(a.classe)+' · ':''}${a.mention?'mention '+esc(a.mention):'bachelier'}</small><span class="small">${esc(etapeAncien(a))}</span><span class="p66-badges">${a.celebre?'<em class="cel">★ Célébrité</em>':''}${a.don?'<em class="don">Donateur</em>':''}<em style="--c:${m[2]}">${esc(m[0])}</em></span></span></div>`;};
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero p66-ha">
+  <div class="p66-hl"><span class="eyebrow">Association des anciens élèves</span><h2 class="p66-h2">${esc(S.nom)}</h2><p class="small muted" style="max-width:52ch">Vos bacheliers continuent leur route : université, grandes écoles, premiers emplois. Les années passant, ils deviennent médecins, ingénieurs, sportifs… et reviennent parfois vous aider.</p>
+   <div class="p66-hk4"><div class="p66-kpi"><span>Anciens suivis</span>${n66(L.length)}</div><div class="p66-kpi"><span>Donateurs</span>${n66(dons)}</div><div class="p66-kpi"><span>Célébrités</span>${n66(cel)}</div><div class="p66-kpi"><span>Promotions</span>${n66(promos.length)}<small>${promos.length?'depuis '+promos[promos.length-1]:'à venir'}</small></div></div></div>
+  <div class="p66-hd">${L.length?`${donut}<div class="p66-legv">${CL.map(([k,v])=>`<span><i style="background:${v.c}"></i>${esc(k)} <b>${v.n}</b></span>`).join('')}</div>`:`<div class="p66-toque" aria-hidden="true"><svg viewBox="0 0 120 90"><path d="M60 8 L114 30 L60 52 L6 30 Z" fill="var(--ink,#111)" opacity=".85"/><path d="M30 40 L30 60 Q60 78 90 60 L90 40 L60 52 Z" fill="var(--ink,#111)" opacity=".7"/><path d="M104 34 L104 62" stroke="#ca8a04" stroke-width="3"/><circle cx="104" cy="66" r="5" fill="#ca8a04"/></svg></div>`}</div>
+ </section>
+ ${L.length?promos.map(y=>{const P=L.filter(a=>a.annee===y);return`<div class="card p66-card"><div class="p66-ct"><b>Promotion ${y}</b><span class="small muted">${P.length} ancien${P.length>1?'s':''} · ${S.annee-y<=0?'diplômés cette année':`il y a ${S.annee-y} an${S.annee-y>1?'s':''}`}</span></div><div class="p66-ancs">${P.map(carte).join('')}</div></div>`;}).join(''):`
+ <div class="p66-duo">
+  <div class="card p66-card"><b>Comment naît un ancien ?</b><ol class="p66-etapes"><li><b>Le bac en poche</b><span class="small muted">Vos meilleurs bacheliers et les élèves que vous suivez rejoignent le mur au bilan de fin d’année.</span></li><li><b>Les études</b><span class="small muted">Université de Yaoundé, Polytechnique, ENS, ESSTIC : les trois premières années.</span></li><li><b>Les premiers pas</b><span class="small muted">Formation terminée, premier emploi.</span></li><li><b>La réussite</b><span class="small muted">Six ans plus tard : médecins, ingénieurs, magistrats… Certains font la une, d’autres financent un gala.</span></li></ol></div>
+  <div class="card p66-card"><div class="p66-ct"><b>Les futurs anciens</b><span class="small muted">meilleurs élèves de Terminale</span></div>${futurs.length?`<div class="p66-mini">${futurs.map(x=>`<button class="p66-m" data-act="bulletin" data-id="${x.e.id}"><span class="p66-av sm">${initiales66(x.e.nom)}</span><span>${esc(x.e.nom)} <small class="muted">${esc(x.e.div||'')}</small></span><b style="color:${col66(x.m)}">${f2(x.m)}</b></button>`).join('')}</div>`:'<p class="small muted">Pas encore de notes en Terminale.</p>'}</div>
+ </div>`}
+ </div>`;}
+
+/* ---------- branchements (repli sur l'ancienne page en cas d'erreur) ---------- */
+const _tDash66=tDash,_tClasses66=tClasses,_tVie66=tVie,_tPeda66=tPeda,_tAnciens66=tAnciens;
+tDash=function(){try{return tDash66();}catch(e){console.warn('V66 tableau de bord',e);return _tDash66();}};
+tClasses=function(){try{return tClasses66();}catch(e){console.warn('V66 classes',e);return _tClasses66();}};
+tVie=function(){try{return tVie66();}catch(e){console.warn('V66 vie scolaire',e);return _tVie66();}};
+tPeda=function(){try{return tPeda66();}catch(e){console.warn('V66 pédagogie',e);return _tPeda66();}};
+tAnciens=function(){try{return tAnciens66();}catch(e){console.warn('V66 anciens',e);return _tAnciens66();}};
+/* compteurs animés à l'arrivée sur une page */
+{const _r66=render;render=function(){const r=_r66.apply(this,arguments);try{const k=UI.tab+'|'+(UI.div||'');if(['dash','classes','vie','peda','anciens'].includes(UI.tab)&&UI._p66!==k){UI._p66=k;compter66();}}catch(e){}return r;};}
+function compter66(){if(typeof calme62==='function'&&calme62())return;
+ document.querySelectorAll('.p66 [data-n66]').forEach(el=>{const v=parseFloat(el.dataset.n66),fmt=el.dataset.fmt;if(!isFinite(v)||!v)return;const t0=performance.now(),D=850;
+  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3),x=v*e;el.textContent=fmt==='f2'?f2(x):fmt==='%'?Math.round(x)+' %':nf(Math.round(x));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+(function(){if(document.getElementById('p66css'))return;const st=document.createElement('style');st.id='p66css';st.textContent=`
+.p66 .p66-band{display:flex;flex-direction:column;gap:16px}
+.p66-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.p66-kpi{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.p66-kpi>span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.p66-kpi b{font-size:1.55rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.p66-kpi small{font-size:.74rem;color:var(--muted)}
+.p66-kpi b.p66-t{font-size:1.15rem}
+.p66-kr{flex-direction:row;align-items:center;gap:12px}.p66-kr>div{display:flex;flex-direction:column;gap:2px;min-width:0}.p66-kr>div>span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.p66-ring{flex:0 0 auto;color:var(--ink)}
+.p66-hot{border-color:color-mix(in srgb,#dc2626 45%,var(--line));background:color-mix(in srgb,#dc2626 7%,var(--sheet))}
+.p66-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p66-d{font-size:.78rem;font-weight:800;padding:.05rem .45rem;border-radius:999px}.p66-d.up{color:#15803d;background:color-mix(in srgb,#16a34a 14%,transparent)}.p66-d.down{color:#b91c1c;background:color-mix(in srgb,#dc2626 14%,transparent)}
+.p66-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.p66-trio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.p66-card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p66-ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p66-ct>b{font-size:1.02rem}
+.p66-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}.p66-leg i,.p66-legv i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.p66-svg{width:100%;height:auto;display:block;overflow:visible}
+.p66-radar{max-width:380px;margin:0 auto}
+.p66-rad{animation:p66pop .7s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:150px 150px}
+@keyframes p66pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.p66-score{font-size:1.5rem;font-weight:900;color:var(--c)}.p66-score small{font-size:.8rem;color:var(--muted);font-weight:700}
+.p66-alerts{display:flex;flex-direction:column;gap:8px}
+.p66-al{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft,transparent);cursor:pointer;color:inherit;font:inherit;transition:transform .12s,border-color .12s}
+.p66-al:hover{transform:translateX(3px);border-color:var(--c)}.p66-al i{flex:0 0 10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.p66-al span{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}.p66-al small{color:var(--muted);font-size:.78rem}.p66-al em{font-style:normal;font-weight:800;font-size:.78rem;color:var(--c);white-space:nowrap}
+.p66-al.bad{--c:#dc2626}.p66-al.warn{--c:#d97706}.p66-al.info{--c:#2563eb}
+.p66-vide{padding:22px 8px;text-align:center}.p66-ok{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#fff;background:#16a34a}
+.p66-trophee{font-size:2.4rem}
+.p66-divs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.p66-dv{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);border-top:4px solid var(--c);background:var(--sheet);cursor:pointer;color:inherit;font:inherit;transition:transform .12s,box-shadow .12s}
+.p66-dv:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.p66-dvh{display:flex;justify-content:space-between;align-items:center;gap:6px}.p66-dvh em{font-style:normal;font-size:.66rem;font-weight:800;padding:.05rem .4rem;border-radius:999px;background:color-mix(in srgb,#ca8a04 18%,transparent);color:#a16207}
+.p66-dvm{font-size:1.45rem;font-weight:900;color:var(--c);display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.p66-eff{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.p66-eff i{display:block;height:100%;border-radius:99px}
+.p66-dvf{display:flex;justify-content:space-between;gap:4px;font-size:.7rem;color:var(--muted);flex-wrap:wrap}
+.p66-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding:20px;border-radius:var(--r-lg,16px);border:1px solid var(--line);box-shadow:var(--shadow);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--h,#2563eb) 18%,transparent),transparent 62%),var(--sheet)}
+.p66-hc{--h:#2563eb}.p66-hv{--h:#d97706}.p66-hp{--h:#7c3aed}.p66-ha{--h:#ca8a04}
+.p66-hl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p66-hk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.p66-hk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.p66-hd{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.p66-h2{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.05;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p66-exam{font-size:.72rem;font-weight:800;padding:.2rem .6rem;border-radius:999px;background:color-mix(in srgb,#ca8a04 20%,transparent);color:#a16207;letter-spacing:.03em}.p66-exam.or{background:linear-gradient(90deg,#f59e0b,#facc15);color:#422006}
+.p66-sexe{height:8px;border-radius:99px;background:#0ea5e9;overflow:hidden;max-width:320px;margin-top:4px}.p66-sexe i{display:block;height:100%;background:#ec4899}
+.p66-chips{display:flex;flex-wrap:wrap;gap:6px}.p66-chips>span{font-size:.78rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--soft,transparent)}
+.p66-big{display:flex;align-items:baseline;gap:8px}.p66-big b{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.p66-big>span{color:var(--muted);font-weight:800}
+.p66-pills{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.p66-pill{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:.38rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.p66-pill i{width:9px;height:9px;border-radius:50%}.p66-pill small{color:var(--muted);font-weight:600}
+.p66-pill.on{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}.p66-pill.on small{color:inherit;opacity:.7}
+.p66-bars{display:flex;flex-direction:column;gap:7px}
+.p66-bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;align-items:center;gap:10px;font-size:.84rem}
+.p66-bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p66-bl small{color:var(--muted)}
+.p66-bt{position:relative;height:10px;border-radius:99px;background:var(--line);overflow:visible}.p66-bt i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.p66-bt em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);opacity:.6}
+.p66-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.p66-podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;padding-top:6px}
+.p66-pl{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;min-width:0}
+.p66-pl b{font-size:.8rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;max-width:100%}.p66-pl small{font-weight:800;color:var(--muted)}
+.p66-socle{width:100%;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff;border-radius:10px 10px 4px 4px}
+.p66-pl.p1 .p66-socle{height:86px;background:linear-gradient(180deg,#facc15,#ca8a04)}.p66-pl.p2 .p66-socle{height:62px;background:linear-gradient(180deg,#cbd5e1,#64748b)}.p66-pl.p3 .p66-socle{height:46px;background:linear-gradient(180deg,#f59e0b,#92400e)}
+.p66-av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#334155,#0f172a);color:#fff;font-weight:900;font-size:.85rem;flex:0 0 auto;position:relative}
+.p66-pl.p1 .p66-av{width:54px;height:54px;box-shadow:0 0 0 3px #facc15}.p66-av.sm{width:30px;height:30px;font-size:.7rem}.p66-av.lg{width:52px;height:52px;font-size:1rem}
+.p66-av i{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.75rem;background:var(--sheet);color:var(--ink);border:1px solid var(--line)}
+.p66-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:6px}
+.p66-mini{display:flex;flex-direction:column;gap:6px}
+.p66-m{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}.p66-m>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p66-m:hover,.p66-prof:hover{border-color:var(--accent,#ca8a04)}
+.p66-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.p66-prof{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);text-align:left;color:inherit;font:inherit}
+.p66-prof>span:last-child{display:flex;flex-direction:column;gap:1px;min-width:0}.p66-prof small{color:var(--muted);font-size:.74rem}
+.p66-prof.manque{cursor:pointer;border-style:dashed;border-color:color-mix(in srgb,#dc2626 50%,var(--line));background:color-mix(in srgb,#dc2626 6%,var(--sheet))}.p66-prof.manque b{color:#dc2626}.p66-prof.manque .p66-av{background:#dc2626}.p66-prof.manque em{font-style:normal;font-size:.74rem;font-weight:800;color:#dc2626}
+.p66-jauge{width:100%;max-width:260px;color:var(--ink)}
+.p66-ton{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,var(--sheet));max-width:340px}.p66-ton b{color:var(--c);font-size:1.05rem}
+.p66-cols{display:flex;align-items:flex-end;gap:6px;height:190px;overflow-x:auto;padding-bottom:2px}
+.p66-cv{font-size:.68rem;font-weight:800;font-variant-numeric:tabular-nums}
+.p66-col{flex:1 0 30px;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.p66-cb{flex:1;width:70%;max-width:34px;display:flex;align-items:flex-end;background:var(--line);border-radius:8px 8px 3px 3px;overflow:hidden}.p66-cb i{display:block;width:100%;border-radius:8px 8px 3px 3px;animation:p66up .6s ease-out both}
+@keyframes p66up{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.p66-col small{font-size:.66rem;color:var(--muted);white-space:nowrap;max-width:64px;overflow:hidden;text-overflow:ellipsis}
+.p66-heat{border-collapse:separate;border-spacing:3px;font-size:.78rem;width:100%}
+.p66-heat thead th{font-weight:700;color:var(--muted);vertical-align:bottom;height:96px;padding:0 0 4px}
+.p66-heat thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:92px;overflow:hidden;text-overflow:ellipsis}
+.p66-heat tbody th{text-align:left;white-space:nowrap;padding-right:6px}
+.p66-heat td{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;padding:7px 4px;border-radius:7px;min-width:42px;color:#fff;background:var(--c);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.p66-heat td.vide{background:transparent;border:1px dashed var(--line)}.p66-heat td.moy{outline:2px solid var(--ink);outline-offset:-2px}
+.p66-lk{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.p66-coupe{display:flex;flex-direction:column;gap:7px}
+.p66-cr{display:grid;grid-template-columns:30px minmax(70px,120px) 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.p66-rg{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--line)}.p66-rg.r1{background:linear-gradient(180deg,#facc15,#ca8a04);color:#422006}.p66-rg.r2{background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#1e293b}.p66-rg.r3{background:linear-gradient(180deg,#f59e0b,#92400e);color:#fff}
+.p66-cn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p66-donut{width:150px;height:150px;flex:0 0 auto;color:var(--ink)}
+.p66-legv{display:flex;flex-direction:column;gap:4px;font-size:.82rem}
+.p66-toque svg{width:150px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.p66-ancs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.p66-anc{display:flex;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--sheet)}
+.p66-anc.cel{background:linear-gradient(135deg,color-mix(in srgb,#facc15 16%,var(--sheet)),var(--sheet));border-color:color-mix(in srgb,#ca8a04 55%,var(--line))}
+.p66-at{display:flex;flex-direction:column;gap:2px;min-width:0}.p66-at small{color:var(--muted)}
+.p66-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.p66-badges em{font-style:normal;font-size:.68rem;font-weight:800;padding:.08rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--c,#64748b) 15%,transparent);color:var(--c,#64748b)}
+.p66-badges em.cel{--c:#a16207}.p66-badges em.don{--c:#0d9488}
+.p66-etapes{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:e;display:flex;flex-direction:column;gap:10px}
+.p66-etapes li{counter-increment:e;display:grid;grid-template-columns:34px 1fr;column-gap:10px}.p66-etapes li::before{content:counter(e);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(180deg,#facc15,#ca8a04);color:#422006}
+@media (max-width:760px){.p66-hero{grid-template-columns:1fr}.p66-trio{grid-template-columns:1fr}.p66-bar{grid-template-columns:minmax(80px,110px) 1fr 40px}.p66-kpi b{font-size:1.3rem}.p66-cr{grid-template-columns:28px minmax(60px,90px) 1fr auto}}
+@media (prefers-reduced-motion:reduce){.p66-rad,.p66-cb i{animation:none}}
+`;document.head.appendChild(st);})();
 
 /* ================= Actions ================= */
 const A={

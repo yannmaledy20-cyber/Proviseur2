@@ -2,6 +2,38 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 66 : classes complètes en 3D et cinq pages refaites
+- **Visite 3D : toute la classe est là.**
+  - Chaque salle accueille désormais l’effectif entier de la division, et plus seulement 16 élèves.
+  - Les élèves sont assis sur des table-bancs comme dans les lycées camerounais : deux par banc dans une petite classe, jusqu’à quatre ou cinq quand la classe est pléthorique.
+  - Une allée centrale reste dégagée devant la porte, et le professeur y passe pour distribuer les copies.
+  - Les salles gardent leurs dimensions : les agrandir aurait obligé à redessiner tout le campus (galeries, escaliers, plan libre).
+- **Pas de ralentissement.**
+  - Les élèves assis partagent un même modèle par apparence (instances) : en graphismes classiques, la visite s’ouvre même plus vite qu’avant dans une grande école.
+  - En graphismes réalistes, la classe entière n’est dessinée en détail que lorsque vous êtes dans la salle ; depuis la cour, seuls les élèves les plus proches le sont.
+- **Tableau de bord** :
+  - chiffres clés animés (élèves, moyenne générale et son évolution, élèves à 10 et plus, cours assurés, classe en tête) ;
+  - radar de santé de l’établissement sur huit indicateurs ;
+  - alertes cliquables qui mènent au bon onglet ;
+  - tuiles de toutes les divisions, colorées selon la moyenne.
+- **Classes** :
+  - barre de toutes les divisions pour passer de l’une à l’autre ;
+  - en-tête de la classe (filles et garçons, redoublants, taille maximale, assiduité) ;
+  - courbe de la moyenne comparée à l’établissement, répartition des moyennes, moyennes par matière ;
+  - podium des trois meilleurs, élèves à accompagner, équipe pédagogique en cartes (les matières sans enseignant mènent au recrutement).
+- **Vie scolaire** :
+  - jauge du climat scolaire (discipline, moral, assiduité) avec un verdict ;
+  - moral et absences de chaque classe en graphiques.
+- **Pédagogie** :
+  - moyenne générale de l’établissement, points forts et matières à renforcer ;
+  - carte de chaleur des résultats par classe et par matière ;
+  - courbes de l’année et coupe des classes en classement illustré.
+- **Anciens élèves** :
+  - en-tête de l’association, répartition des métiers en anneau, cartes par promotion (célébrités et donateurs mis en avant) ;
+  - en attendant les premiers bacheliers : le parcours d’un ancien et les futurs anciens de Terminale.
+- Les réglages et les tableaux habituels restent en dessous. Si une nouvelle page rencontre un problème, l’ancienne s’affiche à la place.
+- Aucun nouveau fichier à télécharger : graphiques et illustrations sont dessinés par le jeu.
+
 ## Nouveautés de la version 65 : votre vraie voiture devant chez vous
 - En ville, le Toyota RAV4 et le Land Cruiser V8 du joueur s'affichent avec le même vrai modèle 3D qu'au parking du lycée, au lieu d'un modèle simplifié (graphismes réalistes).
 
@@ -328,7 +360,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 47 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 48 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
