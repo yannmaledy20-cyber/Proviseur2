@@ -3843,7 +3843,7 @@ function initVisite(ov){
   const R0=R0de(r),y0=r.f*HF;V3.ventilos.push({x:R0.cx,z:R0.cz,y:y0+HF-.15});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(['Leçon : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,y0+1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
   if(typeof ecrit51==='function'){const [qx,qz]=pt(R0,0,-R0.L/2-.108);ecrit51(scene,[`Salle ${i+1}`,d.nom],qx,y0+2.96,qz,rotF(R0.f)+Math.PI,2.3);}else{const [px,pz]=pt(R0,0,-R0.L/2-.45);panneau([`Salle ${i+1}`,d.nom],px,y0+3.95,pz,3.4,.85);}
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});if(!pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(y0||0)+(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;
    assis66.push({x,z,y0,f:r.f,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
@@ -3852,7 +3852,7 @@ function initVisite(ov){
  }
 
  /* --- Salles de classe --- */
- const assis66=[];const slots=[];
+ const assis66=[],cahiers66=[];const slots=[];
  for(let k=0;k<6;k++)slots.push([-30+k*10.2,24,9.4,8,'N']);
  for(let k=0;k<5;k++)slots.push([-50,-20+k*8.4,9,7.8,'E']);
  for(let k=0;k<5;k++)slots.push([41,-20+k*8.4,9,7.8,'W']);
@@ -3862,12 +3862,12 @@ function initVisite(ov){
  const coul=['#cbd5e1','#bfdbfe','#fde68a','#bbf7d0','#fecaca','#e9d5ff'];
  divs.forEach((d,i)=>{const an=i>=frD.length;if(LIB&&!an){meublerLibre(LIB[i],d,i);return;}const [x0,z0,w,dd,pc]=an?SLX[i-frD.length]:slots[i];const R0=salle(x0,z0,w,dd,pc,an?`Classroom ${i-frD.length+1}`:`Salle ${i+1}`,coul[i%coul.length],d.nom);V3.ventilos.push({x:R0.cx,z:R0.cz,y:3.2});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(anglo(d.level)?['Lesson 4: Quadratic equations','Comprehension passage','Photosynthesis','Newton’s laws of motion','Essay writing','Revision: Sequence '+(S.seqFaites+1)]:['Leçon 4 : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean).slice(0,16);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});
+  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});if(!pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;assis66.push({x,z,y0:0,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];
   if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
  });
- try{fin66({T,scene,persons,clickables,perso3,L:assis66});}catch(e){console.warn('V66 élèves assis',e);}
+ try{fin66({T,scene,persons,clickables,perso3,L:assis66,cah:cahiers66});}catch(e){console.warn('V66 élèves assis',e);}
  if(LIB&&LIB.length>frD.length){try{etude48({LIB,frD,divs,R0de,pt,rotF,HF,T,scene,texte,panneau,pupitre,perso3,walls,zones,box,tn,eleveOpts});}catch(e){console.warn('salles d’étude',e);}}
  /* --- Équipements --- */
  if(S.bat.terrain){box(26,.03,16,'#22c55e',18,.03,2);box(.12,.04,16,'#ffffff',18,.06,2);for(const x of[5.2,30.8]){box(.12,2,.12,'#ffffff',x,1,-1.5);box(.12,2,.12,'#ffffff',x,1,5.5);box(.12,.12,7,'#ffffff',x,2,2);}zones.push({nom:'Terrain de sport',a:5,b:31,c:-6,d:10});}
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 67';
+const VERSION_JEU='Version 68';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -8567,7 +8567,7 @@ function props43(c){
  EX43.props=pr;for(const s of EX43.salles)for(let j=0;j<s.n;j++)propsSiege43(s,j);
  for(const k of['cahier','sujet','copie','stylo'])pr[k].instanceMatrix.needsUpdate=true;}
 function propsSiege43(s,j){
- const pr=EX43.props;if(!pr)return;const se=sieges43(s)(j),P=s.ctx.pt,rot=s.ctx.rot,y=(s.ctx.y0||0)+.768,k=s.ip+j;
+ const pr=EX43.props;if(!pr)return;const se=sieges43(s)(j),P=s.ctx.pt,rot=s.ctx.rot,y=(s.ctx.y0||0)+(se.y!=null?se.y:.768),k=s.ip+j;
  const ex=s.ev?s.ex:null,papiers=ex&&(ex.servi&&ex.servi[j]),cah=!ex;
  const put=(im,du,dv,dy,rx,ry,rz,on)=>{if(!on){im.setMatrixAt(k,pr.Z);return;}const [x,z]=P(se.u+du,se.v+.42+dv);pr.e.set(rx,ry,rz,'YXZ');pr.q.setFromEuler(pr.e);pr.m.compose(pr.p.set(x,y+dy,z),pr.q,pr.s.set(1,1,1));im.setMatrixAt(k,pr.m);};
  const fl=-Math.PI/2,ry=rot+Math.PI;
@@ -12970,12 +12970,16 @@ function maison64(c,k,cx,cz,z0){
    Renvoie les places [x,z] des élèves, dans l'ordre (premières rangées d'abord). */
 function bancs66(c){
  const {R0,n,pt,rot,y0,box,REALV,V3,walls,f}=c;const yy=y0||0;
- const v1=R0.L/2-2.45,vb=-R0.L/2+.8,a=.5,Sd=R0.Wd/2-.3-a,g=.3,W={2:.55,3:.5,4:.42,5:.36};
+ const v1=R0.L/2-2.45,vb=-R0.L/2+.8,a=.5,Sd=R0.Wd/2-.3-a,g=.22;
+ /* toutes les dispositions possibles, de la plus aérée à la plus serrée (32 cm par élève, bancs de 6 au plus) */
  const opts=[];
- for(const s of[2,3,4,5])for(const p of[.95,.85,.78]){const len=s*W[s]+.1,b=Math.floor((Sd+g)/(len+g)),r=Math.max(1,Math.floor((v1-vb)/p+1e-6)+1);if(b<1)continue;opts.push({s,p,len,b,r,cap:2*b*s*r});}
- if(!opts.length)return{places:[],desk:[],rows:[]};
- opts.sort((A,B)=>A.cap-B.cap||B.p-A.p);const o=opts.find(x=>x.cap>=n)||opts[opts.length-1];
- const w=W[o.s],seats=[],rows=[];
+ for(const w of[.55,.5,.45,.4,.36,.32])for(const p of[.95,.85,.78,.72]){let best=null;
+  for(let nb=1;nb<=4;nb++){const k=Math.min(6*nb,Math.floor((Sd-(nb-1)*g-nb*.1)/w+1e-6));if(k<2*nb)continue;if(!best||k>best.k)best={nb,k};}
+  if(!best)continue;const r=Math.max(1,Math.floor((v1-vb)/p+1e-6)+1);opts.push({w,p,nb:best.nb,k:best.k,r,cap:2*best.k*r});}
+ if(!opts.length)return{places:[],uv:[],desk:[],tour:()=>{},conf:null};
+ opts.sort((A,B)=>A.cap-B.cap||B.w-A.w||B.p-A.p);const o=opts.find(x=>x.cap>=n)||opts[opts.length-1];
+ const tailles=[...Array(o.nb)].map((_,i)=>Math.floor(o.k/o.nb)+(i<o.k%o.nb?1:0));
+ const seats=[],rows=[];
  const rect=(u0,u1,va,vbb)=>{let ax=1e9,bx=-1e9,cz=1e9,dz=-1e9;for(const [u,v] of[[u0,va],[u1,va],[u0,vbb],[u1,vbb]]){const [x,z]=pt(R0,u,v);ax=Math.min(ax,x);bx=Math.max(bx,x);cz=Math.min(cz,z);dz=Math.max(dz,z);}const R={a:ax,b:bx,c:cz,d:dz};if(f!=null)R.f=f;walls.push(R);};
  const banc=(uc,v,len,desk)=>{
   if(desk){const [dx,dz]=pt(R0,uc,v+.4);if(REALV)V3.pupitres.push({x:dx,y:yy,z:dz,r:rot,L:len});const m=box(len,.72,.42,REALV?'#92400f':'#92400e',dx,yy+.36,dz);if(m)m.rotation.y=rot;}
@@ -12983,29 +12987,42 @@ function bancs66(c){
   for(const e of[-1,1]){const [lx,lz]=pt(R0,uc+e*(len/2-.06),v-.04);const l=box(.06,.42,.26,'#5b3a1a',lx,yy+.21,lz);if(l)l.rotation.y=rot;}
   rect(uc-len/2,uc+len/2,v-.22,desk?v+.62:v+.14);};
  for(let ri=0;ri<o.r;ri++){const v=v1-ri*o.p;rows.push(v);
-  for(const sd of[-1,1])for(let k=0;k<o.b;k++){const uc=sd*(a+o.len/2+k*(o.len+g));banc(uc,v,o.len,true);
-   for(let si=0;si<o.s;si++){const u=uc+(si-(o.s-1)/2)*w;seats.push({u,v,ri,d:Math.abs(u)});}}}
+  for(const sd of[-1,1]){let u=a;for(const t of tailles){const len=t*o.w+.1,uc=sd*(u+len/2);banc(uc,v,len,true);
+    for(let si=0;si<t;si++){const us=uc+(si-(t-1)/2)*o.w;seats.push({u:us,v,ri,d:Math.abs(us)});}u+=len+g;}}}
  seats.sort((A,B)=>A.ri-B.ri||A.d-B.d);
- /* classe pléthorique au-delà des places assises : un banc de plus contre le mur du fond */
- if(n>seats.length){const vF=-R0.L/2+.42,m=Math.floor(Sd/.45);let k=0;
-  for(const sd of[-1,1]){const u0=sd*(a+.15),u1=sd*(a+.15+m*.45);banc((u0+u1)/2,vF,Math.abs(u1-u0),false);}
-  const extra=[];for(let i=0;i<m;i++)for(const sd of[-1,1])extra.push({u:sd*(a+.37+i*.45),v:vF,ri:o.r,d:i});
-  for(const e of extra){if(seats.length>=n)break;seats.push(e);k++;}}
- const places=seats.slice(0,n).map(s=>pt(R0,s.u,s.v));
+ /* au-delà de toutes les places à pupitre : banc contre le mur du fond, cahier posé sur les genoux */
+ if(n>seats.length){const vF=-R0.L/2+.42,m=Math.floor(Sd/.4);
+  for(const sd of[-1,1]){const u0=sd*(a+.15),u1=sd*(a+.15+m*.4);banc((u0+u1)/2,vF,Math.abs(u1-u0),false);}
+  const extra=[];for(let i=0;i<m;i++)for(const sd of[-1,1])extra.push({u:sd*(a+.35+i*.4),v:vF,ri:o.r,d:i,genoux:true});
+  for(const e of extra){if(seats.length>=n)break;seats.push(e);}}
+ const pris=seats.slice(0,n);
+ const places=pris.map(s=>pt(R0,s.u,s.v));
+ /* place du cahier de chaque élève : sur le pupitre devant lui, ou sur ses genoux au banc du fond */
+ const uv=pris.map(s=>s.genoux?{u:s.u,v:s.v-.17,y:.6}:{u:s.u,v:s.v});
  /* remise des copies : le professeur passe dans l'allée centrale et pose une copie de chaque côté */
- const used=Math.min(o.r,Math.max(1,Math.ceil(Math.min(n,2*o.b*o.s*o.r)/(2*o.b*o.s))));
+ const used=Math.min(o.r,Math.max(1,Math.ceil(Math.min(n,o.cap)/(2*o.k))));
  const desk=[];for(let ri=0;ri<used;ri++){desk.push({u:-(a+.22),v:rows[ri]},{u:a+.22,v:rows[ri]});}
  const tour=T0=>{T0.length=0;const vF=R0.L/2-1.75;T0.push({u:0,v:vF});for(let ri=0;ri<used;ri++){T0.push({u:0,v:rows[ri]+.42,pose:2*ri},{u:0,v:rows[ri]+.42,pose:2*ri+1});}T0.push({u:0,v:vF});};
- const uv=seats.slice(0,n).map(x=>({u:x.u,v:x.v}));
  return{places,uv,desk,tour,conf:o};
 }
 /* Le joueur est-il dans une salle de classe ? (mode réaliste : toute la classe n'est dessinée qu'à l'intérieur) */
 function salle66(pos,ey){const B=typeof V3!=='undefined'&&V3&&V3.bat44;if(!B||!pos)return false;for(const b of B){if(!b.cls)continue;if(Math.abs((b.y0||0)-(ey||0))>1.5)continue;if(pos.x>b.x0-.3&&pos.x<b.x0+b.w+.3&&pos.z>b.z0-.3&&pos.z<b.z0+b.d+.3)return true;}return false;}
 /* Élèves assis en instances : un modèle par apparence (teint, fille/garçon, coiffure), au lieu d'un personnage
    complet par élève. Même rendu, chargement et affichage bien plus légers quand la classe est pléthorique. */
-let HIT66=null;
+let HIT66=null,CAH66=null;
+/* Cahiers et stylos des classes sans enseignant (les autres classes ont ceux de la V43) : un par élève, sur son pupitre */
+function cahiers66b(T,scene,Q){if(!Q.length)return;
+ if(!CAH66){const cv=document.createElement('canvas');cv.width=256;cv.height=180;const g=cv.getContext('2d');for(const x0 of[0,128]){g.fillStyle='#fbfaf4';g.fillRect(x0,0,128,180);g.strokeStyle='rgba(59,130,246,.38)';g.lineWidth=1;for(let y=22;y<180;y+=11){g.beginPath();g.moveTo(x0+4,y);g.lineTo(x0+124,y);g.stroke();}g.strokeStyle='rgba(220,38,38,.5)';g.beginPath();g.moveTo(x0+20,0);g.lineTo(x0+20,180);g.stroke();}
+  g.fillStyle='rgba(0,0,0,.18)';g.fillRect(125,0,6,180);g.strokeStyle='rgba(30,58,138,.7)';for(let y=33;y<160;y+=11){g.beginPath();g.moveTo(26,y);g.lineTo(26+60+((y*7)%40),y);g.stroke();}
+  const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;CAH66={g:new T.PlaneGeometry(.36,.25),m:new T.MeshStandardMaterial({map:tx,roughness:.92,side:T.DoubleSide}),gs:new T.CylinderGeometry(.006,.006,.145,6),ms:new T.MeshStandardMaterial({color:0x1d4ed8,roughness:.4})};}
+ const ic=new T.InstancedMesh(CAH66.g,CAH66.m,Q.length),is=new T.InstancedMesh(CAH66.gs,CAH66.ms,Q.length);
+ for(const im of[ic,is]){im.frustumCulled=false;im.userData.dyn=true;im.userData.noShadow=true;im.castShadow=false;im.receiveShadow=true;scene.add(im);}
+ const m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),p=new T.Vector3(),one=new T.Vector3(1,1,1),off=new T.Vector3();
+ Q.forEach((c,i)=>{e.set(-Math.PI/2,c.ry,0,'YXZ');q.setFromEuler(e);m.compose(p.set(c.x,c.y+.002,c.z),q,one);ic.setMatrixAt(i,m);
+  off.set(.12,0,.02).applyAxisAngle(new T.Vector3(0,1,0),c.ry);e.set(0,c.ry+1.2,Math.PI/2,'YXZ');q.setFromEuler(e);m.compose(p.set(c.x+off.x,c.y+.008,c.z+off.z),q,one);is.setMatrixAt(i,m);});
+ ic.instanceMatrix.needsUpdate=true;is.instanceMatrix.needsUpdate=true;}
 function fin66(c){
- const {T,scene,persons,clickables,perso3,L}=c;if(!L||!L.length)return;
+ const {T,scene,persons,clickables,perso3,L}=c;try{cahiers66b(T,scene,c.cah||[]);}catch(e){console.warn('V68 cahiers',e);}if(!L||!L.length)return;
  const cle=o=>{const r=rng(((o.id||7)*131+(o.nom||'').length*7)|0),st=r();return o.peau+'|'+(o.fille?(st<.45?'f1':'f2'):(st<.35?'g1':'g2'))+'|'+(o.echelle||1);};
  const par=new Map();for(const s of L){const k=cle(s.o);if(!par.has(k))par.set(k,[]);par.get(k).push(s);}
  if(!HIT66)HIT66={g:new T.BoxGeometry(.55,1.1,.45),m:new T.MeshBasicMaterial({visible:false})};

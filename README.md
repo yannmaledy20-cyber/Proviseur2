@@ -2,6 +2,12 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 68 : toute la classe en 3D, un cahier devant chaque élève
+- La visite 3D montre de nouveau l’effectif complet de chaque classe.
+- Les table-bancs s’adaptent à la largeur de la salle (jusqu’à six élèves par banc, rangées resserrées) : chaque salle assoit ainsi 120 à 140 élèves à un pupitre.
+- Chaque élève a son cahier et son stylo posés devant lui, y compris dans les classes sans enseignant. Rien ne déborde plus dans la cour.
+- Si une classe dépasse encore la capacité de sa salle, les derniers élèves s’assoient sur un banc contre le mur du fond, le cahier sur les genoux.
+
 ## Nouveautés de la version 67 : 16 élèves visibles par classe en 3D
 - Comme avant la version 66, la visite 3D montre au plus 16 élèves par classe, assis aux premières rangées de table-bancs.
 - Les cahiers, sujets et stylos sont désormais posés sur les table-bancs : on n'en voit plus traîner dans la cour.
@@ -364,7 +370,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 49 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 50 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
