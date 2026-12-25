@@ -2672,7 +2672,7 @@ function renderTriples(p){
 }
 
 /* ================= V7 : carrière, mutations, tableau d'honneur ================= */
-const MAX_ANS=30;
+const MAX_ANS=50;
 function villesNationales(){return[...new Set([...REGIONS.map(r=>r.v),...Object.values(REG_VILLES).flat()])];}
 function anneesCarriere(){return sum((S.carriere||[]).map(c=>c.annees))+S.hist.length;}
 function meilleurRang(){return Math.min(99,...S.hist.map(h=>h.rangDep??99),...(S.carriere||[]).map(c=>c.bestReg??99));}
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 73';
+const VERSION_JEU='Version 74';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -4733,7 +4733,7 @@ const ASTUCES=[
  'La fraude aux examens est rare, mais elle peut ruiner la réputation de tout un établissement.',
  'L’internat et les bus de ramassage réduisent les absences et attirent des candidats venus de loin.',
  'Vous êtes renvoyé·e si les résultats aux examens restent sous le minimum exigé deux années de suite.',
- 'Une carrière dure au plus 30 ans. Les meilleurs proviseurs sont promus vers de plus grands lycées.'
+ 'Une carrière dure au plus 50 ans. Les meilleurs proviseurs sont promus vers de plus grands lycées.'
 ];
 const QUARTIERS=['Nkol-Afeme','Bonamoussadi','Mvog-Ada','Akwa','Bépanda','Biyem-Assi','Ngoa-Ekellé','Deido','Mendong','Kotto','Logbessou','Tsinga','Etoug-Ebé','Nsimeyong','Makepe','Bonabéri'];
 function nomHasard(){const q=pick(QUARTIERS),v=pick(REGIONS).v;return pick([`Lycée de ${q}`,`Lycée Bilingue de ${q}`,`CES de ${q}`,`Lycée Classique de ${v}`,`Collège Saint-${pick(['Joseph','Michel','Paul','Benoît','Augustin'])} de ${q}`,`Lycée Moderne de ${q}`,`Institut ${pick(['L’Excellence','La Réussite','Les Bâtisseurs','Le Flambeau'])} de ${q}`]);}
@@ -4880,7 +4880,7 @@ function vueCharger(){
 function vueAide(){
  const sec=(t,h,o)=>`<details class="te-aide" ${o?'open':''}><summary>${t}</summary><div class="small">${h}</div></details>`;
  return`${teRetour()}<h2 class="te-h2">Comment jouer</h2>
- ${sec('Votre rôle','<p>Vous êtes le chef d’établissement d’un lycée camerounais. Vous recrutez, affectez les enseignants, fixez les frais, construisez, tranchez les conflits et préparez vos élèves aux examens officiels. Votre carrière dure au plus 30 ans.</p>',true)}
+ ${sec('Votre rôle','<p>Vous êtes le chef d’établissement d’un lycée camerounais. Vous recrutez, affectez les enseignants, fixez les frais, construisez, tranchez les conflits et préparez vos élèves aux examens officiels. Votre carrière dure au plus 50 ans.</p>',true)}
  ${sec('Une année scolaire','<ol class="loop"><li>Rentrée : concours d’entrée en 6e (et Common Entrance si la section anglophone est ouverte), admissions, divisions.</li><li>36 semaines de cours : levée des couleurs le lundi, activités le mercredi, trois points d’action par semaine.</li><li>Six séquences, trois conseils de classe, le défilé du 11 février, la fête nationale du 20 mai.</li><li>Examens blancs en juin, puis BEPC, Probatoire, Baccalauréat, GCE O et A Level en juillet.</li><li>Résultats, recours, classements régional et national, bilan.</li></ol>')}
  ${sec('Les examens','<p><b>BEPC</b> (3e), <b>Probatoire</b> (1ère), <b>Baccalauréat</b> (Terminale) : moyenne d’au moins 10/20. <b>GCE O Level</b> (Form Five) : au moins 4 matières de A à C dont English Language. <b>GCE A Level</b> (Upper Sixth) : au moins 2 matières de A à E.</p>')}
  ${sec('Gagner et perdre','<p>Le Ministère (ou le promoteur dans le privé) vous renvoie si le taux de réussite global reste sous le minimum exigé deux années de suite. La trésorerie ne vous fait jamais renvoyer : l’État peut vous aider. Les meilleurs proviseurs sont promus.</p>')}
@@ -9547,7 +9547,7 @@ function fond49(){
 }
 {const _ft=fondTitre;fondTitre=function(on){const r=_ft.apply(this,arguments);try{if(on){try{menu3DStop();}catch(e){}fond49();}}catch(e){console.warn('fond V49',e);}return r;};}
 {const _rm=renderMenu;renderMenu=function(){let h=_rm.apply(this,arguments);
-  h=h.replace('</p><p class="te-proverbe">','</p><ul class="v49-atouts" aria-label="Le jeu en bref"><li>Francophone et anglophone</li><li>BEPC, Bac, GCE</li><li>Campus et ville en 3D</li><li>30 ans de carrière</li></ul><p class="te-proverbe">');
+  h=h.replace('</p><p class="te-proverbe">','</p><ul class="v49-atouts" aria-label="Le jeu en bref"><li>Francophone et anglophone</li><li>BEPC, Bac, GCE</li><li>Campus et ville en 3D</li><li>50 ans de carrière</li></ul><p class="te-proverbe">');
   return h;};}
 {const _vo=vueOptions;vueOptions=function(){const h=_vo.apply(this,arguments);
   return h.replace(/<div class="stack" style="gap:6px"><span class="small" style="font-weight:600">Ambiance de l’écran titre<\/span>[\s\S]*?<\/div><\/div>/,'')
@@ -13705,6 +13705,133 @@ function tClassement73(){
 `;document.head.appendChild(st);})();
 /* la course régionale s'ouvre sur votre établissement */
 {const _r73=render;render=function(){const r=_r73.apply(this,arguments);try{if(UI.tab==='classement'&&UI._k73!==S.annee){const k=document.querySelector('.k73-course'),m=k&&k.querySelector('.moi');if(m){UI._k73=S.annee;k.scrollTop=Math.max(0,m.offsetTop-k.offsetTop-k.clientHeight/2);}}}catch(e){}return r;};}
+
+/* ================= V74 : pages Examens, Trophées et Ma vie refaites · carrière de 50 ans ================= */
+const NIV74={BEPC:'3e',Probatoire:'1ère','Baccalauréat':'Tle','GCE O Level':'Form 5','GCE A Level':'Upper 6th'};
+const ETAPES74=[[36,'Examens blancs'],[37,'Résultats des blancs'],[38,'Épreuves officielles'],[39,'Correction'],[40,'Délibérations'],[41,'Résultats']];
+function semCour74(){if(S.semaine>=1&&S.semaine<=36)return S.semaine;const c=typeof cur70==='function'?cur70():null;return c||(S.semaine===0?0:42);}
+function barMentions74(o){const T=Math.max(1,o.admis);return`<div class="x74-ment" title="Répartition des mentions">${['Excellent','Très Bien','Bien','Assez Bien','Passable'].map(k=>{const n=(o.mentions||{})[k]||0;return n?`<i style="width:${100*n/T}%;background:${(typeof MENT72!=='undefined'?MENT72[k]:'#57534e')}" title="${k} : ${n}"></i>`:'';}).join('')}</div><div class="x74-leg">${['Excellent','Très Bien','Bien','Assez Bien','Passable'].filter(k=>(o.mentions||{})[k]).map(k=>`<span><i style="background:${(typeof MENT72!=='undefined'?MENT72[k]:'#57534e')}"></i>${k} ${o.mentions[k]}</span>`).join('')}</div>`;}
+function tExamens74(){
+ const an=S.annee+1,w=semCour74(),off=S.resultats,bl=S.blancs,prec=!off&&S.resultatsPrec;
+ const exs=ORDRE_EX.filter(x=>(off&&off[x])||(bl&&bl[x])||(prec&&prec[x])||S.eleves.some(e=>EXAM_OF[e.level]===x));
+ const carte=x=>{const o=off&&off[x],b=bl&&bl[x],p=prec&&prec[x];const cands=S.eleves.filter(e=>EXAM_OF[e.level]===x);
+  const prev=cands.map(e=>lastMoy(e)).filter(m=>m!=null);const tPrev=prev.length?100*prev.filter(m=>m>=10).length/prev.length:null;
+  const src=o?['officiel',o,`Session ${an}`]:b?['blanc',b,'Examens blancs']:p?['officiel',p,`Session ${S.annee}`]:['prev',null,'Prévision'];const R=src[1];
+  const t=R?100*R.admis/Math.max(1,R.candidats):tPrev;
+  return`<div class="card p66-card x74-ex ${src[0]}"><div class="p66-ct"><b class="x74-nom">${esc(x)}</b><span class="x74-src">${src[2]}</span></div>
+   <div class="x74-haut">${ring66(t,pc66(t==null?null:t*1.15),x,72)}<div><b class="x74-big">${t==null?'—':Math.round(t)+' %'}</b><small>${R?`${R.admis} admis sur ${R.candidats} candidats`:`${cands.length} candidats · prévision d’après les moyennes`}</small>${R&&R.fraudes?`<small class="rouge">${R.fraudes} exclu(s) pour fraude</small>`:''}${src[0]==='officiel'&&b?`<small>Examens blancs : ${Math.round(100*b.admis/Math.max(1,b.candidats))} %</small>`:''}</div></div>
+   ${R&&!R.grades&&R.admis?barMentions74(R):R&&R.grades&&typeof gceBars==='function'?gceBars(R):''}
+   ${R&&Object.keys(R.series||{}).length>1?`<div class="x74-series">${Object.entries(R.series).map(([s,v])=>`<div><span>Série ${esc(s)}</span><span class="p66-bt"><i style="width:${v.c?100*v.a/v.c:0}%;background:${pc66(v.c?100*v.a/v.c*1.15:0)}"></i></span><b>${v.a}/${v.c}</b></div>`).join('')}</div>`:''}
+   <div class="row" style="gap:6px;flex-wrap:wrap">${(o||p)?`<button class="btn sm" data-act="rel-ouvrir" data-ex="${esc(x)}" data-prec="${o?'':'1'}">Relevés de notes</button><button class="btn sm doc-btn" data-act="doc-open" data-k="res-ex" data-ex="${esc(x)}"${o?'':' data-prec="1"'}><span class="doc-ic">PDF</span>Liste des admis</button>`:''}<button class="btn sm doc-btn" data-act="doc-open" data-k="avis-ex" data-ex="${esc(x)}" data-an="${an}"><span class="doc-ic">PDF</span>Calendrier</button></div>
+   ${R?`<details class="x74-det"><summary class="small">Liste des ${R.candidats} candidats</summary><div class="scroll"><table class="tbl"><thead><tr><th>Nom</th><th>Classe</th><th class="n">Moy.</th><th>Résultat</th></tr></thead><tbody>${R.liste.map(c=>`<tr><td>${esc(c.nom)}</td><td>${esc(c.div||'')}</td><td class="n ${nCls(c.moy)}">${f2(c.moy)}</td><td>${c.fraude?'<span class="chip bad">Fraude</span>':c.admis?`<span class="chip ok">${esc(c.mention||'Admis')}</span>`:'Échec'}</td></tr>`).join('')}</tbody></table></div></details>`:''}</div>`;};
+ const H=(typeof histo73==='function'?histo73():S.hist||[]);
+ const ser=[['BEPC','BEPC',C66.bleu],['Probatoire','Probatoire',C66.violet],['Bac','Baccalauréat',C66.vert],['taux','Global',C66.or]];
+ const fini=!!off;const prochaine=ETAPES74.find(([k])=>k>=w&&!fini);
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero x74-hero"><div class="p66-hl"><span class="eyebrow">Examens officiels · session ${an}</span><h2 class="p66-h2">${fini?'Résultats publiés':w>=39&&w<=41?'Attente des résultats':w>=36?'La session est ouverte':'Préparation des examens'}</h2>
+  <p class="small muted">${fini?`Les résultats de la session ${an} sont connus : listes, relevés de notes et documents officiels ci-dessous.`:prochaine?`Prochaine étape : <b>${prochaine[1]}</b>, semaine ${prochaine[0]} (${dateLongV35(typeof dateSess72==='function'?dateSess72(an,prochaine[0]):new Date())})${w<36?` · dans ${prochaine[0]-w} semaine${prochaine[0]-w>1?'s':''}`:''}.`:''}</p>
+</div>
+  <div class="p66-hk">${exs.slice(0,4).map(x=>{const n=S.eleves.filter(e=>EXAM_OF[e.level]===x).length;return`<div class="p66-kpi"><span>${esc(x)}</span><b class="p66-t">${n}</b><small>candidat${n>1?'s':''} en ${esc(NIV74[x]||'')}</small></div>`;}).join('')||'<div class="p66-kpi"><span>Candidats</span><b class="p66-t">0</b><small>aucune classe d’examen</small></div>'}</div>
+  <div class="x74-frise">${ETAPES74.map(([k,l])=>`<div class="${fini||k<w?'fait':k===w?'cours':''}"><b>Semaine ${k}</b><span>${l}</span></div>`).join('')}</div></section>
+ ${exs.length?`<div class="x74-grille">${exs.map(carte).join('')}</div>`:''}
+ ${H.length?`<div class="card p66-card"><div class="p66-ct"><b>Taux de réussite, année après année</b><span class="p66-leg">${ser.map(s=>`<span><i style="background:${s[2]}"></i>${s[1]}</span>`).join('')}</span></div>${courbe66(ser.map(s=>({l:s[1],v:H.map(h=>h[s[0]]??null),c:s[2],fin:s[0]==='taux'?0:1,aire:s[0]==='taux'?1:0})),{lab:H.map(h=>String(h.annee+1)),lo:0,hi:100,pct:1,seuil:typeof SEUIL_RENVOI!=='undefined'?SEUIL_RENVOI:35,aria:'Taux de réussite par année'})}</div>`:''}
+ ${cardDocsV35()}${cardConcours()}${cardMajors()}${cardMajorsNatV33()}
+ ${H.length?`<div class="card"><h3>Historique</h3><div class="scroll"><table class="tbl"><thead><tr><th>Session</th><th class="n">BEPC</th><th class="n">Probatoire</th><th class="n">Bac</th>${S.bat.anglo?'<th class="n">O Level</th><th class="n">A Level</th>':''}<th class="n">Global</th><th class="n">Rang rég.</th><th class="n">Rang nat.</th><th class="n">Élèves</th></tr></thead><tbody>${H.map(r=>`<tr><td>${r.annee+1}</td><td class="n">${p0(r.BEPC)}</td><td class="n">${p0(r.Probatoire)}</td><td class="n">${p0(r.Bac)}</td>${S.bat.anglo?`<td class="n">${p0(r['GCE O Level'])}</td><td class="n">${p0(r['GCE A Level'])}</td>`:''}<td class="n"><b>${p0(r.taux)}</b></td><td class="n">${r.rangDep??'—'}</td><td class="n">${r.rangReg??'—'}</td><td class="n">${r.eff??'—'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+ </div>`;}
+
+/* ---------- Trophées ---------- */
+function icoTrophee74(x){const t=(x.l+' '+x.d);return /BEPC|Brevet/i.test(t)?'📘':/Bac|Probatoire|Terminale/i.test(t)?'🎓':/GCE|Level/i.test(t)?'🌍':/rang|class|premier|major/i.test(t)?'🥇':/défil|jeunesse/i.test(t)?'🎺':/Génie/i.test(t)?'🧠':/ancien|famille/i.test(t)?'🤝':/roi|logement|objet|maison/i.test(t)?'🏠':/mission/i.test(t)?'📜':/élève|effectif|accueil/i.test(t)?'👥':/trésor|financ|budget|FCFA/i.test(t)?'💰':/sport|OSSUCAM|foot/i.test(t)?'⚽':/fraude|intègre|intégr/i.test(t)?'⚖️':/année|ans/i.test(t)?'⏳':'🏅';}
+function tTrophees74(){
+ const W=S.succes||{},n=Object.keys(W).length,tot=SUCCES.length,pc=tot?100*n/tot:0;
+ const gagnes=SUCCES.filter(x=>W[x.k]).sort((a,b)=>(W[b.k].an||0)-(W[a.k].an||0)),restants=SUCCES.filter(x=>!W[x.k]);
+ const ans=anneesCarriere(),C=S.carriere||[];const H=S.hist||[];
+ const postes=[...C.map(c=>({...c,cur:false})),{nom:S.nom,region:REG().r,debut:H[0]?.annee??S.annee,annees:H.length,bestReg:Math.min(99,...H.map(h=>h.rangDep??99)),bestNat:Math.min(999,...H.map(h=>h.rangReg??999)),taux:H.at(-1)?.taux??null,cur:true}];
+ const majors=(S.majors||[]).filter(m=>m.etab===S.nom).length,anciens=(S.alumni||[]).length;let acc=0;
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero x74-hero tr"><div class="p66-hl"><span class="eyebrow">Salle des trophées</span><h2 class="p66-h2">${n} trophée${n>1?'s':''} sur ${tot}</h2>
+  <p class="small muted">${n===tot?'Collection complète : une carrière légendaire !':n?`Encore ${tot-n} trophée${tot-n>1?'s':''} à décrocher.`:'Votre vitrine attend ses premiers trophées : la fin de la première année en apporte un.'}</p>
+  <div class="x74-prog"><i style="width:${pc}%"></i></div></div>
+  <div class="x74-coupe">${ring66(pc,pc>=70?C66.or:pc>=35?C66.orange:C66.bleu,'Trophées',120)}<span>🏆</span></div></section>
+ ${gagnes.length?`<div class="card p66-card"><div class="p66-ct"><b>Vitrine</b><span class="small muted">du plus récent au plus ancien</span></div><div class="x74-vitrine">${gagnes.map(x=>`<div class="x74-tr won"><span class="x74-med">${icoTrophee74(x)}</span><b>${esc(x.l)}</b><small>${esc(x.d)}</small><em>Obtenu en ${W[x.k].an}–${W[x.k].an+1}</em></div>`).join('')}</div></div>`:''}
+ ${restants.length?`<div class="card p66-card"><div class="p66-ct"><b>À décrocher</b><span class="small muted">${restants.length} trophée${restants.length>1?'s':''}</span></div><div class="x74-vitrine">${restants.map(x=>`<div class="x74-tr"><span class="x74-med">${icoTrophee74(x)}</span><b>${esc(x.l)}</b><small>${esc(x.d)}</small><em>🔒 Verrouillé</em></div>`).join('')}</div></div>`:''}
+ <div class="card p66-card"><div class="p66-ct"><b>Votre carrière</b><span class="chip">${ans} / ${MAX_ANS} ans</span></div>
+  <div class="x74-car"><div class="x74-axe">${postes.map(p=>{const l=100*Math.max(.6,p.annees||.6)/MAX_ANS,s=`<i class="${p.cur?'cur':''}" style="left:${100*acc/MAX_ANS}%;width:${l}%" title="${esc(p.nom)} · ${p.annees} an${p.annees>1?'s':''}"></i>`;acc+=p.annees;return s;}).join('')}</div>
+   <div class="x74-grad">${[0,10,20,30,40,50].filter(k=>k<=MAX_ANS).map(k=>`<span style="left:${100*k/MAX_ANS}%">${k} ans</span>`).join('')}</div></div>
+  <div class="p66-kpis"><div class="p66-kpi"><span>Années de carrière</span><b>${ans}</b><small>retraite au plus tard à ${MAX_ANS} ans</small></div><div class="p66-kpi"><span>Établissements dirigés</span><b>${postes.length}</b><small>${C.length?C.length+' mutation'+(C.length>1?'s':''):'premier poste'}</small></div><div class="p66-kpi"><span>Majors formés</span><b>${majors}</b><small>dans cet établissement</small></div><div class="p66-kpi"><span>Anciens suivis</span><b>${anciens}</b><small>association des anciens</small></div></div>
+  <div class="x74-postes">${postes.map(r=>`<div class="x74-poste ${r.cur?'cur':''}"><b>${esc(r.nom)}${r.cur?' <span class="chip ok">en poste</span>':''}</b><small>${esc(r.region)} · depuis ${r.debut} · ${r.annees} an${r.annees>1?'s':''}</small><span class="small">Meilleur rang régional : <b>${r.bestReg<99?r.bestReg:'—'}</b> · national : <b>${r.bestNat<999?r.bestNat:'—'}</b> · dernier taux : <b>${p0(r.taux)}</b></span></div>`).join('')}</div>
+  <p class="small muted">Avec de bons classements, le Ministre peut vous proposer une mutation vers un établissement plus grand. Votre carrière s’arrête au plus tard après ${MAX_ANS} ans.</p></div>
+ </div>`;}
+
+/* ---------- Ma vie ---------- */
+function tPerso74(){
+ const v=vie(),m=article('maison',v.maison),car=meilleureVoiture(),p=prestige();
+ const valV=(v.voitures||[]).reduce((s,k)=>s+((article('voiture',k)||{}).p||0),0),valO=(v.objets||[]).reduce((s,k)=>s+((article('objet',k)||{}).p||0),0),valM=m?m.p:0;
+ const patri=v.argent+valV+valO+valM-(v.dette||0);
+ /* solde reconstitué à partir du relevé (du plus récent au plus ancien) */
+ const R=(v.releve||[]).slice(0,40);let b=v.argent;const sol=[b];for(const r of R){b-=r.m;sol.push(b);}sol.reverse();
+ const sh=v.hist||[];const sal=sh.length?[sh[0].ancien,...sh.map(h=>h.nouveau)]:[v.salaire];const salLab=sh.length?[String(sh[0].annee),...sh.map(h=>String(h.annee+1))]:[String(S.annee)];
+ const mx=Math.max(...sol),mn=Math.min(...sol);const T=TRAINS[v.train]||['—',0];
+ const spark=sol.length>1?`<svg class="p66-svg x74-spark" viewBox="0 0 300 80" preserveAspectRatio="none" aria-label="Évolution du solde"><polyline points="${sol.map((y,i)=>`${(i*300/(sol.length-1)).toFixed(1)},${(74-(y-mn)/Math.max(1,mx-mn)*66).toFixed(1)}`).join(' ')}" fill="none" stroke="${C66.teal}" stroke-width="2.4"/></svg>`:'';
+ let old=_tPerso74();old=old.replace(/^<div class="stack" style="gap:16px">\s*<div class="statgrid">[\s\S]*?<\/div><\/div>/,'<div class="stack" style="gap:16px">');
+ return`<div class="stack p66" style="gap:18px">
+ <section class="p66-hero x74-hero vie"><div class="p66-hl"><span class="eyebrow">Ma vie · ${esc(nomProviseurV35?nomProviseurV35():'Le Proviseur')}</span>
+  <div class="p66-big">${n66(Math.round(v.argent))}<span>FCFA</span></div><span class="small muted">sur votre compte${v.dette?` · prêt à rembourser : <b class="rouge">${moneyS(v.dette)}</b>`:''}</span>${spark}
+  <div class="p66-chips" style="margin-top:8px"><span>🏠 ${m?esc(m.n):'Appartement en location'}</span><span>🚗 ${car?esc(car.n):'À pied'}</span><span>📺 ${(v.objets||[]).length} équipement${(v.objets||[]).length>1?'s':''}</span><span>🍽️ Train de vie : <b>${esc(T[0])}</b></span></div></div>
+  <div class="x74-bonheur">${jauge66(v.bonheur,'bonheur')}<div class="p66-hk">
+   <div class="p66-kpi"><span>Salaire mensuel</span><b class="p66-t">${moneyS(v.salaire)}</b><small>${sh.length?`${sh.at(-1).pct>0?'+':''}${sh.at(-1).pct} % au dernier bilan`:'révisé à chaque bilan'}</small></div>
+   <div class="p66-kpi"><span>Patrimoine net</span><b class="p66-t ${patri<0?'rouge':''}">${moneyS(patri)}</b><small>compte + biens − dettes</small></div>
+   <div class="p66-kpi"><span>Prestige</span><b class="p66-t">${'★'.repeat(Math.min(5,Math.ceil(p/2)))}${'☆'.repeat(Math.max(0,5-Math.ceil(p/2)))}</b><small>${p} point${p>1?'s':''} · maison, voiture, objets</small></div>
+   <div class="p66-kpi"><span>Bonus de bonheur</span><b class="p66-t">${v.bonheur>80?'+1 PA':v.bonheur<25?'−1 PA':'aucun'}</b><small>au-dessus de 80 : un point d’action de plus</small></div>
+  </div></div></section>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>Mon salaire, bilan après bilan</b><span class="small muted">de −15 % à +15 % selon les résultats</span></div>${sal.length>1?courbe66([{l:'Salaire',v:sal.map(x=>x/1000),c:C66.vert,aire:1}],{lab:salLab,lo:0,hi:Math.ceil(Math.max(...sal)/100000)*100+100,aria:'Salaire mensuel en milliers de FCFA'})+'<p class="small muted">En milliers de FCFA par mois.</p>':'<div class="p66-vide small muted">La courbe apparaît après votre premier bilan.</div>'}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>Mes biens</b><span class="small muted">valeur d’achat</span></div>
+   <div class="x74-biens">${[['🏠','Logement',valM,m?m.n:'En location'],['🚗','Véhicules',valV,(v.voitures||[]).length?(v.voitures||[]).map(k=>(article('voiture',k)||{}).n).join(', '):'Aucun'],['📺','Équipement',valO,(v.objets||[]).length?(v.objets||[]).length+' objet'+((v.objets||[]).length>1?'s':''):'Le strict minimum']].map(([i,l,val,d])=>`<div class="x74-bien"><span>${i}</span><div><b>${l}</b><small>${esc(d)}</small></div><em>${val?moneyS(val):'—'}</em></div>`).join('')}</div></div>
+ </div>
+ ${old}</div>`;}
+
+/* ---------- branchements ---------- */
+const _tExamens74=tExamens,_tTrophees74=tTrophees,_tPerso74=tPerso;
+tExamens=function(){try{return tExamens74();}catch(e){console.warn('V74 examens',e);return _tExamens74();}};
+tTrophees=function(){try{return tTrophees74();}catch(e){console.warn('V74 trophées',e);return _tTrophees74();}};
+tPerso=function(){try{return tPerso74();}catch(e){console.warn('V74 ma vie',e);return _tPerso74();}};
+{const _r74=render;render=function(){const r=_r74.apply(this,arguments);try{const k='74|'+UI.tab;if(['perso'].includes(UI.tab)&&UI._p74!==k+S.semaine){UI._p74=k+S.semaine;if(typeof compter66==='function')compter66();}}catch(e){}return r;};}
+;(function(){if(document.getElementById('x74css'))return;const st=document.createElement('style');st.id='x74css';st.textContent=`
+.x74-hero{--h:#2563eb}.x74-hero.tr{--h:#ca8a04}.x74-hero.vie{--h:#0d9488}
+.x74-frise{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.x74-frise>div{display:flex;flex-direction:column;gap:2px;padding:6px 6px;border-radius:9px;border:1px solid var(--line);font-size:.7rem;color:var(--muted);min-width:0}
+.x74-frise b{font-size:.72rem;color:inherit}.x74-frise span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x74-frise .fait{background:color-mix(in srgb,#16a34a 12%,transparent);border-color:color-mix(in srgb,#16a34a 40%,var(--line));color:inherit}
+.x74-frise .cours{background:color-mix(in srgb,var(--accent,#ca8a04) 18%,transparent);border-color:var(--accent,#ca8a04);color:inherit;font-weight:800}
+.x74-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.x74-ex{border-top:4px solid ${'#2563eb'}}.x74-ex.blanc{border-top-color:#d97706}.x74-ex.prev{border-top-color:#64748b}
+.x74-nom{font-size:1.15rem!important}.x74-src{font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;background:var(--line)}
+.x74-haut{display:flex;align-items:center;gap:14px}.x74-haut>div{display:flex;flex-direction:column;gap:2px}.x74-big{font-size:1.9rem;font-weight:900;line-height:1}.x74-haut small{color:var(--muted);font-size:.78rem}
+.x74-ment{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}.x74-ment i{display:block;height:100%}
+.x74-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted)}.x74-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.x74-series{display:flex;flex-direction:column;gap:4px}.x74-series>div{display:grid;grid-template-columns:70px 1fr 50px;gap:8px;align-items:center;font-size:.8rem}.x74-series b{text-align:right;font-variant-numeric:tabular-nums}
+.x74-det summary{cursor:pointer;color:var(--muted)}
+.x74-prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px;max-width:420px}.x74-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#facc15)}
+.x74-coupe{position:relative;display:grid;place-items:center}.x74-coupe>span{position:absolute;font-size:2.4rem;transform:translateY(26px)}.x74-coupe .p66-ring text{transform:translateY(-14px)}
+.x74-vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.x74-tr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:14px;border:1px dashed var(--line);background:var(--soft,transparent);opacity:.7}
+.x74-tr .x74-med{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:var(--line);filter:grayscale(1)}
+.x74-tr small{color:var(--muted);font-size:.74rem}.x74-tr em{font-style:normal;font-size:.7rem;font-weight:800;color:var(--muted)}
+.x74-tr.won{opacity:1;border:1px solid color-mix(in srgb,#ca8a04 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,#facc15 14%,var(--sheet)),var(--sheet))}
+.x74-tr.won .x74-med{filter:none;background:radial-gradient(circle at 35% 30%,#fef9c3,#facc15 55%,#a16207);box-shadow:0 0 0 3px color-mix(in srgb,#facc15 35%,transparent),0 8px 18px -8px rgba(161,98,7,.7);animation:x74brille 3s ease-in-out infinite}
+.x74-tr.won em{color:#a16207}
+@keyframes x74brille{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+.x74-car{position:relative;padding:4px 0 18px}.x74-axe{position:relative;height:18px;border-radius:99px;background:var(--line);overflow:hidden}
+.x74-axe i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,#2563eb 55%,transparent);border-right:2px solid var(--sheet)}.x74-axe i.cur{background:linear-gradient(90deg,#f59e0b,var(--accent,#ca8a04))}
+.x74-grad{position:relative;height:14px;margin-top:4px}.x74-grad span{position:absolute;transform:translateX(-50%);font-size:.66rem;color:var(--muted);white-space:nowrap}.x74-grad span:first-child{transform:none}.x74-grad span:last-child{transform:translateX(-100%)}
+.x74-postes{display:flex;flex-direction:column;gap:8px}.x74-poste{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sheet)}.x74-poste.cur{border-color:var(--accent,#ca8a04)}.x74-poste small{color:var(--muted)}
+.x74-bonheur{display:flex;flex-direction:column;align-items:center;gap:8px}.x74-bonheur .p66-hk{width:100%}
+.x74-spark{height:46px;margin-top:6px;max-width:420px}
+.x74-biens{display:flex;flex-direction:column;gap:8px}.x74-bien{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--sheet)}
+.x74-bien>span{font-size:1.5rem;text-align:center}.x74-bien div{display:flex;flex-direction:column;min-width:0}.x74-bien small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x74-bien em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.x74-frise{grid-template-columns:repeat(3,minmax(0,1fr))}.x74-vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.x74-tr.won .x74-med{animation:none}}
+`;document.head.appendChild(st);})();
 
 /* ================= Actions ================= */
 const A={

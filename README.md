@@ -2,6 +2,25 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 74 : Examens, Trophées et Ma vie refaits · carrière de 50 ans
+- **Carrière** : elle dure désormais jusqu’à 50 ans au lieu de 30 (retraite au plus tard après 50 ans de carrière).
+- **Examens** :
+  - frise de la session (semaines 36 à 41) avec l’étape en cours et la prochaine échéance ;
+  - nombre de candidats par examen ;
+  - une carte par examen : taux de réussite (officiel, examens blancs ou prévision d’après les moyennes), mentions en barre colorée, réussite par série, fraudes ;
+  - accès direct aux relevés de notes, à la liste officielle des admis et au calendrier des épreuves ;
+  - courbe des taux de réussite année après année.
+  - Les documents officiels, concours, majors et l’historique restent sur la page.
+- **Trophées** :
+  - salle des trophées avec la progression de la collection ;
+  - vitrine des trophées obtenus (médailles dorées, du plus récent au plus ancien) et trophées à décrocher ;
+  - carrière sur une frise de 50 ans, établissements dirigés, majors formés, anciens suivis.
+- **Ma vie** :
+  - compte en banque avec la courbe du solde ;
+  - jauge du bonheur, salaire et son évolution, patrimoine net, prestige ;
+  - vos biens (logement, véhicules, équipement).
+  - La sortie en ville, le train de vie, les achats et le relevé de compte restent en dessous.
+
 ## Nouveautés de la version 73 : la page Classements refaite
 - Palmarès de la session :
   - médailles du rang régional et du rang national (or, argent, bronze sur le podium) avec l’évolution par rapport à l’an dernier ;
@@ -425,7 +444,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 55 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 56 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
