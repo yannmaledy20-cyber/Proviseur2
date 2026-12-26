@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 81';
+const VERSION_JEU='Version 82';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -14989,6 +14989,131 @@ function foule81(c){
  });
  if(c.zones)c.zones.push({nom:m==='arrivee'?'Portail · arrivée des élèves':'Portail · sortie des classes',a:-20,b:20,c:40,d:70});
 }
+
+
+/* ================= V82 : conseil de classe — tableau des résultats refait ================= */
+/* Bilan de l'établissement (anneau de moyenne, réussite, distinctions), podium, liste des classes groupées par niveau
+   ou triées par moyenne, barre de moyenne sur 20, évolution depuis le trimestre précédent, major et distinctions. */
+const col82=m=>m==null?'#94a3b8':m<8?'#dc2626':m<10?'#ea580c':m<12?'#ca8a04':m<14?'#65a30d':m<16?'#16a34a':'#0d9488';
+const anneau82=(v,max,col,px,txt,sous)=>{const r=px/2-px*.09,C=2*Math.PI*r,f=Math.max(0,Math.min(1,(v||0)/max));
+ return`<svg class="c82-ring" viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true"><circle cx="${px/2}" cy="${px/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="${px*.09}"/><circle cx="${px/2}" cy="${px/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${px*.09}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${px/2} ${px/2})"/>${txt?`<text x="50%" y="${sous?'47%':'53%'}" text-anchor="middle" dominant-baseline="middle" font-size="${px*.26}" font-weight="700" fill="currentColor">${txt}</text>`:''}${sous?`<text x="50%" y="68%" text-anchor="middle" font-size="${px*.11}" fill="currentColor" fill-opacity=".6">${sous}</text>`:''}</svg>`;};
+const mention82=m=>m==null?'—':m>=16?'Très bien':m>=14?'Bien':m>=12?'Assez bien':m>=10?'Passable':'Insuffisant';
+const medaille82=`<svg viewBox="0 0 20 24" width="16" height="19" aria-hidden="true"><path d="M5 0h4l2 6H7zM11 0h4l-2 6H9z" fill="#2563eb"/><circle cx="10" cy="14.5" r="7.5" fill="#f5c542" stroke="#b7791f" stroke-width="1.2"/><path d="M10 10.2l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff8dc"/></svg>`;
+const T82=(fr,en,es,pt)=>{let l='fr';try{l=langue();}catch(e){}return l==='en'?en:l==='es'?es:l==='pt'?pt:fr;};
+function conseil82(p){
+ const t=p.t,fin=t===2,R=p.rows.filter(r=>r&&r.eff>0);
+ const em=new Map(S.eleves.map(e=>[e.id,e])),dv=new Map(S.divisions.map(d=>[d.nom,d]));
+ /* évolution par rapport au trimestre précédent (trimestres 2 et 3) */
+ const prev=r=>{if(fin||!t)return null;const d=dv.get(r.nom);if(!d)return null;const v=d.ids.map(i=>em.get(i)).map(e=>e&&e.trim?e.trim[t-1]:null).filter(x=>x!=null);return v.length?avg(v):null;};
+ const L=R.map(r=>{const m=/^(.*) \(([\d,.]+)\)$/.exec(r.major||'');const pv=prev(r);return{...r,mjN:m?m[1]:(r.major||'—'),mjV:m?m[2]:'',evo:pv!=null&&r.moy!=null?r.moy-pv:null};});
+ const parMoy=L.filter(r=>r.moy!=null).slice().sort((a,b)=>b.moy-a.moy);const rang=new Map(parMoy.map((r,i)=>[r.nom,i+1]));
+ const effT=L.reduce((a,r)=>a+r.eff,0),moyG=effT?L.reduce((a,r)=>a+(r.moy||0)*r.eff,0)/effT:null,ok=effT?L.reduce((a,r)=>a+r.taux*r.eff,0)/effT:0;
+ const th=L.reduce((a,r)=>a+r.th,0),fel=L.reduce((a,r)=>a+r.fel,0),av=L.reduce((a,r)=>a+r.avert,0);
+ let maj=null;for(const r of L){const v=parseFloat(String(r.mjV).replace(',','.'));if(!isNaN(v)&&(!maj||v>maj.v))maj={v,r};}
+ const top=parMoy[0],bas=parMoy.length>1?parMoy[parMoy.length-1]:null;
+ const tri=UI.conseilTri==='moy'?'moy':'niv';
+ const evo=e=>e==null?'':`<span class="c82-evo ${e>=.05?'up':e<=-.05?'down':'eq'}" title="${T82('Par rapport au trimestre précédent','Compared with the previous term','Respecto al trimestre anterior','Em relação ao trimestre anterior')}">${e>=.05?'▲':e<=-.05?'▼':'●'} ${e>0?'+':''}${f2(e)}</span>`;
+ const ligne=r=>{const pc=Math.max(0,Math.min(100,(r.moy||0)/20*100)),c=col82(r.moy),rg=rang.get(r.nom);
+  return`<div class="c82-r" role="row"><div class="c82-cl" role="cell"><span class="c82-rg ${rg===1?'or':rg===2?'ar':rg===3?'br':''}" title="${T82('Rang de la classe dans l’établissement','Class rank in the school','Puesto de la clase en el centro','Posição da turma na escola')}">${rg||'—'}</span><span><b>${esc(r.nom)}</b><small>${r.eff} ${T82(r.eff>1?'élèves':'élève',r.eff>1?'students':'student',r.eff>1?'alumnos':'alumno',r.eff>1?'alunos':'aluno')}</small></span></div>
+  <div class="c82-moy" role="cell"><div class="c82-mv"><b style="color:${c}">${f2(r.moy)}</b>${evo(r.evo)}</div><i class="c82-bar" aria-hidden="true"><s style="width:${pc.toFixed(1)}%;background:${c}"></s><u></u></i></div>
+  <div class="c82-ok" role="cell">${anneau82(r.taux,100,r.taux>=80?'#16a34a':r.taux>=50?'#ca8a04':'#dc2626',40,'')}<b>${Math.round(r.taux)} %</b><small>≥ 10</small></div>
+  <div class="c82-maj" role="cell">${r.mjV?medaille82:''}<span>${esc(r.mjN)}</span>${r.mjV?`<b>${esc(r.mjV)}</b>`:''}</div>
+  <div class="c82-dis" role="cell"><span class="c82-ch th" title="${T82('Tableau d’honneur, encouragements et félicitations','Honour roll, encouragements and congratulations','Cuadro de honor, ánimos y felicitaciones','Quadro de honra, incentivos e felicitações')}">${T82('TH+','HR+','CH+','QH+')} <b>${r.th}</b></span><span class="c82-ch fel" title="${T82('Félicitations','Congratulations','Felicitaciones','Felicitações')}">${T82('Fél.','Cong.','Felic.','Felic.')} <b>${r.fel}</b></span><span class="c82-ch c82-av${r.avert?' c82-warn':''}" title="${T82('Avertissements et blâmes','Warnings and reprimands','Advertencias y amonestaciones','Advertências e repreensões')}">${T82('Avert.','Warn.','Adv.','Adv.')} <b>${r.avert}</b></span></div></div>`;};
+ let corps='';
+ if(tri==='moy')corps=parMoy.concat(L.filter(r=>r.moy==null)).map(ligne).join('');
+ else{const G=new Map();for(const r of L){const k=r.level||'—';if(!G.has(k))G.set(k,[]);G.get(k).push(r);}
+  for(const [k,A] of G){const e=A.reduce((a,r)=>a+r.eff,0),m=e?A.reduce((a,r)=>a+(r.moy||0)*r.eff,0)/e:null;
+   corps+=`<div class="c82-g" role="row"><span role="cell"><b>${esc(k)}</b> · ${A.length} ${T82(A.length>1?'classes':'classe',A.length>1?'classes':'class',A.length>1?'clases':'clase',A.length>1?'turmas':'turma')} · ${e} ${T82('élèves','students','alumnos','alunos')}</span><span role="cell">${T82('moyenne du niveau','level average','media del nivel','média do nível')} <b style="color:${col82(m)}">${f2(m)}</b></span></div>`+A.map(ligne).join('');}}
+ const kpi=(l,v,s,cl)=>`<div class="c82-k ${cl||''}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+ return`<div class="c82">
+ <section class="c82-hero">
+  <div class="c82-hg">${anneau82(moyG,20,col82(moyG),112,f2(moyG),'/ 20')}<div><span class="c82-eb">${fin?'Moyenne annuelle de l’établissement':'Moyenne générale de l’établissement'}</span><b class="c82-big">${mention82(moyG)}</b><span class="c82-sub">${L.length} ${T82('classes','classes','clases','turmas')} · ${effT} ${T82('élèves évalués','students assessed','alumnos evaluados','alunos avaliados')}</span></div></div>
+  <div class="c82-ks">${kpi('Réussite',Math.round(ok)+' %','élèves à 10 ou plus',ok>=80?'vert':ok>=50?'ambre':'rouge')}${kpi('Tableau d’honneur et +',th,effT?Math.round(th/effT*100)+T82(' % des élèves',' % of students',' % de los alumnos',' % dos alunos'):'')}${kpi('Félicitations',fel,'16 de moyenne et plus','or')}${kpi('Avertissements et blâmes',av,av?'sous 8 de moyenne':'aucun',av?'rouge':'vert')}</div>
+ </section>
+ <section class="c82-pod">
+  ${top?`<div class="c82-p or"><span>Meilleure classe</span><b>${esc(top.nom)}</b><small>${f2(top.moy)} ${T82('de moyenne','average','de media','de média')}</small></div>`:''}
+  ${maj?`<div class="c82-p">${medaille82}<span>Major de l’établissement</span><b>${esc(maj.r.mjN)}</b><small>${esc(maj.r.mjV)} · ${esc(maj.r.nom)}</small></div>`:''}
+  ${bas&&bas!==top?`<div class="c82-p alerte"><span>Classe à suivre</span><b>${esc(bas.nom)}</b><small>${f2(bas.moy)} ${T82('de moyenne','average','de media','de média')} · ${Math.round(bas.taux)} % ${T82('à 10','at 10+','con 10+','com 10+')}</small></div>`:''}
+ </section>
+ <div class="c82-outils"><h3>Résultats par classe</h3><div class="c82-seg" role="group" aria-label="Ordre des classes"><button class="${tri==='niv'?'on':''}" data-act="cons-tri" data-v="niv">Par niveau</button><button class="${tri==='moy'?'on':''}" data-act="cons-tri" data-v="moy">Par moyenne</button></div></div>
+ <div class="c82-l" role="table" aria-label="Résultats par classe"><div class="c82-h" role="row"><span role="columnheader">Classe</span><span role="columnheader">Moyenne de la classe</span><span role="columnheader">Réussite</span><span role="columnheader">Major</span><span role="columnheader">Distinctions</span></div>${corps}</div>
+ </div>`;}
+{const _rp82=renderPending;renderPending=function(p){const h=_rp82.apply(this,arguments);if(!p||p.type!=='conseil'||!Array.isArray(p.rows))return h;
+ try{css82();const n=conseil82(p);const r=h.replace(/<div class="scroll"><table class="tbl">[\s\S]*?<\/table><\/div>/,()=>n);return r.replace('<div class="form">','<div class="form c82-form">');}catch(e){console.warn('V82 conseil',e);return h;}};}
+ACTIONS_V80['cons-tri']=d=>{UI.conseilTri=d.v==='moy'?'moy':'niv';render();};
+try{for(const [f,en,es,pt] of[
+ ['Moyenne générale de l’établissement','School overall average','Media general del centro','Média geral da escola'],['Moyenne annuelle de l’établissement','School annual average','Media anual del centro','Média anual da escola'],
+ ['Réussite','Pass rate','Aprobados','Aprovação'],['élèves à 10 ou plus','students at 10 or above','alumnos con 10 o más','alunos com 10 ou mais'],['Tableau d’honneur et +','Honour roll and above','Cuadro de honor y más','Quadro de honra e mais'],
+ ['Félicitations','Congratulations','Felicitaciones','Felicitações'],['16 de moyenne et plus','average of 16 or more','media de 16 o más','média de 16 ou mais'],['Avertissements et blâmes','Warnings and reprimands','Advertencias y amonestaciones','Advertências e repreensões'],
+ ['Meilleure classe','Best class','Mejor clase','Melhor turma'],['Major de l’établissement','Top student','Mejor alumno del centro','Melhor aluno da escola'],['Classe à suivre','Class to watch','Clase a vigilar','Turma a acompanhar'],
+ ['Résultats par classe','Results by class','Resultados por clase','Resultados por turma'],['Par niveau','By level','Por nivel','Por nível'],['Par moyenne','By average','Por media','Por média'],
+ ['Moyenne de la classe','Class average','Media de la clase','Média da turma'],['Résultats du trimestre','Term results','Resultados del trimestre','Resultados do trimestre'],['Moyennes annuelles et décisions','Annual averages and decisions','Medias anuales y decisiones','Médias anuais e decisões'],['Conseil de classe · 1er trimestre','Class council · 1st term','Junta de evaluación · 1.er trimestre','Conselho de turma · 1.º trimestre'],['Conseil de classe · 2e trimestre','Class council · 2nd term','Junta de evaluación · 2.º trimestre','Conselho de turma · 2.º trimestre'],['Conseil de classe · fin d’année','Class council · end of year','Junta de evaluación · fin de curso','Conselho de turma · fim do ano'],['élèves à 10 ou plus','students at 10 or above','alumnos con 10 o más','alunos com 10 ou mais'],['sous 8 de moyenne','average below 8','media inferior a 8','média abaixo de 8'],['aucun','none','ninguno','nenhum'],['Très bien','Very good','Muy bien','Muito bom'],['Assez bien','Fairly good','Bastante bien','Bastante bom'],['Passable','Satisfactory','Aprobado','Suficiente'],['Insuffisant','Insufficient','Insuficiente','Insuficiente'],['Distinctions','Awards','Distinciones','Distinções'],['Major','Top student','Mejor alumno','Melhor aluno']]){
+ if(typeof I18N!=='undefined'){if(I18N.en&&!I18N.en.has(f))I18N.en.set(f,en);if(I18N.es&&!I18N.es.has(f))I18N.es.set(f,es);if(I18N.pt&&!I18N.pt.has(f))I18N.pt.set(f,pt);}}}catch(e){}
+const CSS82=`
+.form.c82-form{max-width:min(1180px,96vw)!important;width:min(1180px,96vw)}
+.c82{display:flex;flex-direction:column;gap:16px}
+.c82-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
+.c82-hg{display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#d4951a) 10%,var(--sheet)),var(--sheet))}
+.c82-hg>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.c82-ring{flex:none;color:var(--ink)}
+.c82-eb{font:700 .68rem/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.c82-big{font:700 1.9rem/1.05 var(--f-display);color:var(--ink)}
+.c82-sub{font-size:.84rem;color:var(--muted)}
+.c82-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.c82-k{display:flex;flex-direction:column;gap:5px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--sheet);position:relative;overflow:hidden}
+.c82-k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.c82-k.vert::before{background:#16a34a}.c82-k.ambre::before{background:#ca8a04}.c82-k.rouge::before{background:#dc2626}.c82-k.or::before{background:#e0a526}
+.c82-k span{font:600 .7rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c82-k b{font:700 1.55rem/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.c82-k small{font-size:.74rem;color:var(--muted)}
+.c82-pod{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.c82-p{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.c82-p>svg{grid-row:1/4}.c82-p span{font:600 .68rem/1.2 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.c82-p b{font:700 1.02rem/1.25 var(--f-display);color:var(--ink)}.c82-p small{font-size:.78rem;color:var(--muted)}
+.c82-p:not(:has(>svg))>*{grid-column:1/3}
+.c82-p.or{border-color:color-mix(in srgb,#e0a526 55%,var(--line));background:color-mix(in srgb,#e0a526 10%,var(--sheet))}
+.c82-p.alerte{border-color:color-mix(in srgb,#dc2626 40%,var(--line));background:color-mix(in srgb,#dc2626 6%,var(--sheet))}
+.c82-outils{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c82-outils h3{margin:0;font-family:var(--f-display);font-size:1.15rem}
+.c82-seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.c82-seg button{border:0;background:transparent;color:var(--ink);font:600 .8rem/1 var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.c82-seg button.on{background:var(--ink);color:var(--sheet)}
+.c82-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--sheet)}
+.c82-h,.c82-r{display:grid;grid-template-columns:minmax(130px,1fr) minmax(190px,1.5fr) minmax(110px,.75fr) minmax(200px,1.7fr) minmax(210px,1.25fr);gap:14px;align-items:center;padding:10px 16px}
+.c82-h{font:700 .68rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.c82-r{border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);transition:background .15s}
+.c82-r:last-child{border-bottom:0}.c82-r:hover{background:color-mix(in srgb,var(--accent,#d4951a) 6%,transparent)}
+.c82-g{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 16px;font-size:.78rem;color:var(--muted);background:color-mix(in srgb,var(--soft) 70%,transparent);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.c82-g:first-of-type{border-top:0}.c82-g b{color:var(--ink)}
+.c82-cl{display:flex;align-items:center;gap:10px;min-width:0}.c82-cl>span:last-child{display:flex;flex-direction:column;min-width:0}
+.c82-cl b{font-size:.98rem;color:var(--ink)}.c82-cl small{font-size:.72rem;color:var(--muted)}
+.c82-rg{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .74rem/1 var(--f-mono);border:1px solid var(--line);color:var(--muted);background:var(--soft)}
+.c82-rg.or{background:linear-gradient(135deg,#fde68a,#e0a526);color:#4a2c00;border-color:#c98a1a}.c82-rg.ar{background:linear-gradient(135deg,#f1f5f9,#b8c2cf);color:#334155;border-color:#94a3b8}.c82-rg.br{background:linear-gradient(135deg,#fed7aa,#c2773a);color:#4a2106;border-color:#b06a30}
+.c82-moy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.c82-mv{display:flex;align-items:baseline;gap:8px}.c82-mv b{font:700 1.15rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.c82-evo{font:600 .7rem/1 var(--f-mono);padding:3px 6px;border-radius:6px}
+.c82-evo.up{color:#22a55a;background:color-mix(in srgb,#16a34a 12%,transparent)}.c82-evo.down{color:#ef4444;background:color-mix(in srgb,#dc2626 12%,transparent)}.c82-evo.eq{color:var(--muted);background:var(--soft)}
+.c82-bar{position:relative;display:block;height:7px;border-radius:7px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:visible}
+.c82-bar s{position:absolute;left:0;top:0;bottom:0;border-radius:7px;text-decoration:none}
+.c82-bar u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:var(--ink);opacity:.35;text-decoration:none}
+.c82-ok{display:flex;align-items:center;gap:8px}.c82-ok b{font:700 .95rem/1 var(--f-mono);color:var(--ink)}.c82-ok small{font-size:.68rem;color:var(--muted)}
+.c82-maj{display:flex;align-items:center;gap:8px;min-width:0}.c82-maj>svg{flex:none}
+.c82-maj span{font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.c82-maj b{margin-left:auto;font:700 .82rem/1 var(--f-mono);padding:4px 7px;border-radius:7px;background:color-mix(in srgb,#e0a526 16%,transparent);color:color-mix(in srgb,#b7791f 80%,var(--ink))}
+.c82-dis{display:flex;gap:6px;flex-wrap:wrap}
+.c82-ch{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font:600 .72rem/1 var(--f-body);border:1px solid var(--line);color:var(--muted);background:var(--soft);white-space:nowrap}
+.c82-ch b{font-family:var(--f-mono);color:var(--ink)}
+.c82-ch.th{border-color:color-mix(in srgb,#16a34a 35%,var(--line))}.c82-ch.fel{border-color:color-mix(in srgb,#e0a526 50%,var(--line));background:color-mix(in srgb,#e0a526 10%,var(--sheet))}
+.c82-ch.c82-warn{border-color:color-mix(in srgb,#dc2626 60%,var(--line));background:color-mix(in srgb,#dc2626 10%,var(--sheet))}.c82-ch.c82-warn b{color:#ef4444}
+@media (max-width:900px){
+ .c82-hero{grid-template-columns:1fr}.c82-ks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c82-h{display:none}
+ .c82-r{grid-template-columns:1fr auto;grid-template-areas:"cl ok" "moy moy" "maj maj" "dis dis";gap:8px 12px;padding:12px 14px}
+ .c82-cl{grid-area:cl}.c82-ok{grid-area:ok}.c82-moy{grid-area:moy}.c82-maj{grid-area:maj}.c82-dis{grid-area:dis}
+ .c82-hg{gap:12px;padding:12px}.c82-hg .c82-ring{width:84px;height:84px}.c82-big{font-size:1.5rem}
+}
+`;
+function css82(){if(typeof document==='undefined'||!document.head||document.getElementById('css82'))return;const s=document.createElement('style');s.id='css82';s.textContent=CSS82;document.head.appendChild(s);}
 
 /* ================= Actions ================= */
 const A={

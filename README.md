@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 82 : conseil de classe repensé
+
+- **Bilan de l’établissement** en tête de la fenêtre des résultats : anneau de la moyenne générale avec sa mention (de Passable à Très bien), taux de réussite, tableau d’honneur, félicitations, avertissements et blâmes.
+- **Podium** : meilleure classe, major de l’établissement et classe à suivre (la plus faible).
+- **Résultats par classe** sous forme de cartes : rang de la classe (or, argent, bronze), barre de moyenne sur 20 avec repère à 10, couleur selon le niveau, évolution depuis le trimestre précédent (▲/▼), anneau de réussite, major avec médaille, puces de distinctions (les avertissements ressortent en rouge).
+- Classes **groupées par niveau** (avec la moyenne du niveau) ou **triées par moyenne**, au choix.
+- Mise en page adaptée au téléphone, aux thèmes clair et sombre, et traduite (anglais, espagnol, portugais). Le conseil de fin d’année garde son curseur de seuil de passage.
+
 ## Nouveautés de la version 81 : récréation, arrivée et sortie dans la visite 3D
 
 - **Récréation (10 h 15 – 10 h 30) et pause de midi (13 h 15 – 13 h 40)** : les salles se vident et la cour se remplit. Des élèves se promènent, d’autres discutent en petits groupes, et une partie de football se joue. Uniquement pendant ces pauses : le reste du temps, les élèves sont en cours selon l’emploi du temps.
@@ -525,7 +533,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 63 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 64 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
