@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 83 : tableau d’honneur illustré
+
+- **Plaque d’honneur** en tête : logo et nom de l’établissement, année scolaire, trimestre, lauriers dorés.
+- **Major de l’établissement en vedette** : portrait en médaillon doré, classe, moyenne et mention.
+- **Chiffres du trimestre** : nombre de félicitations (≥ 16), d’encouragements (≥ 14), de tableaux d’honneur (≥ 12) et de lauréats sur le podium.
+- **Un podium par niveau** : les trois meilleurs élèves en portraits (2e · 1er · 3e) sur des marches or, argent et bronze, avec classe, moyenne et mention.
+- Les choix restent les mêmes (simple affichage, félicitations au rassemblement, dictionnaires, cérémonie en 3D). Mise en page adaptée au téléphone, aux thèmes clair et sombre, et traduite.
+
 ## Nouveautés de la version 82 : conseil de classe repensé
 
 - **Bilan de l’établissement** en tête de la fenêtre des résultats : anneau de la moyenne générale avec sa mention (de Passable à Très bien), taux de réussite, tableau d’honneur, félicitations, avertissements et blâmes.
@@ -533,7 +541,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 64 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 65 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

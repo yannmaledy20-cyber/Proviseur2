@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 82';
+const VERSION_JEU='Version 83';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -15114,6 +15114,108 @@ const CSS82=`
 }
 `;
 function css82(){if(typeof document==='undefined'||!document.head||document.getElementById('css82'))return;const s=document.createElement('style');s.id='css82';s.textContent=CSS82;document.head.appendChild(s);}
+
+
+/* ================= V83 : tableau d'honneur illustré ================= */
+/* En-tête façon plaque d'honneur (logo, nom de l'établissement, trimestre), major de l'établissement en vedette,
+   podium à portraits pour chaque niveau (2e · 1er · 3e), mentions, chiffres du trimestre ; actions inchangées. */
+const T83=(fr,en,es,pt)=>{let l='fr';try{l=langue();}catch(e){}return l==='en'?en:l==='es'?es:l==='pt'?pt:fr;};
+const MENT83={'Félicitations':['fel','Félicitations','Congratulations','Felicitaciones','Felicitações'],'Encouragements':['enc','Encouragements','Encouragements','Ánimos','Incentivos'],'Tableau d’honneur':['th','Tableau d’honneur','Honour roll','Cuadro de honor','Quadro de honra']};
+function portrait83(e,px){try{return`<span class="h83-med" style="--px:${px}px">${portraitEleve(e)}</span>`;}catch(err){return'';}}
+function laurier83(px,col){const f=(s)=>`<g transform="scale(${s},1)"><path d="M0 46C-14 40-20 26-17 10" fill="none" stroke="${col}" stroke-width="2"/>${[0,1,2,3,4].map(i=>{const y=40-i*7.5,x=-6-i*2.6+(i>2?(i-2)*1.4:0);return`<ellipse cx="${x-5}" cy="${y}" rx="5.2" ry="2.3" transform="rotate(${-35-i*9} ${x-5} ${y})" fill="${col}"/><ellipse cx="${x+1.5}" cy="${y-4}" rx="4.6" ry="2" transform="rotate(${55-i*6} ${x+1.5} ${y-4})" fill="${col}" opacity=".85"/>`;}).join('')}</g>`;
+ return`<svg viewBox="-30 0 60 52" width="${px}" height="${Math.round(px*52/60)}" aria-hidden="true"><g transform="translate(-3 0)">${f(1)}</g><g transform="translate(3 0)">${f(-1)}</g></svg>`;}
+function mention83(m){const d=typeof dist==='function'?dist(m):'';const M=MENT83[d];return M?`<span class="h83-m ${M[0]}">${T83(M[1],M[2],M[3],M[4])}</span>`:'';}
+function renderHonneur83(p){
+ const t=p.t,v=e=>t===2?e.annuelle:e.trim[t];
+ const lvs=LEVELS.filter(l=>S.eleves.some(e=>e.level===l&&v(e)!=null));
+ const par=lvs.map(l=>({l,top:S.eleves.filter(e=>e.level===l&&v(e)!=null).sort((a,b)=>v(b)-v(a)).slice(0,3)})).filter(x=>x.top.length);
+ const notes=S.eleves.map(v).filter(x=>x!=null);
+ const nFel=notes.filter(x=>x>=16).length,nEnc=notes.filter(x=>x>=14&&x<16).length,nTh=notes.filter(x=>x>=12&&x<14).length;
+ const major=S.eleves.filter(e=>v(e)!=null).sort((a,b)=>v(b)-v(a))[0];
+ const per=t===2?T83('Fin d’année','End of year','Fin de curso','Fim do ano'):T83(['1er','2e','3e'][t]+' trimestre',['1st','2nd','3rd'][t]+' term',['1.er','2.º','3.er'][t]+' trimestre',['1.º','2.º','3.º'][t]+' trimestre');
+ let logo='';try{logo=logoSvg77(logoEcole77(),{px:62,nom:S.nom,sansDevise:true});}catch(e){}
+ const an=S.annee?`${S.annee}–${S.annee+1}`:'';
+ const place=(e,i)=>e?`<div class="h83-pl r${i+1}"><div class="h83-ph">${portrait83(e,i?62:78)}<span class="h83-rk">${i+1}</span></div><b class="h83-nm" title="${esc(e.nom)}">${esc(e.nom)}</b><span class="h83-dv">${esc(e.div||'')}</span><span class="h83-nt">${f2(v(e))}</span>${mention83(v(e))}<i class="h83-socle">${i+1}</i></div>`:`<div class="h83-pl r${i+1} vide"></div>`;
+ const carte=x=>{const [a,b,c]=x.top;return`<article class="h83-c"><div class="h83-hd"><b>${esc(x.l)}</b><span>${x.top.length} ${T83(x.top.length>1?'lauréats':'lauréat',x.top.length>1?'laureates':'laureate',x.top.length>1?'premiados':'premiado',x.top.length>1?'premiados':'premiado')}</span></div><div class="h83-pod">${place(b,1)}${place(a,0)}${place(c,2)}</div></article>`;};
+ const stat=(n,l,cl)=>`<div class="h83-s ${cl}"><b>${n}</b><span>${l}</span></div>`;
+ const corps=`<div class="h83">
+ <section class="h83-plaque">
+  <div class="h83-or"></div>
+  <div class="h83-tete">${logo?`<div class="h83-logo">${logo}</div>`:''}<div class="h83-ti"><span>${esc(S.nom||'')}${an?` · ${an}`:''}</span><h3>${T83('Tableau d’honneur','Honour roll','Cuadro de honor','Quadro de honra')}</h3><em>${per}</em></div>${laurier83(70,'#e0b04a')}</div>
+  ${major?`<div class="h83-major"><div class="h83-mph">${laurier83(150,'rgba(224,176,74,.75)')}${portrait83(major,96)}</div><div class="h83-mtx"><span>${T83('Major de l’établissement','Top student of the school','Mejor alumno del centro','Melhor aluno da escola')}</span><b>${esc(major.nom)}</b><small>${esc(major.div||'')} · ${esc(major.level||'')}</small><div class="h83-mnote"><strong>${f2(v(major))}</strong><em>/ 20</em>${mention83(v(major))}</div></div></div>`:''}
+  <div class="h83-ss">${stat(nFel,T83('félicitations','congratulations','felicitaciones','felicitações')+' · ≥ 16','fel')}${stat(nEnc,T83('encouragements','encouragements','ánimos','incentivos')+' · ≥ 14','enc')}${stat(nTh,T83('tableau d’honneur','honour roll','cuadro de honor','quadro de honra')+' · ≥ 12','th')}${stat(par.reduce((a,x)=>a+x.top.length,0),T83('lauréats sur le podium','laureates on the podium','premiados en el podio','premiados no pódio'),'pod')}</div>
+ </section>
+ <div class="h83-bar"><h4>${T83('Les trois meilleurs de chaque niveau','The top three of each level','Los tres mejores de cada nivel','Os três melhores de cada nível')}</h4><button class="btn primary" data-act="c3d" data-k="honneur" data-t="${t}">${T83('Assister à la cérémonie en 3D','Attend the 3D ceremony','Asistir a la ceremonia en 3D','Assistir à cerimónia em 3D')}</button></div>
+ <div class="h83-g">${par.map(carte).join('')}</div>
+ ${p.done?`<p class="h83-done">${esc(p.done)}</p>`:`<p class="small muted">${T83('Le tableau d’honneur est affiché au portail. Voulez-vous aller plus loin ?','The honour roll is posted at the gate. Do you want to go further?','El cuadro de honor está expuesto en la entrada. ¿Quiere ir más lejos?','O quadro de honra está afixado no portão. Quer ir mais longe?')}</p>`}
+ </div>`;
+ return form(`Tableau d’honneur · ${t===2?'fin d’année':(t+1)+(t?'e':'er')+' trimestre'}`,'Les meilleurs élèves de chaque niveau',corps,
+ p.done?'<button class="btn primary" data-act="close-pending">Fermer</button>':'<button class="btn" data-act="hon" data-k="rien">Simple affichage</button><button class="btn" data-act="hon" data-k="fete">Féliciter les lauréats au rassemblement</button><button class="btn primary" data-act="hon" data-k="prix">Remettre des dictionnaires · 100 000</button>').replace('<div class="form">','<div class="form h83-form">');
+}
+{const _rh83=renderHonneur;renderHonneur=function(p){try{css83();return renderHonneur83(p);}catch(e){console.warn('V83 honneur',e);return _rh83.apply(this,arguments);}};}
+try{for(const [f,en,es,pt] of[
+ ['Tableau d’honneur · 1er trimestre','Honour roll · 1st term','Cuadro de honor · 1.er trimestre','Quadro de honra · 1.º trimestre'],['Tableau d’honneur · 2e trimestre','Honour roll · 2nd term','Cuadro de honor · 2.º trimestre','Quadro de honra · 2.º trimestre'],['Tableau d’honneur · fin d’année','Honour roll · end of year','Cuadro de honor · fin de curso','Quadro de honra · fim do ano'],
+ ['Les meilleurs élèves de chaque niveau','The best students of each level','Los mejores alumnos de cada nivel','Os melhores alunos de cada nível'],['Simple affichage','Just post it','Solo exponerlo','Apenas afixar'],['Féliciter les lauréats au rassemblement','Congratulate the laureates at assembly','Felicitar a los premiados en la formación','Felicitar os premiados na formatura'],['Remettre des dictionnaires · 100 000','Award dictionaries · 100,000','Entregar diccionarios · 100 000','Entregar dicionários · 100 000'],['Fermer','Close','Cerrar','Fechar']]){
+ if(typeof I18N!=='undefined'){if(I18N.en&&!I18N.en.has(f))I18N.en.set(f,en);if(I18N.es&&!I18N.es.has(f))I18N.es.set(f,es);if(I18N.pt&&!I18N.pt.has(f))I18N.pt.set(f,pt);}}}catch(e){}
+const CSS83=`
+.form.h83-form{max-width:min(1120px,96vw)!important;width:min(1120px,96vw)}
+.h83{display:flex;flex-direction:column;gap:16px}
+.h83-plaque{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px 16px;color:#f8f1df;background:radial-gradient(120% 140% at 50% -10%,#3a2c12 0%,#1c1a1e 46%,#121522 100%);border:1px solid #6b5420;box-shadow:inset 0 0 0 4px rgba(224,176,74,.08),inset 0 0 0 5px rgba(224,176,74,.35)}
+.h83-or{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 0%,rgba(250,214,120,.22),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px)}
+.h83-tete{position:relative;display:flex;align-items:center;gap:14px}
+.h83-logo{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:0 0 0 2px rgba(224,176,74,.5)}
+.h83-ti{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.h83-ti span{font:600 .7rem/1.2 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#d9c08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h83-ti h3{margin:0;font:700 clamp(1.5rem,3.2vw,2.2rem)/1.05 var(--f-display);background:linear-gradient(180deg,#fff3c9,#e0b04a 60%,#b58428);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h83-ti em{font:italic 500 .92rem var(--f-display);color:#e9dcbc}
+.h83-major{position:relative;display:flex;align-items:center;gap:18px;margin:16px 0 14px;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(224,176,74,.16),rgba(224,176,74,.04));border:1px solid rgba(224,176,74,.35)}
+.h83-mph{position:relative;flex:none;width:150px;height:130px;display:grid;place-items:center}
+.h83-mph>svg{position:absolute;left:0;top:0}
+.h83-mph .h83-med{position:relative;margin-top:-6px;box-shadow:0 0 0 3px #e0b04a,0 0 0 6px rgba(224,176,74,.25),0 10px 24px rgba(0,0,0,.5)}
+.h83-med{display:block;width:var(--px);height:var(--px);border-radius:50%;overflow:hidden;background:#2a2415;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.15),0 6px 14px -6px rgba(0,0,0,.5)}
+.h83-med .v40-img.v40-port{width:100%!important;height:118%!important;border-radius:0!important;box-shadow:none!important;object-fit:cover;object-position:50% 18%}
+.h83-mtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.h83-mtx>span{font:700 .68rem/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#e0b04a}
+.h83-mtx>b{font:700 1.4rem/1.15 var(--f-display);color:#fff8e6}
+.h83-mtx>small{color:#cfc3a6;font-size:.82rem}
+.h83-mnote{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:4px}
+.h83-mnote strong{font:700 1.7rem/1 var(--f-mono);color:#ffd877}.h83-mnote em{font-style:normal;color:#cfc3a6;font-size:.85rem}
+.h83-ss{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.h83-s{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.h83-s b{font:700 1.35rem/1 var(--f-mono);color:#fff8e6}.h83-s span{font-size:.72rem;color:#cfc3a6}
+.h83-s.fel b{color:#ffd877}.h83-s.enc b{color:#9be3b0}.h83-s.th b{color:#a9c8ff}
+.h83-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.h83-bar h4{margin:0;font:700 1.12rem var(--f-display);color:var(--ink)}
+.h83-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.h83-c{border:1px solid var(--line);border-radius:16px;background:var(--sheet);overflow:hidden;display:flex;flex-direction:column}
+.h83-c .h83-hd{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:linear-gradient(90deg,color-mix(in srgb,#e0b04a 16%,var(--soft)),var(--soft));border-bottom:1px solid var(--line)}
+.h83-c .h83-hd b{font:700 1rem var(--f-display);color:var(--ink)}.h83-c .h83-hd span{font-size:.72rem;color:var(--muted)}
+.h83-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:6px;padding:12px 10px 0}
+.h83-pl{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+.h83-ph{position:relative;line-height:0}
+.h83-ph{margin-bottom:6px}.r1 .h83-med{box-shadow:0 0 0 3px #e0b04a,0 0 0 5px rgba(224,176,74,.3),0 8px 18px -6px rgba(0,0,0,.5)}.r2 .h83-med{box-shadow:0 0 0 3px #b8c2cf,0 6px 14px -6px rgba(0,0,0,.5)}.r3 .h83-med{box-shadow:0 0 0 3px #c2773a,0 6px 14px -6px rgba(0,0,0,.5)}
+.h83-rk{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .74rem/1 var(--f-mono);box-shadow:0 2px 6px rgba(0,0,0,.25);border:1.5px solid}
+.r1 .h83-rk{background:linear-gradient(135deg,#fde68a,#e0a526);color:#4a2c00;border-color:#b7791f}
+.r2 .h83-rk{background:linear-gradient(135deg,#f8fafc,#b8c2cf);color:#334155;border-color:#94a3b8}
+.r3 .h83-rk{background:linear-gradient(135deg,#fed7aa,#c2773a);color:#4a2106;border-color:#9a5a26}
+.h83-nm{font-size:.8rem;line-height:1.2;color:var(--ink);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.h83-dv{font-size:.68rem;color:var(--muted)}
+.h83-nt{font:700 .95rem/1.2 var(--f-mono);color:var(--ink)}.r1 .h83-nt{font-size:1.08rem;color:color-mix(in srgb,#b7791f 75%,var(--ink))}
+.h83-m{display:inline-block;margin-top:2px;padding:2px 7px;border-radius:999px;font:600 .62rem/1.3 var(--f-body);border:1px solid}
+.h83-m.fel{color:#8a5a00;background:#fff3c4;border-color:#e0b04a}.h83-m.enc{color:#14532d;background:#dcfce7;border-color:#86efac}.h83-m.th{color:#1e3a8a;background:#dbeafe;border-color:#93c5fd}
+.h83-socle{display:grid;place-items:center;width:100%;margin-top:6px;border-radius:8px 8px 0 0;font:800 1rem/1 var(--f-display);font-style:normal;color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.r1 .h83-socle{height:46px;background:linear-gradient(180deg,#f2c75c,#c58f22)}.r2 .h83-socle{height:32px;background:linear-gradient(180deg,#cfd6df,#97a3b3)}.r3 .h83-socle{height:22px;background:linear-gradient(180deg,#e3a26b,#a8642e)}
+.h83-pl.vide{visibility:hidden}
+.h83-done{margin:0;padding:10px 14px;border-radius:12px;font-weight:600;color:#166534;background:color-mix(in srgb,#16a34a 12%,var(--sheet));border:1px solid color-mix(in srgb,#16a34a 40%,var(--line))}
+@media (max-width:700px){
+ .h83-plaque{padding:14px}.h83-tete>svg{display:none}.h83-logo{width:50px;height:50px}.h83-logo svg{width:46px;height:46px}
+ .h83-major{gap:10px;padding:10px}.h83-mph{width:96px;height:96px}.h83-mph>svg{display:none}.h83-mph .h83-med{--px:76px!important;margin:0}.h83-mtx>b{font-size:1.12rem}.h83-mnote strong{font-size:1.4rem}
+ .h83-ss{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .h83-g{grid-template-columns:1fr}
+ .h83-bar .btn{width:100%}
+}
+`;
+function css83(){if(typeof document==='undefined'||!document.head||document.getElementById('css83'))return;const s=document.createElement('style');s.id='css83';s.textContent=CSS83;document.head.appendChild(s);}
 
 /* ================= Actions ================= */
 const A={
