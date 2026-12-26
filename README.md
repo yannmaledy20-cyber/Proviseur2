@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 81 : récréation, arrivée et sortie dans la visite 3D
+
+- **Récréation (10 h 15 – 10 h 30) et pause de midi (13 h 15 – 13 h 40)** : les salles se vident et la cour se remplit. Des élèves se promènent, d’autres discutent en petits groupes, et une partie de football se joue. Uniquement pendant ces pauses : le reste du temps, les élèves sont en cours selon l’emploi du temps.
+- **Arrivée (avant 7 h 30)** : un flux continu d’élèves arrive par la rue, franchit le portail et rejoint la cour.
+- **Sortie (de 15 h 30 à 17 h 30)** : les élèves quittent la cour, passent le portail et repartent dans la rue.
+- Les trajets entre le portail et la cour sont calculés autour des bâtiments (aucun élève ne traverse un mur).
+- La visite suit l’heure réelle ; dans l’onglet Emploi du temps, on peut aussi choisir « Arrivée », « Récréation », « Pause » ou « Sortie » pour visiter à ce moment-là. Le badge en haut de la visite indique le moment.
+- La foule s’adapte au réglage de qualité 3D. Les semaines d’évaluation ne changent pas (compositions).
+
 ## Nouveautés de la version 80 : emploi du temps
 
 - **Nouvel onglet « Emploi du temps »** (sous « Classes ») : une grille de 5 jours × 8 heures de 55 minutes (7 h 30 – 15 h 30, récréation à 10 h 15, pause à 13 h 15) pour chaque classe.
@@ -516,7 +525,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 62 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 63 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

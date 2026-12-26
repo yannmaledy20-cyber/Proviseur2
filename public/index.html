@@ -3843,7 +3843,7 @@ function initVisite(ov){
   const R0=R0de(r),y0=r.f*HF;V3.ventilos.push({x:R0.cx,z:R0.cz,y:y0+HF-.15});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(['Leçon : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,y0+1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
   if(typeof ecrit51==='function'){const [qx,qz]=pt(R0,0,-R0.L/2-.108);ecrit51(scene,[`Salle ${i+1}`,d.nom],qx,y0+2.96,qz,rotF(R0.f)+Math.PI,2.3);}else{const [px,pz]=pt(R0,0,-R0.L/2-.45);panneau([`Salle ${i+1}`,d.nom],px,y0+3.95,pz,3.4,.85);}
-  const L=(typeof epsNow80==='function'&&epsNow80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(y0||0)+(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
+  const L=(typeof horsClasse80==='function'&&horsClasse80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(y0||0)+(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;
    assis66.push({x,z,y0,f:r.f,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=EXC70()?null:pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
@@ -3862,7 +3862,7 @@ function initVisite(ov){
  const coul=['#cbd5e1','#bfdbfe','#fde68a','#bbf7d0','#fecaca','#e9d5ff'];
  divs.forEach((d,i)=>{const an=i>=frD.length;if(LIB&&!an){meublerLibre(LIB[i],d,i);return;}const [x0,z0,w,dd,pc]=an?SLX[i-frD.length]:slots[i];const R0=salle(x0,z0,w,dd,pc,an?`Classroom ${i-frD.length+1}`:`Salle ${i+1}`,coul[i%coul.length],d.nom);V3.ventilos.push({x:R0.cx,z:R0.cz,y:3.2});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(anglo(d.level)?['Lesson 4: Quadratic equations','Comprehension passage','Photosynthesis','Newton’s laws of motion','Essay writing','Revision: Sequence '+(S.seqFaites+1)]:['Leçon 4 : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
-  const L=(typeof epsNow80==='function'&&epsNow80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
+  const L=(typeof horsClasse80==='function'&&horsClasse80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;assis66.push({x,z,y0:0,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
   const fr=EXC70()?null:pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
   if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
@@ -3890,7 +3890,7 @@ function initVisite(ov){
  const promeneurs=[];
  const hors=S.eleves.filter(e=>!divs.some(d=>d.nom===e.div)||rng(e.id)()<.06).sort(()=>R()-.5).slice(0,26);
  const libres=hors.length?hors:S.eleves.slice(0,20);
- libres.slice(0,26).forEach(e=>{const x=-30+R()*60,z=-18+R()*36;const g=perso3(x,z,eleveOpts(e));const a=R()*Math.PI*2;g.userData.dir=[Math.sin(a),Math.cos(a)];g.userData.t=2+R()*4;promeneurs.push(g);});
+ libres.slice(0,26).forEach(e=>{const x=-30+R()*60,z=-18+R()*36;const g=perso3(x,z,eleveOpts(e));const a=R()*Math.PI*2;g.userData.dir=[Math.sin(a),Math.cos(a)];g.userData.t=2+R()*4;promeneurs.push(g);});try{if(typeof foule81==='function')foule81({T,scene,perso3,eleveOpts,promeneurs,persons,V3,zones,bl:(x,z)=>{try{return bloque(x,z,0);}catch(e){return false;}}});}catch(e){console.warn('V81 foule',e);}
  /* --- V27 : élèves indisciplinés, football, sanctions, sortie en ville --- */
  V3.perso52=perso3;V3.adulte52=adulteOpts;V3.parId={};for(const g of persons){const u=g.userData;if(u.type==='eleve'&&u.id!=null&&!V3.parId[u.id])V3.parId[u.id]=g;}
  const texBang=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#dc2626';x.beginPath();x.arc(32,32,28,0,7);x.fill();x.fillStyle='#ffffff';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('!',32,35);return new T.CanvasTexture(c);})();
@@ -3918,7 +3918,7 @@ function initVisite(ov){
   }}
  /* Partie de football */
  {const tx=S.bat.terrain?18:-15,tz=S.bat.terrain?2:-3,W2=S.bat.terrain?11:7,D2=S.bat.terrain?6:4;const J=[];
-  const EPS80=typeof epsEleves80==='function'?epsEleves80(dispo,di):null;if(EPS80)di=EPS80.di;for(let i=0;i<(EPS80?EPS80.L.length:8);i++){const e=EPS80?EPS80.L[i]:prochain();if(!e)break;J.push(perso3(tx+(R()-.5)*W2*1.6,tz+(R()-.5)*D2*1.6,eleveOpts(e,{chemise:i%2?'#f8fafc':tn.acc,type:'aucun',cravate:false,sous:`${e.div||e.level} · ${EPS80?'EPS':'football'}`})));}if(EPS80&&EPS80.prof){try{const p=EPS80.prof;perso3(tx-W2-1.2,tz+.5,{...adulteOpts(p.nom,MATIERES.EPS,p.id),rot:Math.PI/2,id:p.id,type3:'prof'});}catch(e){console.warn('V80 EPS',e);}}
+  const EPS80=typeof epsEleves80==='function'?epsEleves80(dispo,di):null;if(EPS80)di=EPS80.di;for(let i=0;i<(EPS80?EPS80.L.length:(typeof pasFoot81==='function'&&pasFoot81()?0:8));i++){const e=EPS80?EPS80.L[i]:prochain();if(!e)break;J.push(perso3(tx+(R()-.5)*W2*1.6,tz+(R()-.5)*D2*1.6,eleveOpts(e,{chemise:i%2?'#f8fafc':tn.acc,type:'aucun',cravate:false,sous:`${e.div||e.level} · ${EPS80?'EPS':'football'}`})));}if(EPS80&&EPS80.prof){try{const p=EPS80.prof;perso3(tx-W2-1.2,tz+.5,{...adulteOpts(p.nom,MATIERES.EPS,p.id),rot:Math.PI/2,id:p.id,type3:'prof'});}catch(e){console.warn('V80 EPS',e);}}
   if(J.length){const ballon=new T.Mesh(new T.SphereGeometry(.14,12,8),M('#f8fafc'));ballon.userData.dyn=true;ballon.position.set(tx,.14,tz);scene.add(ballon);let cible=J[0],tp=0;
    V3.anims.push((tt,dt)=>{tp+=dt;if(tp>1.8){tp=0;cible=J[Math.floor(R()*J.length)];}
     ballon.position.x+=(cible.position.x-ballon.position.x)*Math.min(1,dt*2.2);ballon.position.z+=(cible.position.z-ballon.position.z)*Math.min(1,dt*2.2);ballon.position.y=.14+Math.abs(Math.sin(tt*4))*.15;
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 80';
+const VERSION_JEU='Version 81';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -14721,6 +14721,7 @@ const H80=[[450,'7 h 30','8 h 25'],[505,'8 h 25','9 h 20'],[560,'9 h 20','10 h 1
 const COUL80={LL:'#a16207',FR:'#2563eb',ANG:'#dc2626',MATH:'#7c3aed',PCT:'#0891b2',SVT:'#16a34a',HG:'#b45309',ECM:'#64748b',LV2:'#db2777',LIT:'#9333ea',PHILO:'#4f46e5',INFO:'#0d9488',EPS:'#ea580c'};
 const COURT80={FR:'Français',ANG:'Anglais',MATH:'Maths',PCT:'Physique-Chimie',SVT:'SVT',HG:'Histoire-Géo',ECM:'Éduc. civique',LV2:'Langue vivante 2',LIT:'Littérature',PHILO:'Philosophie',INFO:'Informatique',EPS:'EPS'};
 const EDT80={now:null};
+const MOM81={arrivee:{l:'Arrivée des élèves',h:'avant 7 h 30',p:0},recre:{l:'Récréation',h:'10 h 15 – 10 h 30',p:2},pause:{l:'Pause de midi',h:'13 h 15 – 13 h 40',p:5},sortie:{l:'Sortie des classes',h:'15 h 30 – 17 h 30',p:7}};
 const nomMat80=k=>COURT80[k]||(typeof MATIERES!=='undefined'&&MATIERES[k])||(k==='LL'?'Langues locales':k);
 const heures80=(k,c)=>k==='EPS'?2:Math.max(1,Math.min(6,Math.round(+c||1)+1));
 function conseil80(d){const co=coefsOf(d.key),o={};let t=0;for(const k in co){o[k]=heures80(k,co[k]);t+=o[k];}
@@ -14750,16 +14751,23 @@ function edtDe80(d){if(!S.edt80||typeof S.edt80!=='object'||Array.isArray(S.edt8
 function edtTous80(){if(!S||!Array.isArray(S.divisions))return;for(const d of S.divisions)edtDe80(d);}
 function conflits80(d){const g=edtDe80(d),af=S.affect[d.nom]||{},B=occupe80(d.nom),C={};for(let i=0;i<NC80;i++){const m=g[i];if(!m)continue;const p=af[m];if(p!=null&&B[p]&&B[p][i])C[i]=B[p][i];}return C;}
 /* ---------- créneau montré pendant la visite ---------- */
-function creneauReel80(){const t=new Date();let j=t.getDay()-1;const m=t.getHours()*60+t.getMinutes();
- if(j<0||j>4)return{j:0,p:0,reel:true};let p=H80.findIndex(h=>m<h[0]+55);if(p<0){p=0;j=(j+1)%5;}return{j,p,reel:true};}
-function creneau80(){const v=UI.edtVis;if(v&&v.j>=0&&v.j<5&&v.p>=0&&v.p<NP80)return{j:v.j,p:v.p,reel:false};return creneauReel80();}
-const libCren80=c=>`${J80[c.j]} · ${H80[c.p][1]} – ${H80[c.p][2]}`;
+function creneauReel80(){const t=new Date();const j=t.getDay()-1;const m=t.getHours()*60+t.getMinutes();
+ if(j<0||j>4)return{j:0,p:0,m:'cours',reel:true};
+ if(m<450)return{j,p:0,m:'arrivee',reel:true};
+ if(m>=615&&m<630)return{j,p:2,m:'recre',reel:true};
+ if(m>=795&&m<820)return{j,p:5,m:'pause',reel:true};
+ if(m>=930&&m<1050)return{j,p:7,m:'sortie',reel:true};
+ if(m>=1050)return{j:(j+1)%5,p:0,m:'cours',reel:true};
+ const p=H80.findIndex(h=>m<h[0]+55);return{j,p:Math.max(0,p),m:'cours',reel:true};}
+function creneau80(){const v=UI.edtVis;if(v&&v.j>=0&&v.j<5){if(v.m&&MOM81[v.m])return{j:v.j,p:MOM81[v.m].p,m:v.m,reel:false};if(v.p>=0&&v.p<NP80)return{j:v.j,p:v.p,m:'cours',reel:false};}return creneauReel80();}
+const libCren80=c=>c&&c.m&&MOM81[c.m]?`${J80[c.j]} · ${MOM81[c.m].l.toLowerCase()} (${MOM81[c.m].h})`:`${J80[c.j]} · ${H80[c.p][1]} – ${H80[c.p][2]}`;
 function evalSem80(){try{return typeof semaineEval43==='function'&&!!semaineEval43();}catch(e){return false;}}
 function coursActif80(){return !!(S&&S.semaine>=1&&S.semaine<=36&&!evalSem80());}
-function matNow80(d){const k0=Object.keys(coefsOf(d.key))[0];try{if(!coursActif80())return k0;const c=EDT80.now||creneau80();return edtDe80(d)[c.j*NP80+c.p]||null;}catch(e){return k0;}}
+function matNow80(d){const k0=Object.keys(coefsOf(d.key))[0];try{if(!coursActif80())return k0;const c=EDT80.now||creneau80();if(c.m&&c.m!=='cours')return null;return edtDe80(d)[c.j*NP80+c.p]||null;}catch(e){return k0;}}
 function matSalle80(d){const m=matNow80(d);return m==='EPS'&&coursActif80()?null:m;}
 function epsNow80(d){try{return coursActif80()&&matNow80(d)==='EPS';}catch(e){return false;}}
-function coursZone80(d){try{if(!coursActif80())return'';const m=matNow80(d);if(!m)return' · heure libre';if(m==='EPS')return' · en EPS sur le terrain';const p=profDe80(d,m);return` · ${nomMat80(m)}${p?' ('+nomCourt80(p)+')':''}`;}catch(e){return'';}}
+function horsClasse80(d){try{if(!coursActif80())return false;const c=EDT80.now||creneau80();return!!(c.m&&c.m!=='cours')||matNow80(d)==='EPS';}catch(e){return false;}}
+function coursZone80(d){try{if(!coursActif80())return'';{const c=EDT80.now||creneau80();if(c.m&&MOM81[c.m])return` · salle vide (${MOM81[c.m].l.toLowerCase()})`;}const m=matNow80(d);if(!m)return' · heure libre';if(m==='EPS')return' · en EPS sur le terrain';const p=profDe80(d,m);return` · ${nomMat80(m)}${p?' ('+nomCourt80(p)+')':''}`;}catch(e){return'';}}
 function coursSous80(nom){try{const d=S.divisions.find(x=>x.nom===nom);return d?coursZone80(d):'';}catch(e){return'';}}
 /* élèves en EPS : ils quittent la salle pour le terrain de sport */
 function epsEleves80(dispo,di){try{if(!coursActif80())return null;const D=S.divisions.filter(epsNow80);if(!D.length)return null;
@@ -14782,17 +14790,18 @@ function grille80(cell){let h=`<div class="e80-wrap"><table class="e80-g"><thead
   if(q===2)h+=`<tr class="e80-pause"><td></td><td colspan="5">Récréation · 10 h 15 – 10 h 30</td></tr>`;
   if(q===5)h+=`<tr class="e80-pause"><td></td><td colspan="5">Pause · 13 h 15 – 13 h 40</td></tr>`;}
  return h+'</tbody></table></div>';}
+const mom81=(m,l)=>`<button class="e80-pill mom ${UI.edtVis&&UI.edtVis.m===m?'on':''}" data-act="edt-vm" data-m="${m}">${l}</button>`;
 function visite80(){const v=UI.edtVis,c=creneau80();
- return`<div class="card e80-vis"><div class="row between" style="flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Visite 3D du lycée</h3><p class="small muted" style="margin:4px 0 0">Pendant la visite, chaque salle montre le cours prévu à ce moment, avec son professeur ; une classe en EPS est sur le terrain de sport.${evalSem80()?' <b>Cette semaine est une semaine d’évaluation : la visite montre les compositions, pas l’emploi du temps.</b>':''}</p></div>
+ return`<div class="card e80-vis"><div class="row between" style="flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Visite 3D du lycée</h3><p class="small muted" style="margin:4px 0 0">Pendant la visite, chaque salle montre le cours prévu à ce moment, avec son professeur ; une classe en EPS est sur le terrain de sport. Pendant la récréation et la pause de midi, les salles se vident et les élèves sont dans la cour ; le matin ils arrivent par le portail, à 15 h 30 ils sortent du lycée.${evalSem80()?' <b>Cette semaine est une semaine d’évaluation : la visite montre les compositions, pas l’emploi du temps.</b>':''}</p></div>
  <button class="btn primary" data-act="edt-visite">Visiter : ${esc(libCren80(c))}</button></div>
  <div class="e80-vrow"><button class="e80-pill ${!v?'on':''}" data-act="edt-vreel">Heure réelle</button>${J80.map((j,k)=>`<button class="e80-pill ${v&&v.j===k?'on':''}" data-act="edt-vj" data-j="${k}">${j}</button>`).join('')}</div>
- <div class="e80-vrow">${H80.map((h,k)=>`<button class="e80-pill ${v&&v.p===k?'on':''}" data-act="edt-vp" data-p="${k}">${h[1]}</button>`).join('')}</div></div>`;}
+ <div class="e80-vrow">${mom81('arrivee','Arrivée · 7 h 00')}${H80.map((h,k)=>`<button class="e80-pill ${v&&!v.m&&v.p===k?'on':''}" data-act="edt-vp" data-p="${k}">${h[1]}</button>${k===2?mom81('recre','Récréation · 10 h 15'):k===5?mom81('pause','Pause · 13 h 15'):''}`).join('')}${mom81('sortie','Sortie · 15 h 30')}</div></div>`;}
 function tEdt80(){
  if(!S.divisions||!S.divisions.length)return`<div class="card"><h3>Emploi du temps</h3><p class="muted">Les classes sont formées à la rentrée : l’emploi du temps pourra être établi ensuite.</p></div>`;
  edtTous80();const vue=UI.edtVue==='prof'?'prof':'classe';
  const tete=`<div class="row between" style="flex-wrap:wrap;gap:10px"><div><span class="eyebrow">Organisation pédagogique</span><h2 style="margin:2px 0 0">Emploi du temps</h2></div>
  <div class="e80-seg" role="group" aria-label="Affichage"><button class="${vue==='classe'?'on':''}" data-act="edt-vue" data-v="classe">Par classe</button><button class="${vue==='prof'?'on':''}" data-act="edt-vue" data-v="prof">Par enseignant</button></div></div>`;
- const c=creneau80(),iv=coursActif80()?c.j*NP80+c.p:-1;
+ const c=creneau80(),iv=coursActif80()&&c.m==='cours'?c.j*NP80+c.p:-1;
  if(vue==='prof'){
   const P=S.profs.filter(p=>S.divisions.some(d=>Object.values(S.affect[d.nom]||{}).includes(p.id)));
   if(!P.length)return`<div class="stack e80">${tete}<div class="card"><p class="muted">Aucun enseignant n’est encore affecté à une classe.</p></div></div>`;
@@ -14833,7 +14842,8 @@ const ACTIONS_V80={
  'edt-vider':()=>{const D=S.divisions.find(x=>x.nom===UI.edtDiv);if(!D)return;edtDe80(D);S.edt80[D.nom]=Array(NC80).fill(null);save();render();},
  'edt-vue':d=>{UI.edtVue=d.v==='prof'?'prof':'classe';render();},
  'edt-prof':d=>{UI.edtProf=+d.id;render();},
- 'edt-vj':d=>{const j=+d.j;if(!(j>=0&&j<5))return;UI.edtVis={j,p:UI.edtVis?UI.edtVis.p:creneauReel80().p};render();},
+ 'edt-vj':d=>{const j=+d.j;if(!(j>=0&&j<5))return;const o=UI.edtVis;UI.edtVis=o&&o.m?{j,m:o.m}:{j,p:o?o.p:creneauReel80().p};render();},
+ 'edt-vm':d=>{if(!MOM81[d.m])return;UI.edtVis={j:UI.edtVis?UI.edtVis.j:creneauReel80().j,m:d.m};render();},
  'edt-vp':d=>{const p=+d.p;if(!(p>=0&&p<NP80))return;UI.edtVis={j:UI.edtVis?UI.edtVis.j:creneauReel80().j,p};render();},
  'edt-vreel':()=>{UI.edtVis=null;render();},
  'edt-visite':()=>{try{ouvrirVisite();}catch(e){console.warn('V80 visite',e);}}
@@ -14847,6 +14857,7 @@ try{for(const [f,en,es,pt] of[
  ['Enseignant','Teacher','Profesor','Professor'],['Heures de cours par semaine','Teaching hours per week','Horas de clase por semana','Horas de aula por semana'],['Chevauchements','Overlaps','Solapamientos','Sobreposições'],
  ['Récréation · 10 h 15 – 10 h 30','Break · 10:15 – 10:30','Recreo · 10:15 – 10:30','Recreio · 10h15 – 10h30'],['Pause · 13 h 15 – 13 h 40','Lunch break · 13:15 – 13:40','Pausa · 13:15 – 13:40','Pausa · 13h15 – 13h40'],
  ['Choisissez une matière, puis cliquez sur les cases de la grille. Cliquer sur une case de la même matière la libère.','Pick a subject, then click the grid cells. Clicking a cell of the same subject frees it.','Elige una asignatura y haz clic en las casillas. Al pulsar una casilla de la misma asignatura se libera.','Escolha uma disciplina e clique nas casas da grade. Clicar numa casa da mesma disciplina libera-a.'],
+ ['Arrivée · 7 h 00','Arrival · 7:00','Llegada · 7:00','Chegada · 7h00'],['Récréation · 10 h 15','Break · 10:15','Recreo · 10:15','Recreio · 10h15'],['Pause · 13 h 15','Lunch · 13:15','Pausa · 13:15','Pausa · 13h15'],['Sortie · 15 h 30','Home time · 15:30','Salida · 15:30','Saída · 15h30'],
  ['Semaine d’évaluation : compositions','Assessment week: exams in progress','Semana de evaluación: exámenes','Semana de avaliação: provas'],['Pas de cours cette semaine','No lessons this week','Sin clases esta semana','Sem aulas esta semana']]){
  if(typeof I18N!=='undefined'){if(I18N.en&&!I18N.en.has(f))I18N.en.set(f,en);if(I18N.es&&!I18N.es.has(f))I18N.es.set(f,es);if(I18N.pt&&!I18N.pt.has(f))I18N.pt.set(f,pt);}}}catch(e){}
 const CSS80=`
@@ -14893,12 +14904,91 @@ button.e80-c:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,4
 .e80-c.vis::before{content:"3D";position:absolute;top:3px;left:5px;font:700 .56rem/1 var(--f-body);color:var(--accent);letter-spacing:.05em}
 .e80-pause td[colspan]{text-align:center;font-size:.7rem;color:var(--muted);padding:3px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--soft) 0 8px,transparent 8px 16px)}
 .e80-vis{display:flex;flex-direction:column;gap:10px}
+.e80-pill.mom{border-style:dashed}.e80-pill.mom.on{border-style:solid}
 .v3-edt80{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.5);color:#fde68a;font:600 .78rem/1.1 var(--f-body);white-space:nowrap}
 .v3-edt80::before{content:"";width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #facc15}
 @media (max-width:640px){.v3-edt80{font-size:.68rem;padding:4px 8px}.e80-pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.e80-chip{padding:6px 7px;gap:6px;width:auto!important;min-width:0}.e80-chip>i{width:8px;height:22px}.e80-chip span{min-width:0}.e80-chip span b{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e80-chip span small{font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e80-chip .h{margin-left:auto;font-size:.64rem;padding:3px 4px}.e80-kpi{grid-template-columns:1fr 1fr}.e80-kpi div{padding:9px 10px}.e80-kpi b{font-size:.96rem}}
 `;
 function css80(){if(typeof document==='undefined'||!document.head||document.getElementById('css80'))return;const s=document.createElement('style');s.id='css80';s.textContent=CSS80;document.head.appendChild(s);}
 try{css80();}catch(e){}
+
+
+/* ================= V81 : récréation, arrivée et sortie des élèves dans la visite 3D ================= */
+/* Hors des heures de cours (semaines de cours seulement) : salles vides, élèves dans la cour pendant la récréation
+   et la pause de midi ; flux d'élèves par le portail le matin (arrivée) et à 15 h 30 (sortie). */
+function moment81(){try{if(!coursActif80())return'';const c=EDT80.now||creneau80();return c.m&&MOM81[c.m]?c.m:'';}catch(e){return'';}}
+function pasFoot81(){const m=moment81();return m==='arrivee'||m==='sortie';}
+function foule81(c){
+ const m=moment81();if(!m||!c||!c.V3||!c.perso3)return;
+ const {perso3,eleveOpts,promeneurs,V3}=c,rnd=Math.random;
+ const deja=new Set((c.persons||[]).map(g=>g.userData&&g.userData.id).filter(x=>x!=null));
+ const pool=S.eleves.filter(e=>!deja.has(e.id)).sort(()=>rnd()-.5);let k=0;const suiv=()=>pool[k++]||null;
+ let q='haute';try{q=qualite3D();}catch(e){}
+ const F=q==='legere'?.55:q==='ultra'?1.35:1;
+ const jambes=(g,tt,amp)=>{const J=g.userData.jambes||[];J.forEach((l,i)=>l.rotation.x=amp?Math.sin(tt*7.5+i*Math.PI)*amp:0);};
+ if(m==='recre'||m==='pause'){
+  /* élèves qui se promènent : ils rejoignent la boucle de marche existante (collisions comprises) */
+  const NW=Math.round(30*F),NG=Math.round(9*F);
+  for(let i=0;i<NW;i++){const e=suiv();if(!e)break;const g=perso3(-30+rnd()*60,-18+rnd()*36,eleveOpts(e));const a=rnd()*6.283;g.userData.dir=[Math.sin(a),Math.cos(a)];g.userData.t=1+rnd()*4;promeneurs.push(g);}
+  /* groupes qui discutent, en cercle */
+  const groupes=[];
+  for(let i=0;i<NG;i++){const n=3+Math.floor(rnd()*4),G={cx:-24+rnd()*48,cz:-15+rnd()*28,m:[]};
+   for(let j=0;j<n;j++){const e=suiv();if(!e)break;const a=j/n*6.283+rnd()*.4,r=.72+rnd()*.25;const g=perso3(G.cx+Math.sin(a)*r,G.cz+Math.cos(a)*r,{...eleveOpts(e),rot:a+Math.PI});G.m.push({g,a,r});}
+   if(G.m.length)groupes.push(G);}
+  let place=false,tp=0;
+  V3.anims.push((tt,dt)=>{
+   if(!place){place=true;
+    for(const G of groupes){let ok=false;for(let e=0;e<30&&!ok;e++){ok=G.m.every(o=>!c.bl(G.cx+Math.sin(o.a)*(o.r+.3),G.cz+Math.cos(o.a)*(o.r+.3)));if(!ok){G.cx=-24+rnd()*48;G.cz=-15+rnd()*28;}}
+     for(const o of G.m){if(!ok){o.g.visible=false;continue;}o.g.position.x=G.cx+Math.sin(o.a)*o.r;o.g.position.z=G.cz+Math.cos(o.a)*o.r;o.g.rotation.y=o.a+Math.PI;}}}
+   tp+=dt;if(tp>2.4){tp=0;for(const G of groupes){const p=Math.floor(rnd()*G.m.length);G.m.forEach((o,i)=>{o.g.userData.parle=i===p;});}}
+   for(const G of groupes)for(const o of G.m){const u=o.g.userData;if(u.faute||u.cible)continue;const b=u.base!=null?u.base:0;if(u.parle)o.g.position.y=b+Math.abs(Math.sin(tt*5+o.a))*.015;}
+  });
+  if(c.zones)c.zones.push({nom:m==='recre'?'Cour · récréation':'Cour · pause de midi',a:-33,b:33,c:-20,d:20});
+  return;}
+ /* arrivée (rue → portail → cour) ou sortie (cour → portail → rue) : chemins calculés autour des bâtiments */
+ const N=Math.round(40*F),flux=[];let routes=null;
+ for(let i=0;i<N;i++){const e=suiv();if(!e)break;const g=perso3(0,66,eleveOpts(e));g.visible=false;flux.push({g,pts:null,i:1,v:1});}
+ const PAS=.5,X0=-36,Z0=-22,NX=145,NZ=190,id=(ix,iz)=>iz*NX+ix,cx=x=>Math.round((x-X0)/PAS),cz=z=>Math.round((z-Z0)/PAS),wx=ix=>X0+ix*PAS,wz=iz=>Z0+iz*PAS;
+ const calcul=()=>{
+  const libre=new Uint8Array(NX*NZ);for(let iz=0;iz<NZ;iz++)for(let ix=0;ix<NX;ix++){const x=wx(ix),z=wz(iz);if(z>52.6)continue;let ok=!c.bl(x,z);if(ok)for(const [a,b] of[[.3,0],[-.3,0],[0,.3],[0,-.3]])if(c.bl(x+a,z+b)){ok=false;break;}libre[id(ix,iz)]=ok?1:0;}
+  /* départ : juste derrière le portail, côté cour */
+  let s=-1;for(let r=0;r<12&&s<0;r++)for(const x of[0,.5,-.5,1,-1,1.5,-1.5,2]){const k=id(cx(x),cz(51-r*.5));if(libre[k]){s=k;break;}}
+  if(s<0)return null;
+  const dist=new Int32Array(NX*NZ).fill(-1),file=new Int32Array(NX*NZ);let h=0,q=0;dist[s]=0;file[q++]=s;
+  while(h<q){const k=file[h++],ix=k%NX,iz=(k-ix)/NX;for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=ix+dx,nz=iz+dz;if(nx<0||nz<0||nx>=NX||nz>=NZ)continue;const n=id(nx,nz);if(!libre[n]||dist[n]>=0)continue;dist[n]=dist[k]+1;file[q++]=n;}}
+  /* cibles : points de la cour accessibles */
+  const cand=[];for(let iz=cz(-14);iz<=cz(9);iz+=2)for(let ix=cx(-22);ix<=cx(22);ix+=2){const k=id(ix,iz);if(dist[k]>0)cand.push(k);}
+  if(!cand.length)return null;
+  const vue=(a,b)=>{const L=Math.hypot(b.x-a.x,b.z-a.z),n=Math.ceil(L/.2);for(let i=1;i<n;i++){const t=i/n,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;if(c.bl(x,z)||c.bl(x+.25,z)||c.bl(x-.25,z)||c.bl(x,z+.25)||c.bl(x,z-.25))return false;}return true;};
+  const R=[];for(let r=0;r<14;r++){let k=cand[Math.floor(rnd()*cand.length)];const P=[];
+   while(k!==s){const ix=k%NX,iz=(k-ix)/NX;P.push({x:wx(ix),z:wz(iz)});let best=k;for(const [dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]]){const n=id(ix+dx,iz+dz);if(dist[n]>=0&&dist[n]<dist[best])best=n;}if(best===k)break;k=best;}
+   P.push({x:wx(s%NX),z:wz((s-s%NX)/NX)});
+   /* lissage : on saute les points intermédiaires visibles */
+   const L=[P[0]];let a=0;while(a<P.length-1){let b=P.length-1;while(b>a+1&&!vue(P[a],P[b]))b--;L.push(P[b]);a=b;}
+   R.push(L.reverse());}/* du portail vers la cour */
+  return R;};
+ const chemin=()=>{const s=rnd()<.5?-1:1,gx=s*(.45+rnd()*1.4),sx=s*(3+rnd()*15),sz=64+rnd()*6;
+  const dedans=routes[Math.floor(rnd()*routes.length)].map(p=>({x:p.x+(rnd()-.5)*.5,z:p.z+(rnd()-.5)*.5}));
+  const P=[{x:sx,z:sz},{x:gx*1.2,z:62.4},{x:gx,z:53.6},...dedans];return m==='arrivee'?P:P.reverse();};
+ const longueur=P=>{let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i].x-P[i-1].x,P[i].z-P[i-1].z);return L;};
+ const placer=(f,frac)=>{let d=longueur(f.pts)*frac;for(let i=1;i<f.pts.length;i++){const a=f.pts[i-1],b=f.pts[i],l=Math.hypot(b.x-a.x,b.z-a.z);if(d<=l||i===f.pts.length-1){const t=l?Math.min(1,d/l):0;f.g.position.x=a.x+(b.x-a.x)*t;f.g.position.z=a.z+(b.z-a.z)*t;f.i=i;return;}d-=l;}};
+ const relancer=(f,frac)=>{f.pts=chemin();f.v=1.0+rnd()*.55;placer(f,frac);};
+ let pret=false;
+ V3.anims.push((tt,dt)=>{
+  if(!pret){pret=true;try{routes=calcul();}catch(e){console.warn('V81 chemins',e);routes=null;}
+   if(!routes){for(const f of flux){f.g.visible=false;f.mort=true;}return;}
+   V3.routes81=routes;
+   for(let i=0;i<flux.length;i++){const f=flux[i];relancer(f,rnd());
+    if(i&&rnd()<.3){const ami=flux[i-1];if(!ami.mort){f.pts=ami.pts.map(p=>({x:p.x+.6,z:p.z+.3}));f.v=ami.v;f.i=ami.i;f.g.position.x=ami.g.position.x+.6;f.g.position.z=ami.g.position.z+.3;}}
+    f.g.visible=true;}
+   return;}
+  for(const f of flux){const g=f.g,u=g.userData;if(f.mort||u.faute||u.cible||!g.visible)continue;
+   const b=f.pts[f.i];const dx=b.x-g.position.x,dz=b.z-g.position.z,d=Math.hypot(dx,dz);
+   if(d<.2){f.i++;if(f.i>=f.pts.length)relancer(f,0);continue;}
+   const st=Math.min(d,f.v*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;g.rotation.y=Math.atan2(dx,dz);jambes(g,tt*f.v,.5);}
+ });
+ if(c.zones)c.zones.push({nom:m==='arrivee'?'Portail · arrivée des élèves':'Portail · sortie des classes',a:-20,b:20,c:40,d:70});
+}
 
 /* ================= Actions ================= */
 const A={
