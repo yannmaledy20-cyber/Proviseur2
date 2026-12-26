@@ -2,6 +2,13 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 79 : nouveau menu principal
+
+- **Fond d’écran cinématographique** : la cour du lycée à l’heure dorée, rendue spécialement pour le menu. Soleil couchant à contre-jour entre les palmiers, longues ombres sur la latérite, flaques qui reflètent le bâtiment et le drapeau, mont Cameroun dans la brume, élèves en uniforme. Une version portrait est cadrée pour les téléphones.
+- **Fond animé en profondeur** : grâce à une carte de profondeur, le décor bouge en relief (parallaxe 2,5D) quand la souris bouge, avec un lent travelling, des rayons de soleil qui respirent et de la poussière dorée en suspension dans la lumière. Sans WebGL, le fond fait un lent zoom ; avec « réduire les animations », il reste fixe.
+- **Interface refaite** : grand titre doré avec reflet, navigation en colonne avec icônes (flèches du clavier acceptées), carte « Votre établissement » avec le logo de l’école, la progression de l’année et les indicateurs, bouton « Reprendre la partie ». Les écrans Nouvelle partie, Charger, Multijoueur, Options… passent dans un panneau sombre et doré assorti. Sélecteur de langue compact (FR, EN, ES, PT). Mise en page dédiée sur téléphone.
+- Images dans `public/assets/accueil/` (`accueil79*`).
+
 ## Nouveautés de la version 78 : logo partagé en ligne, cachets et documents officiels
 
 - **Le logo circule en multijoueur** : votre logo accompagne la fiche de votre lycée dans la ligue en ligne et dans les codes de lycée échangés. Les autres proviseurs le voient dans leurs classements, dans la liste des rivaux, dans la ligue et au face-à-face. Il est republié dès que vous le modifiez. Les logos reçus sont vérifiés champ par champ. Une école qui n’a pas encore de logo garde un logo dessiné d’après son nom.
@@ -500,7 +507,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 60 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 61 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
