@@ -2,6 +2,21 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 77 : logos des établissements et bulletins en anglais
+
+- **Créez le logo de votre établissement** (onglet Tenue, carte « Logo de l’établissement », ou bouton « 🛡 Logo » sur un bulletin). Vous choisissez :
+  - la forme (écu, écu à pointe, sceau rond, hexagone, blason) ;
+  - le fond (uni, deux moitiés, trois bandes, bande en biais, bandeau en tête) ;
+  - le symbole parmi 12 (livre, flambeau, étoile, palmier, toque de diplômé, plume, globe, atome, soleil, mont Cameroun, clé, couronne) ;
+  - quatre couleurs, les initiales et une devise.
+  Tant que vous n’avez rien créé, un logo provisoire est dessiné d’après les couleurs de la tenue.
+- **Où apparaît le logo :**
+  - sur les bulletins de notes, en en-tête et en filigrane, avec la devise (les relevés des examens officiels restent aux armes de l’État) ;
+  - dans les classements : chaque établissement rival a désormais son propre logo, dessiné d’après son nom, au podium, dans la course régionale et dans le classement national ;
+  - sur la tenue : un écusson cousu sur la poche de poitrine, côté gauche. Il est collé au tissu et suit les mouvements dans la visite 3D, dans les photos et l’aperçu de la tenue, avec les graphismes réalistes comme avec les graphismes classiques ;
+  - sur le portail, les panneaux et le drapeau du campus dans la visite 3D.
+- **Bulletins de la section anglophone en anglais** : les élèves de Form One à Upper Sixth reçoivent un bulletin entièrement en anglais (matières, appréciations, rangs 1st, 2nd…, mentions, discipline, conseil de classe, signatures). Seul l’en-tête de l’État reste bilingue, version anglaise en premier.
+
 ## Nouveautés de la version 76 : Règles, Journal et ordinateur du proviseur refaits
 
 - **Page Règles** : un en-tête avec les quatre chiffres à retenir (35 % de réussite exigée, 10/20 aux examens, seuil de passage réglable de 8,5 à 13, carrière de 50 ans). En dessous :
@@ -479,7 +494,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 58 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 59 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

@@ -2877,7 +2877,7 @@ function perso(x,y,s,o){
  g+=`<path d="M7 32 Q20 27 33 32 L33 65 L7 65 Z" fill="${ch}" stroke="rgba(0,0,0,.12)" stroke-width=".6"/><path d="M15 30 L20 37 L25 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>`;
  if(o.type==='cravate')g+=`<path d="M18.5 33 L21.5 33 L22.6 50 L20 54 L17.4 50 Z" fill="${a}"/>`;
  else if(o.type==='foulard')g+=`<path d="M12.5 30 L27.5 30 L20 41 Z" fill="${a}"/>`;
- if(o.badge!==false)g+=`<rect x="25.5" y="38" width="5" height="6" rx="1" fill="${a}" opacity=".9"/>`;
+ if(o.badge!==false)g+=(typeof ecusson2D77==='function'?ecusson2D77(24.7,37.2,6.6):`<rect x="25.5" y="38" width="5" height="6" rx="1" fill="${a}" opacity=".9"/>`);
  g+=`<rect x="17" y="24" width="6" height="7" fill="${sk}"/><circle cx="20" cy="16" r="11" fill="${sk}"/>`;
  g+=o.fille?`<path d="M9 15 Q9 3 20 3 Q31 3 31 15 Q28 9 20 9 Q12 9 9 15 Z" fill="${hc}"/><circle cx="20" cy="2.5" r="4" fill="${hc}"/>`:`<path d="M9.5 13 Q10 4 20 4 Q30 4 30.5 13 Q26 8 20 8 Q14 8 9.5 13 Z" fill="${hc}"/>`;
  if(o.lunettes)g+=`<circle cx="16" cy="16" r="3.3" fill="none" stroke="#111" stroke-width="1"/><circle cx="24" cy="16" r="3.3" fill="none" stroke="#111" stroke-width="1"/><line x1="19.3" y1="16" x2="20.7" y2="16" stroke="#111"/>`;
@@ -3415,7 +3415,7 @@ function initVisite(ov){
   if(!assis){for(const s of[-.11,.11]){const l=new T.Group();l.position.set(s,.8,0);bx(.16,.8,.18,o.fille?sk:b,0,-.4,0,l);bx(.18,.08,.26,'#1f2937',0,-.82,.04,l);g.add(l);jambes.push(l);}
    if(o.fille)bx(.5,.32,.32,b,0,.72,0,g);}
   else if(o.fille)bx(.5,.25,.3,b,0,.72,0,g);
-  bx(.48,.62,.28,ch,0,1.12,0,g);
+  bx(.48,.62,.28,ch,0,1.12,0,g);if((o.type3||'eleve')==='eleve'&&typeof ecussonPlat77==='function')ecussonPlat77(T,g,sg);
   if(o.cravate&&o.type==='cravate')bx(.07,.38,.02,o.acc,0,1.16,.15,g);
   if(o.type==='foulard')bx(.3,.1,.05,o.acc,0,1.38,.14,g);
   for(const s of[-.31,.31]){bx(.13,.56,.16,ch,s,1.1,0,g);const mn=new T.Mesh(sg('mn',()=>new T.SphereGeometry(.07,8,6)),MM(sk));mn.position.set(s,.78,0);g.add(mn);}
@@ -4060,7 +4060,7 @@ function initCeremonie(ov,kind,data){
   const g=new T.Group();const sk=o.peau,ch=o.chemise,b=o.bas;const jambes=[],bras=[];
   for(const s of[-.11,.11]){const l=new T.Group();l.position.set(s,.8,0);box(.16,.8,.18,o.fille&&!o.adulte?sk:b,0,-.4,0,l);box(.18,.08,.26,'#1f2937',0,-.82,.04,l);g.add(l);jambes.push(l);}
   if(o.fille)box(.5,.32,.32,b,0,.72,0,g);
-  box(.48,.62,.28,ch,0,1.12,0,g);
+  box(.48,.62,.28,ch,0,1.12,0,g);if(!o.adulte&&typeof ecussonPlat77==='function')ecussonPlat77(T,g,sg);
   if(o.type==='cravate')box(.07,.38,.02,o.acc,0,1.16,.15,g);else if(o.type==='foulard')box(.3,.1,.05,o.acc,0,1.38,.14,g);
   for(const s of[-.31,.31]){const a=new T.Group();a.position.set(s,1.4,0);box(.13,.56,.16,ch,0,-.28,0,a);const m=new T.Mesh(sg('m',()=>new T.SphereGeometry(.07,8,6)),M(sk));m.position.set(0,-.58,0);a.add(m);g.add(a);bras.push(a);}
   const tete=new T.Mesh(sg('t',()=>new T.SphereGeometry(.19,14,12)),M(sk));tete.position.set(0,1.62,0);g.add(tete);
@@ -4069,7 +4069,7 @@ function initCeremonie(ov,kind,data){
   fxVisage(T,g,M,sg,o);
   g.position.set(x,y,z);g.rotation.y=o.rot||0;g.scale.setScalar(o.echelle||.92);
   if(o.nom){const l=etiquette(o.nom,o.sous||'',o.lbg);l.position.set(0,2.2,0);g.add(l);}
-  const cpV40=[];g.traverse(m=>{if(m.isMesh&&!(m.material&&m.material.map))cpV40.push(m);});
+  const cpV40=[];g.traverse(m=>{if(m.isMesh&&(!(m.material&&m.material.map)||m.name==='ecusson'))cpV40.push(m);});
   g.userData={jambes,bras,y0:y,phase:R()*6.28,ech:o.echelle||.92,opts:{peau:sk,chemise:ch,bas:b,acc:o.acc,fille:!!o.fille,type:o.type,coupe:o.coupe,id:o.id,lunettes:o.lunettes,type3:o.adulte?'adulte':undefined,cravate:o.type==='cravate'},corps:cpV40,type:o.adulte?'adulte':'eleve',assisFig:y<-.15};scene.add(g);tous.push(g);return g;
  }
  const eleve=(e,x,y,z,extra)=>{const r=rng((e.id||7)*7919);return perso(x,y,z,{peau:PEAUX[Math.floor(r()*PEAUX.length)],fille:e.sexe==='F',chemise:tn.chemise,bas:tn.bas,acc:tn.acc,type:tn.type,coupe:tn.coupe,id:e.id,...extra});};
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 76';
+const VERSION_JEU='Version 77';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -7248,7 +7248,7 @@ function studioV40(){
  STU.pret.catch(e=>{console.warn('studio',e);STU.pret=null;STU.echec=true;});
  return STU.pret;
 }
-function stuJob(f){const p=STU.q.then(()=>studioV40()).then(f);STU.q=p.catch(()=>{});return p;}
+function stuJob(f){const p=STU.q.then(()=>studioV40()).then(()=>typeof ecussonPret77==='function'?ecussonPret77():null).then(f);STU.q=p.catch(()=>{});return p;}
 function stuScene(o){const {T,env}=STU;o=o||{};const sc=new T.Scene();sc.environment=env;sc.background=o.fond!=null?new T.Color(o.fond):env;
  const sun=new T.DirectionalLight(0xfff1dc,o.soleil!=null?o.soleil:2.2);const d=o.dirSoleil||[6,12,10];sun.position.set(...d);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  const sb=o.ombre||14;Object.assign(sun.shadow.camera,{left:-sb,right:sb,top:sb,bottom:-sb,near:.5,far:80});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sc.add(sun,sun.target);
@@ -7369,7 +7369,7 @@ function illusV40(kind){
   const u=o.toDataURL('image/jpeg',.86);stuLibere(sc);return u;});
  STU.img.set(cle,p);p.catch(()=>STU.img.delete(cle));return p;}
 /* ---------- Aperçu de la tenue en 3D ---------- */
-function tenue3DV40(t){const cle='t|'+JSON.stringify(t);if(STU.img.has(cle))return STU.img.get(cle);if(STU.img.size>400)STU.img.clear();
+function tenue3DV40(t){const cle='t|'+JSON.stringify(t)+(typeof logoSig77==='function'?logoSig77():'');if(STU.img.has(cle))return STU.img.get(cle);if(STU.img.size>400)STU.img.clear();
  const p=stuJob(()=>{const {T}=STU;const sc=stuScene({fond:'#dbe4ee',soleil:1.8,dirSoleil:[3,6,8],hemi:.6,ombre:4});
   const sol=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({color:0xe7e2d8,roughness:.9}));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;sc.add(sol);
   const base={chemise:t.chemise,bas:t.bas,acc:t.acc,type:t.type,coupe:t.coupe,cravate:true,echelle:.92};
@@ -7507,7 +7507,7 @@ function mhMateriaux(T,root,c){
 const MH_ROLE={peau:'peau',yeux:'yeux',sourcils:'sourcils',cils:'cils',cheveux:'cheveux',lunettes:'lunettes',haut:'haut',robe:'haut',bas:'bas',tenue:'tenue',costume:'bas',chaussures:'pieds'};
 /* Préparation d'un personnage : type X compatible avec realAvatar, realCuire, realPool, studio et cérémonies */
 function mhPrepX(T,gl,c,src,clips){
- const root=gl.scene;mhDeq(T,root);mhMateriaux(T,root,c);root.updateMatrixWorld(true);
+ const root=gl.scene;mhDeq(T,root);mhMateriaux(T,root,c);root.updateMatrixWorld(true);if(c.meta&&c.meta.type==='eleve'&&typeof ecussonMH77==='function'){ecussonMH77(T,root);root.updateMatrixWorld(true);}
  const role=new Map();root.traverse(m=>{if(m.isMesh)role.set(m.geometry,MH_ROLE[m.name.replace(/\d+$/,'')]||'fixe');});
  const anim={};for(const k of MH_CLIPS)if(clips[k])anim[k]=mhCibler(T,src,clips[k],root);
  const S=mhAnalyse(T,root),f=c.meta&&c.meta.sexe==='f';
@@ -7848,7 +7848,7 @@ function realPrepPersos(T,gH,gF,gC,gA){
     const xl=x*sg;if(nz>.35&&xl>.045&&xl<.115&&y>pocheY-.075&&y<pocheY+.02){const e=Math.min(xl-.045,.115-xl,y-(pocheY-.075),pocheY+.02-y);b=e<.003?196:y>pocheY+.006&&y<pocheY+.009?212:b;}
     const q=(Math.abs(x)-S.xE)/(S.xP-S.xE);if(Math.abs(x)>S.xE&&q>manche-.04&&q<=manche+.02)b=212;
     return[b,b,b];});
-   const mHt=mat({map:tHt});lie(gHt,mHt,'haut','haut');
+   const mHt=mat({map:tHt});const smH77=lie(gHt,mHt,'haut','haut');if((k==='G'||k==='F')&&typeof ecussonPeau77==='function')try{const e77=ecussonPeau77(T,smH77,J);if(e77)role.set(e77.geometry,'fixe');}catch(e){console.warn('V77 écusson',e);}
    const gCo=realCol(T,S);lie(gCo,mat({}),'col','haut');
    /* pantalon ou jupe */
    if(!jupe){const gBs=realHabit(T,S,cB,{ep:i=>pos[i*3+1]>yW-.035?.02:.014,lisse:5,droit:sexe==='H'?.071:.066,ourlet:(r,x,y,z)=>y<yC+.035?[x,yC+.035,z]:y>yW+.012?[x,yW+.012,z]:[x,y,z]});
@@ -11226,7 +11226,7 @@ ${annuel}
 <div class="b54-sign"><div><div class="zone"></div>Visa du parent ou tuteur</div><div><div class="zone">${signature54((e.id||1)*13+t)}</div>Le Professeur principal<b>${esc(pp)}</b></div><div><div class="zone">${signature54(((S.annee||1)*7)+3)}${tampon54()}</div>Le Proviseur<b>${esc(S.proviseur||'')}</b></div></div>
 <div class="b54-pied"><span>Fait à ${esc(REG().v)}, le ${fins[t]}</span><span>Bulletin n° ${matr}-T${t+1} · Toute rature ou surcharge annule ce bulletin${S.holo54?' · Sécurisé par hologramme':''}</span><span>Il n’est délivré qu’un seul exemplaire du bulletin.</span></div></div>`;
  return form(`Fiche élève · bulletin du ${t+1}${t?'e':'er'} trimestre`,esc(e.nom),corps,'<button class="btn primary" data-act="close-ui">Fermer</button>');}
-{const _rb54=renderBulletin;renderBulletin=function(m){const e=S&&S.eleves&&S.eleves.find(x=>x.id===m.id);if(!e||m.vue==='parcours'||m.vue==='entretien'||m.vue==='copies')return _rb54(m);try{return renderBulletin54(m);}catch(err){console.warn('V54 bulletin',err);return _rb54(m);}};}
+{const _rb54=renderBulletin;renderBulletin=function(m){const e=S&&S.eleves&&S.eleves.find(x=>x.id===m.id);if(!e||m.vue==='parcours'||m.vue==='entretien'||m.vue==='copies')return _rb54(m);try{return renderBulletin77(m);}catch(err){console.warn('V54 bulletin',err);return _rb54(m);}};}
 
 /* ================= V55 : vraie photo 3D de l'élève sur le bulletin ================= */
 /* La photo d'identité est prise par le studio 3D de la version 40 (même personnage que dans la visite) ; dessin en secours. */
@@ -13619,7 +13619,7 @@ function tClassement73(){
  if(!c){const R=(S.rivaux||[]).slice().sort((a,b)=>b.niveau-a.niveau);const last=H[H.length-1];
   return`<div class="stack p66" style="gap:18px"><section class="p66-hero k73-hero"><div class="p66-hl"><span class="eyebrow">Classements · session ${S.annee+1}</span><h2 class="p66-h2">En attente des résultats</h2><p class="small muted" style="max-width:56ch">Le palmarès régional et national est publié au bilan d’août, après la publication des résultats des examens officiels (semaine 41). Votre rang dépend du taux de réussite global au BEPC, au Probatoire, au Baccalauréat et au GCE.</p></div>
    <div class="k73-attente"><div class="k73-trophee">🏆</div><b>${last?`L’an dernier : ${ord73(last.rangDep)} de la région`:'Première année à la tête de l’établissement'}</b><small class="muted">${last?`${ord73(last.rangReg)} au niveau national · ${Math.round(last.taux||0)} % de réussite`:'Le premier classement tombera en août.'}</small></div></section>
-   ${R.length?`<div class="card p66-card"><div class="p66-ct"><b>Vos rivaux de la région · ${esc(REG().r)}</b><span class="small muted">favoris selon leurs derniers résultats</span></div><div class="k73-riv">${R.map((r,i)=>`<div class="k73-rv"><span class="k73-rg ${medaille73(i+1)}">${i+1}</span><span class="k73-nm">${esc(r.nom)}</span><span class="p66-bt"><i style="width:${Math.max(3,r.niveau)}%;background:${pc66(r.niveau)}"></i></span><b>${Math.round(r.niveau)} %</b></div>`).join('')}</div></div>`:''}</div>`;}
+   ${R.length?`<div class="card p66-card"><div class="p66-ct"><b>Vos rivaux de la région · ${esc(REG().r)}</b><span class="small muted">favoris selon leurs derniers résultats</span></div><div class="k73-riv">${R.map((r,i)=>`<div class="k73-rv"><span class="k73-rg ${medaille73(i+1)}">${i+1}</span><span class="k73-nm">${lgMini77(r)}${esc(r.nom)}</span><span class="p66-bt"><i style="width:${Math.max(3,r.niveau)}%;background:${pc66(r.niveau)}"></i></span><b>${Math.round(r.niveau)} %</b></div>`).join('')}</div></div>`:''}</div>`;}
  const an=c.annee+1,moi=c.taux??0;
  const reg=[...c.riv.map(r=>({...r,me:false})),{nom:S.nom,taux:moi,me:true}].sort((a,b)=>b.taux-a.taux).map((r,i)=>({...r,rg:i+1}));
  const nat=[...(c.reg||[]).map(r=>({...r,me:false})),{nom:S.nom,taux:moi,me:true}].sort((a,b)=>b.taux-a.taux).map((r,i)=>({...r,rg:i+1}));
@@ -13634,7 +13634,7 @@ function tClassement73(){
  const seuil=typeof SEUIL_RENVOI!=='undefined'?SEUIL_RENVOI:35;
  return`<div class="stack p66" style="gap:18px">
  <section class="p66-hero k73-hero">
-  <div class="p66-hl"><span class="eyebrow">Palmarès officiel · session ${an}</span><h2 class="p66-h2">${rn===1?'Premier du Cameroun !':rd===1?`Premier de la région ${esc(REG().r)} !`:esc(S.nom)}</h2>
+  <div class="p66-hl"><div class="lg77-hero">${logoSvg77(logoEcole77(),{px:78,nom:S.nom,label:'Logo de l’établissement'})}</div><span class="eyebrow">Palmarès officiel · session ${an}</span><h2 class="p66-h2">${rn===1?'Premier du Cameroun !':rd===1?`Premier de la région ${esc(REG().r)} !`:esc(S.nom)}</h2>
    <p class="small muted">${Math.round(moi)} % de réussite globale aux examens officiels · ${topTxt}.</p>
    <div class="k73-medailles">
     <div class="k73-med ${medaille73(rd)}"><span class="k73-ruban"></span><b>${ord73(rd)}</b><small>sur ${reg.length}</small><em>Région ${esc(REG().r)}</em>${dv(dRd)}</div>
@@ -13650,14 +13650,14 @@ function tClassement73(){
  ${ex.length?`<div class="k73-exams">${ex.map(x=>{const o=res[x],t=100*o.admis/o.candidats;return`<div class="p66-kpi p66-kr">${ring66(t,pc66(t*1.15),x,56)}<div><span>${esc(x)}</span><small>${o.admis} admis sur ${o.candidats} candidats</small></div></div>`;}).join('')}</div>`:''}
  <div class="p66-duo">
   <div class="card p66-card"><div class="p66-ct"><b>Podium régional · ${esc(REG().r)}</b><span class="small muted">${reg.length} établissements classés</span></div>
-   <div class="k73-podium">${[reg[1],reg[0],reg[2]].map((r,i)=>r?`<div class="k73-pl p${[2,1,3][i]} ${r.me?'moi':''}"><span class="k73-cour">${['🥈','🥇','🥉'][i]}</span><b>${esc(r.nom)}</b><small>${Math.round(r.taux)} %</small><span class="k73-socle">${[2,1,3][i]}</span></div>`:'<span></span>').join('')}</div></div>
+   <div class="k73-podium">${[reg[1],reg[0],reg[2]].map((r,i)=>r?`<div class="k73-pl p${[2,1,3][i]} ${r.me?'moi':''}"><span class="k73-cour">${['🥈','🥇','🥉'][i]}</span>${lgMini77(r,[34,42,30][i])}<b>${esc(r.nom)}</b><small>${Math.round(r.taux)} %</small><span class="k73-socle">${[2,1,3][i]}</span></div>`:'<span></span>').join('')}</div></div>
   <div class="card p66-card"><div class="p66-ct"><b>Où vous situez-vous dans le pays ?</b><span class="small muted">taux de réussite des ${nat.length} établissements</span></div>${repart73(nat,moi)}<p class="small muted">La barre dorée contient votre établissement ; le trait rouge marque le minimum de ${seuil} % exigé par le ministère.</p></div>
  </div>
  <div class="card p66-card"><div class="p66-ct"><b>La course régionale</b><span class="p66-leg"><span><i style="background:var(--accent,#ca8a04)"></i>Votre établissement</span><span><i style="background:${C66.rouge}"></i>Minimum ${seuil} %</span></span></div>
-  <div class="k73-course">${reg.map(r=>`<div class="k73-ln ${r.me?'moi':''}"><span class="k73-rg ${medaille73(r.rg)}">${r.rg}</span><span class="k73-nm">${esc(r.nom)}</span><span class="k73-bar"><i style="width:${Math.max(1,r.taux)}%"></i><em style="left:${seuil}%"></em></span><b>${Math.round(r.taux)} %</b></div>`).join('')}</div></div>
+  <div class="k73-course">${reg.map(r=>`<div class="k73-ln ${r.me?'moi':''}"><span class="k73-rg ${medaille73(r.rg)}">${r.rg}</span><span class="k73-nm">${lgMini77(r)}${esc(r.nom)}</span><span class="k73-bar"><i style="width:${Math.max(1,r.taux)}%"></i><em style="left:${seuil}%"></em></span><b>${Math.round(r.taux)} %</b></div>`).join('')}</div></div>
  <div class="p66-duo">
   <div class="card p66-card"><div class="p66-ct"><b>Classement national</b><span class="small muted">les 10 premiers et votre voisinage</span></div>
-   <div class="k73-nat">${showN.map((r,i)=>`${i>0&&r.rg-showN[i-1].rg>1?'<div class="k73-sep">⋯</div>':''}<div class="k73-ln ${r.me?'moi':''}"><span class="k73-rg ${medaille73(r.rg)}">${r.rg}</span><span class="k73-nm">${esc(r.nom)}</span><b>${Math.round(r.taux)} %</b></div>`).join('')}</div></div>
+   <div class="k73-nat">${showN.map((r,i)=>`${i>0&&r.rg-showN[i-1].rg>1?'<div class="k73-sep">⋯</div>':''}<div class="k73-ln ${r.me?'moi':''}"><span class="k73-rg ${medaille73(r.rg)}">${r.rg}</span><span class="k73-nm">${lgMini77(r)}${esc(r.nom)}</span><b>${Math.round(r.taux)} %</b></div>`).join('')}</div></div>
   <div class="card p66-card"><div class="p66-ct"><b>Votre parcours au classement</b><span class="p66-leg"><span><i style="background:${C66.bleu}"></i>Région</span><span><i style="background:${C66.violet}"></i>Pays</span></span></div>${H.length?rangs73(H):''}
    ${H.length>1?`<p class="small muted">Meilleur rang régional : <b>${ord73(Math.min(...H.map(h=>h.rangDep||999)))}</b> · meilleur rang national : <b>${ord73(Math.min(...H.map(h=>h.rangReg||9999)))}</b></p>`:'<p class="small muted">La courbe s’allongera d’année en année.</p>'}</div>
  </div>
@@ -14095,6 +14095,273 @@ A['os-go']=d=>{UI.modal=null;UI.tab=d.tab||'dash';render();scrollTo(0,0);};
 A['os-mailf']=d=>{const m=UI.modal;if(!m)return;m.mailF=['tous','bad','good'].includes(d.f)?d.f:'tous';m.mailSel=0;render();};
 {const _of=A['os-fond'];A['os-fond']=d=>{if(d&&d.k==='campus'&&UI.v39Photo){S.fondOS='campus';try{save();}catch(e){}render();return;}if(d&&OS_FONDS[d.k]){S.fondOS=d.k;try{save();}catch(e){}render();return;}return _of&&_of(d);};}
 }catch(e){console.warn('V76 actions',e);}},0);
+/* ================= V77 : logos des établissements · bulletins anglophones en anglais · écusson sur la tenue ================= */
+const LG77={n:0,formes:['ecu','classique','rond','hexa','blason'],parts:['uni','coupe','pal','bande','chef'],symb:['livre','flambeau','etoile','palmier','chapeau','plume','globe','atome','soleil','montagne','cle','couronne'],
+ noms:{formes:{ecu:'Écu',classique:'Écu à pointe',rond:'Sceau rond',hexa:'Hexagone',blason:'Blason'},
+  parts:{uni:'Uni',coupe:'Deux moitiés',pal:'Trois bandes',bande:'Bande en biais',chef:'Bandeau en tête'},
+  symb:{livre:'Livre ouvert',flambeau:'Flambeau',etoile:'Étoile',palmier:'Palmier',chapeau:'Toque de diplômé',plume:'Plume',globe:'Globe',atome:'Atome',soleil:'Soleil',montagne:'Mont Cameroun',cle:'Clé du savoir',couronne:'Couronne'}}};
+const LG77P={ecu:'M8 4H92V54Q92 86 50 106Q8 86 8 54Z',classique:'M6 6Q28 12 50 4Q72 12 94 6V56Q94 88 50 106Q6 88 6 56Z',hexa:'M50 3L95 28V82L50 107L5 82V28Z',blason:'M6 4H94V66Q94 84 72 93L50 106L28 93Q6 84 6 66Z',rond:'M3 55A47 47 0 1 0 97 55A47 47 0 1 0 3 55Z'};
+const PAL77=[['#1e3a8a','#facc15','#facc15','#ffffff'],['#065f46','#fde68a','#fbbf24','#ffffff'],['#7f1d1d','#fbbf24','#fbbf24','#ffffff'],['#ffffff','#1d4ed8','#1d4ed8','#1d4ed8'],['#0f172a','#38bdf8','#38bdf8','#e0f2fe'],['#4c1d95','#f5d0fe','#facc15','#ffffff'],['#fef3c7','#b45309','#7c2d12','#7c2d12'],['#14532d','#dc2626','#facc15','#facc15'],['#0c4a6e','#f97316','#f97316','#ffffff'],['#9a3412','#fde68a','#1c1917','#fff7ed'],['#f8fafc','#15803d','#15803d','#15803d'],['#831843','#fbcfe8','#fbbf24','#ffffff'],['#1c1917','#eab308','#eab308','#fde047'],['#115e59','#99f6e4','#f59e0b','#ffffff'],['#1d4ed8','#ffffff','#ffffff','#ffffff'],['#b91c1c','#ffffff','#1c1917','#ffffff']];
+const DEV77=['Travail – Discipline – Réussite','Savoir – Devoir – Pouvoir','Science et Conscience','Excellence et Intégrité','Labor omnia vincit','Discipline – Travail – Succès','Knowledge is Power','Lumière et Savoir','Unité – Travail – Progrès','Per aspera ad astra','Le savoir libère','Courage et Persévérance','Discipline and Hard Work','Toujours plus haut'];
+function h77(s){let h=2166136261;s=String(s||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function alea77(seed){let s=(seed>>>0)||1;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function lum77(h){const n=parseInt(String(h||'').slice(1,7),16);if(isNaN(n))return .5;const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255);}
+function cr77(a,b){const x=lum77(a),y=lum77(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+const ct77=h=>lum77(h)>.36?'#1c1917':'#ffffff';
+function mix77(a,b,t){const p=h=>{const n=parseInt(String(h).slice(1,7),16)||0;return[n>>16&255,n>>8&255,n&255];};const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function init77(nom){return String(nom||'').split(/[\s\-’'.]+/).filter(m=>m.length>2&&!/^(de|des|du|la|le|les|et|of|the|and|bilingue|bilingual)$/i.test(m)).map(m=>m[0].toUpperCase()).join('').replace(/[^A-ZÀ-Ý0-9]/g,'').slice(0,4)||'L';}
+function logoValide77(L){if(!L||typeof L!=='object')return null;const hx=v=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v).toLowerCase():null;
+ return{forme:LG77.formes.includes(L.forme)?L.forme:'ecu',part:LG77.parts.includes(L.part)?L.part:'uni',symb:LG77.symb.includes(L.symb)?L.symb:'livre',
+  c1:hx(L.c1)||'#1e3a8a',c2:hx(L.c2)||'#facc15',c3:hx(L.c3)||'#facc15',c4:hx(L.c4)||'#ffffff',
+  init:String(L.init||'').replace(/[^0-9A-Za-zÀ-ÖØ-öø-ÿ&]/g,'').toUpperCase().slice(0,4),devise:String(L.devise||'').replace(/[<>"`]/g,'').slice(0,40)};}
+/* logo dessiné automatiquement d'après le nom (les autres établissements) ou les couleurs de la tenue (le vôtre, tant que vous n'avez rien créé) */
+function logoAuto77(nom,tn){const r=alea77(h77(nom)+97),pk=a=>a[Math.floor(r()*a.length)];
+ let c1,c2,c3,c4;
+ if(tn&&tn.bas){c1=tn.bas;c2=tn.chemise||'#ffffff';c3=tn.acc||'#facc15';c4=cr77(c2,c1)>=3?c2:ct77(c1);if(cr77(c3,c1)<1.6)c3=ct77(c1);}
+ else [c1,c2,c3,c4]=pk(PAL77);
+ const forme=pk(LG77.formes),symb=pk(LG77.symb);let part=pk(['uni','uni','coupe','pal','bande','chef']);
+ if(part!=='uni'&&part!=='chef'&&cr77(c4,c2)<3)part=r()<.5?'uni':'chef';
+ return{forme,part,symb,c1,c2,c3,c4,init:init77(nom),devise:pk(DEV77)};}
+function logoEcole77(){return logoValide77(S&&S.logo)||logoAuto77((S&&S.nom)||'Lycée',(S&&S.tenue)||null);}
+function logoDe77(r){return r&&r.me?logoEcole77():logoAuto77(r&&r.nom||'');}
+function partSvg77(L){const c=L.c2;switch(L.part){case'coupe':return`<rect x="-5" y="-5" width="110" height="60" fill="${c}"/>`;case'pal':return`<rect x="-5" y="-5" width="35" height="125" fill="${c}"/><rect x="70" y="-5" width="35" height="125" fill="${c}"/>`;case'bande':return`<rect x="-30" y="43" width="160" height="24" fill="${c}" transform="rotate(38 50 55)"/>`;case'chef':return`<rect x="-5" y="-5" width="110" height="29" fill="${c}"/>`;}return'';}
+function sym77(k,I,F){
+ switch(k){
+ case'livre':return`<path d="M1 9Q11 4 20 9Q29 4 39 9V34Q29 29 20 34Q11 29 1 34Z" fill="${I}"/><path d="M20 10V33" stroke="${F}" stroke-width="1.6"/><path d="M5 14Q11 11.5 16.5 14M5 19Q11 16.5 16.5 19M5 24Q11 21.5 16.5 24M23.5 14Q29 11.5 35 14M23.5 19Q29 16.5 35 19M23.5 24Q29 21.5 35 24" stroke="${F}" stroke-width="1.1" fill="none" opacity=".75"/>`;
+ case'flambeau':return`<path d="M20 1Q31 11 27.5 19.5Q25.5 24 20 24Q13.5 24 12.5 18Q11.5 11 20 1Z" fill="${I}"/><path d="M20 10Q24.5 15 22.5 19Q21.5 21 20 21Q17.5 21 17.3 18.5Q17 15 20 10Z" fill="${F}"/><path d="M11 25H29L26 31H14Z" fill="${I}"/><path d="M16.5 31H23.5L21.5 40H18.5Z" fill="${I}"/>`;
+ case'etoile':{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?7.6:19.5;p.push((20+R*Math.cos(a)).toFixed(2)+' '+(21.5+R*Math.sin(a)).toFixed(2));}return`<path d="M${p.join('L')}Z" fill="${I}"/>`;}
+ case'palmier':return`<path d="M18.5 40Q16.5 28 19.5 15H22Q20 28 22.5 40Z" fill="${I}"/>${['M21 15Q11 4 1 11Q11 9 21 15Z','M21 15Q31 4 39 11Q30 9 21 15Z','M21 15Q15 0 6 1Q15 5.5 21 15Z','M21 15Q27 0 35 2Q26 6 21 15Z','M21 15Q8 12 3 23Q12 16.5 21 15Z','M21 15Q34 12 38 23Q30 16.5 21 15Z'].map(d=>`<path d="${d}" fill="${I}"/>`).join('')}<circle cx="19" cy="17.5" r="1.7" fill="${I}"/><circle cx="23" cy="17.8" r="1.7" fill="${I}"/>`;
+ case'chapeau':return`<path d="M20 7L40 15L20 23L0 15Z" fill="${I}"/><path d="M8 19V28Q20 34 32 28V19L20 24Z" fill="${I}"/><path d="M35 17V28" stroke="${I}" stroke-width="1.6"/><circle cx="35" cy="30" r="2.2" fill="${I}"/>`;
+ case'plume':return`<path d="M36 2Q17 5 10 25L7 37L12.5 29Q31 25 36 2Z" fill="${I}"/><path d="M32 6Q19 16 9.5 35" stroke="${F}" stroke-width="1.2" fill="none"/><path d="M4 39H24" stroke="${I}" stroke-width="2" stroke-linecap="round"/>`;
+ case'globe':return`<g fill="none" stroke="${I}" stroke-width="2.4"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="7.5" ry="17"/><path d="M3 20H37M5.5 11.5H34.5M5.5 28.5H34.5M20 3V37"/></g>`;
+ case'atome':return`<g fill="none" stroke="${I}" stroke-width="2.2"><ellipse cx="20" cy="20" rx="18" ry="6.8"/><ellipse cx="20" cy="20" rx="18" ry="6.8" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="6.8" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="${I}"/>`;
+ case'soleil':{let r='';for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);r+=`M${(20+11.5*c).toFixed(2)} ${(20+11.5*s).toFixed(2)}L${(20+18.5*c).toFixed(2)} ${(20+18.5*s).toFixed(2)}`;}return`<circle cx="20" cy="20" r="8.5" fill="${I}"/><path d="${r}" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`;}
+ case'montagne':return`<path d="M0 36L13 15L19 23L27 9L40 36Z" fill="${I}"/><path d="M23.6 15L27 9L30.6 15.6L28.4 14.6L27 16.6L25.4 14.4Z" fill="${F}"/><path d="M0 39H40" stroke="${I}" stroke-width="2"/>`;
+ case'cle':return`<g fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M17.5 17.5L36 36M29 29L33.5 24.5M33 33L37 29"/></g>`;
+ case'couronne':return`<path d="M2 31L4 11L13 21L20 5L27 21L36 11L38 31Z" fill="${I}"/><rect x="2" y="33" width="36" height="5" rx="1" fill="${I}"/><circle cx="4" cy="10" r="2.2" fill="${I}"/><circle cx="20" cy="4" r="2.4" fill="${I}"/><circle cx="36" cy="10" r="2.2" fill="${I}"/>`;}
+ return'';}
+/* SVG du logo · o : {px, mini (sans texte), sansDevise, nom (texte du sceau rond), label, cls, style} */
+function logoSvg77(L0,o){o=o||{};const L=logoValide77(L0)||logoAuto77('Lycée'),id='lg77_'+(++LG77.n),mini=!!o.mini,rond=L.forme==='rond',P=LG77P[L.forme]||LG77P.ecu;
+ const px=o.px||64,rib=!mini&&!rond&&!!L.devise&&!o.sansDevise,vb=rib?[-9,-2,118,124]:[-2,-2,104,114],h=Math.round(px*vb[3]/vb[2]),I=L.c4,F=L.c1;let c='';
+ if(rond){const k=ct77(L.c3);
+  c=`<clipPath id="${id}c"><circle cx="50" cy="55" r="34"/></clipPath><circle cx="50" cy="55" r="47" fill="${L.c3}"/><circle cx="50" cy="55" r="34" fill="${L.c1}"/><g clip-path="url(#${id}c)">${partSvg77(L)}</g><circle cx="50" cy="55" r="34" fill="none" stroke="${k}" stroke-width="1" opacity=".7"/>`;
+  if(!mini){const nom=String(o.nom||'').toUpperCase().slice(0,34),dv=String(L.devise||'').toUpperCase().slice(0,30);
+   c+=`<circle cx="50" cy="55" r="45" fill="none" stroke="${k}" stroke-width=".8" opacity=".6"/><path id="${id}h" d="M11.5 55A38.5 38.5 0 0 1 88.5 55" fill="none"/><path id="${id}b" d="M7.5 55A42.5 42.5 0 0 0 92.5 55" fill="none"/>`;
+   if(nom)c+=`<text font-size="8" font-weight="800" fill="${k}" letter-spacing=".4" font-family="Georgia,serif"><textPath href="#${id}h" startOffset="50%" text-anchor="middle"${nom.length>18?' textLength="114" lengthAdjust="spacingAndGlyphs"':''}>${esc(nom)}</textPath></text>`;
+   if(dv&&!o.sansDevise)c+=`<text font-size="6.4" font-weight="700" fill="${k}" letter-spacing=".3"><textPath href="#${id}b" startOffset="50%" text-anchor="middle"${dv.length>24?' textLength="100" lengthAdjust="spacingAndGlyphs"':''}>${esc(dv)}</textPath></text>`;
+   c+=`<circle cx="8.5" cy="55" r="1.6" fill="${k}"/><circle cx="91.5" cy="55" r="1.6" fill="${k}"/>`;}}
+ else{c=`<clipPath id="${id}c"><path d="${P}"/></clipPath><path d="${P}" fill="${L.c1}"/><g clip-path="url(#${id}c)">${partSvg77(L)}</g><path d="${P}" fill="none" stroke="${L.c3}" stroke-width="${mini?7:5}" stroke-linejoin="round"/>`;
+  if(!mini)c+=`<path d="${P}" fill="none" stroke="${L.c3}" stroke-width="1.1" transform="translate(50 55) scale(.86) translate(-50 -55)" opacity=".9"/>`;}
+ const init=String(L.init||'').slice(0,4),avecI=!mini&&!!init;
+ let cy=rond?(avecI?49:55):(avecI?45:51),s=rond?(avecI?.72:.95):(avecI?.9:1.15);if(mini){s=rond?.98:1.28;cy=rond?55:50;}
+ c+=`<g transform="translate(${(50-20*s).toFixed(2)} ${(cy-20*s).toFixed(2)}) scale(${s})">${sym77(L.symb,I,F)}</g>`;
+ if(avecI)c+=`<text x="50" y="${rond?80:83}" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${rond?9.5:init.length>3?12.5:14}" fill="${I}" letter-spacing="1">${esc(init)}</text>`;
+ if(rib){const k=ct77(L.c3),dk=mix77(L.c3,'#000000',.35),dv=String(L.devise).toUpperCase().slice(0,40);
+  c+=`<path d="M3 107H-7L-2 113.5L-7 120H3Z" fill="${dk}"/><path d="M97 107H107L102 113.5L107 120H97Z" fill="${dk}"/><path d="M2 103H98V118H2Z" fill="${L.c3}"/><path d="M5 105.5H95M5 115.5H95" stroke="${k}" stroke-width=".5" opacity=".45"/><text x="50" y="113.2" text-anchor="middle" font-size="7" font-weight="800" fill="${k}" letter-spacing=".3"${dv.length>20?' textLength="88" lengthAdjust="spacingAndGlyphs"':''}>${esc(dv)}</text>`;}
+ return`<svg xmlns="http://www.w3.org/2000/svg" class="lg77${o.cls?' '+o.cls:''}" viewBox="${vb.join(' ')}" width="${px}" height="${h}" role="img" aria-label="${esc(o.label||'Logo')}"${o.style?` style="${o.style}"`:''}>${c}</svg>`;}
+function lgMini77(r,px){return`<span class="lg77-mi">${logoSvg77(logoDe77(r),{px:px||22,mini:true,label:'Logo · '+(r&&r.nom||'')})}</span>`;}
+
+/* ---------- Éditeur de logo ---------- */
+function usages77(L){return`<div class="lg77-u"><span class="eyebrow">Au classement</span><div class="lg77-ux">${logoSvg77(L,{px:24,mini:true})}<b>${esc(S.nom)}</b></div></div>
+ <div class="lg77-u"><span class="eyebrow">En-tête du bulletin</span><div class="lg77-ux bul">${logoSvg77(L,{px:46,nom:S.nom,sansDevise:true})}<b>${esc(S.nom)}</b></div></div>
+ <div class="lg77-u"><span class="eyebrow">Sur la tenue</span><p class="small muted" style="margin:0">Cousu sur la poche de poitrine, côté gauche, dans la visite 3D, les photos et l’aperçu de la tenue.</p></div>`;}
+function renderLogo77(m){const L=UI.logoDraft||(UI.logoDraft={...logoEcole77()});
+ const op=(k,v,lab,svg)=>`<button class="lg77-opt ${L[k]===v?'on':''}" data-act="lg77-set" data-k="${k}" data-v="${v}" title="${esc(lab)}" aria-pressed="${L[k]===v}">${svg}<span>${esc(lab)}</span></button>`;
+ const body=`<div class="lg77-ed">
+ <div class="lg77-ap"><div id="lg77-prev" class="lg77-grand">${logoSvg77(L,{px:210,nom:S.nom,label:'Aperçu du logo'})}</div><div id="lg77-us" class="lg77-us">${usages77(L)}</div></div>
+ <div class="lg77-ctl">
+  <span class="lg77-t">Forme</span><div class="lg77-opts">${LG77.formes.map(f=>op('forme',f,LG77.noms.formes[f],logoSvg77({...L,forme:f},{px:30,mini:true}))).join('')}</div>
+  <span class="lg77-t">Fond</span><div class="lg77-opts">${LG77.parts.map(p=>op('part',p,LG77.noms.parts[p],logoSvg77({...L,part:p},{px:30,mini:true}))).join('')}</div>
+  <span class="lg77-t">Symbole</span><div class="lg77-opts sym">${LG77.symb.map(p=>op('symb',p,LG77.noms.symb[p],logoSvg77({...L,symb:p},{px:30,mini:true}))).join('')}</div>
+  <span class="lg77-t">Couleurs</span><div class="lg77-cols">${[['c1','Fond'],['c2','Second fond'],['c3','Bordure et ruban'],['c4','Symbole et initiales']].map(([k,l])=>`<label class="f" for="lg77-${k}">${l}<input id="lg77-${k}" type="color" value="${L[k]}" data-in="lg77c" data-k="${k}"></label>`).join('')}</div>
+  <div class="lg77-txt"><label class="f" for="lg77-init">Initiales (4 lettres au plus)<input id="lg77-init" type="text" maxlength="4" value="${esc(L.init)}" data-in="lg77t" data-k="init" autocomplete="off"></label><label class="f" for="lg77-dev">Devise (40 caractères au plus)<input id="lg77-dev" type="text" maxlength="40" value="${esc(L.devise)}" data-in="lg77t" data-k="devise" autocomplete="off"></label></div>
+  <div class="row"><button class="btn sm" data-act="lg77-tenue">Couleurs de la tenue</button><button class="btn sm" data-act="lg77-hasard">Au hasard</button><button class="btn sm" data-act="lg77-auto">Logo d’origine</button></div>
+ </div></div>`;
+ return form('Identité de l’établissement',`Logo · ${esc(S.nom)}`,body,'<button class="btn" data-act="lg77-annule">Annuler</button><button class="btn primary" data-act="lg77-ok">Adopter ce logo</button>');}
+function rafraichitLogo77(){const L=UI.logoDraft;if(!L)return;const p=document.getElementById('lg77-prev');if(p)p.innerHTML=logoSvg77(L,{px:210,nom:S.nom,label:'Aperçu du logo'});const u=document.getElementById('lg77-us');if(u)u.innerHTML=usages77(L);}
+function carteLogo77(){const L=logoEcole77();return`<div class="card lg77-carte"><div class="lg77-cg">${logoSvg77(L,{px:104,nom:S.nom,label:'Logo de l’établissement'})}</div><div class="stack" style="gap:6px;min-width:0"><h3 style="margin:0">Logo de l’établissement</h3>
+ <p class="small muted" style="margin:0">${S.logo?'Votre logo officiel':'Logo provisoire, dessiné d’après les couleurs de la tenue'}. Il figure sur les bulletins de notes, dans les classements et en écusson cousu sur la poche de la chemise des élèves. Les relevés des examens officiels, eux, restent aux armes de l’État.</p>
+ <div class="row"><button class="btn primary sm" data-act="lg77-open">${S.logo?'Modifier le logo':'Créer le logo'}</button></div></div></div>`;}
+
+/* ---------- Écusson sur la tenue (3D) : décalque collé à la chemise ---------- */
+const EC77={cv:null,tex:null,T:null,sig:'',pret:Promise.resolve(),matS:null,matL:null};
+function logoSig77(){try{const L=logoEcole77();return'|lg:'+[L.forme,L.part,L.symb,L.c1,L.c2,L.c3,L.c4,L.init].join(',');}catch(e){return'';}}
+function ecussonDessin77(){if(typeof document==='undefined'||typeof Image==='undefined')return EC77.pret;const sig=logoSig77();if(EC77.cv&&EC77.sig===sig)return EC77.pret;EC77.sig=sig;
+ if(!EC77.cv){EC77.cv=document.createElement('canvas');EC77.cv.width=EC77.cv.height=512;}
+ const svg=logoSvg77(logoEcole77(),{px:456,sansDevise:true,nom:S.nom});
+ EC77.pret=new Promise(ok=>{const im=new Image();const fin=()=>{ok();};im.onload=()=>{try{const g=EC77.cv.getContext('2d');g.clearRect(0,0,512,512);const h=492,w=Math.round(h*104/114);g.drawImage(im,(512-w)/2,10,w,h);EC77.ok=sig;if(EC77.tex)EC77.tex.needsUpdate=true;}catch(e){}fin();};im.onerror=fin;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);setTimeout(fin,2500);});
+ return EC77.pret;}
+function ecussonPret77(){return Promise.race([ecussonDessin77(),new Promise(ok=>setTimeout(ok,2600))]);}
+function ecussonTex77(T){ecussonDessin77();if(!EC77.tex||EC77.T!==T){EC77.T=T;EC77.tex=new T.CanvasTexture(EC77.cv);EC77.tex.encoding=T.sRGBEncoding;EC77.tex.anisotropy=4;EC77.matS=EC77.matL=null;}return EC77.tex;}
+function ecussonMatS77(T){const t=ecussonTex77(T);return EC77.matS||(EC77.matS=new T.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.72,metalness:0,skinning:true,envMapIntensity:.6,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));}
+function ecussonMatL77(T){const t=ecussonTex77(T);return EC77.matL||(EC77.matL=new T.MeshLambertMaterial({map:t,alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));}
+/* personnages simples (cubes) : la face avant du buste est plane, l'écusson y est posé à plat */
+function ecussonPlat77(T,g,sg){try{EC77.dernier=g;const m=new T.Mesh(sg('ec77',()=>new T.PlaneGeometry(.12,.12)),ecussonMatL77(T));m.position.set(.12,1.29,.1408);m.name='ecusson';g.add(m);}catch(e){}}
+/* personnages réalistes (maillages animés) : on recopie les triangles de la chemise sous l'écusson, décalés d'un millimètre, liés au même squelette */
+function ecussonPeau77(T,haut,J){if(!haut||!haut.isSkinnedMesh||!J||!J.upperarm_l||!J.upperarm_r)return null;
+ const g=haut.geometry,P=g.attributes.position,N=g.attributes.normal,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight;if(!P||!N||!SI||!SW)return null;
+ haut.updateMatrixWorld(true);const B=haut.bindMatrix,Bi=new T.Matrix4().copy(B).invert(),n=P.count,wp=new Float32Array(n*3),wn=new Float32Array(n*3),v=new T.Vector3();
+ for(let i=0;i<n;i++){v.fromBufferAttribute(P,i).applyMatrix4(B);wp[i*3]=v.x;wp[i*3+1]=v.y;wp[i*3+2]=v.z;v.fromBufferAttribute(N,i).transformDirection(B);wn[i*3]=v.x;wn[i*3+1]=v.y;wn[i*3+2]=v.z;}
+ const ua=J.upperarm_l,ub=J.upperarm_r,sw=Math.abs(ua.x-ub.x),k=sw/.3,side=Math.sign(ua.x-ub.x)||1,mid=(ua.x+ub.x)/2;
+ const w=.07*k,cx=mid+side*sw*.26,cy=(ua.y+ub.y)/2-.085*k,x0=cx-w/2,y0=cy-w/2,mg=w*.25,off=.0016*k;
+ const ix=g.index?g.index.array:null,nt=ix?ix.length/3:n/3,tri=[];
+ for(let t=0;t<nt;t++){const a=ix?ix[t*3]:t*3,b=ix?ix[t*3+1]:t*3+1,c=ix?ix[t*3+2]:t*3+2;let dedans=false,face=true;
+  for(const q of[a,b,c]){const x=wp[q*3],y=wp[q*3+1];if(wn[q*3+2]<.35)face=false;if(x>x0-mg&&x<x0+w+mg&&y>y0-mg&&y<y0+w+mg)dedans=true;}
+  if(dedans&&face)tri.push(a,b,c);}
+ if(tri.length<3)return null;
+ /* seulement la surface la plus en avant (pas d'éventuelle couche intérieure) */
+ let zMax=-1e9;for(const q of tri)zMax=Math.max(zMax,wp[q*3+2]);const tri2=[];for(let t=0;t<tri.length;t+=3){const zm=(wp[tri[t]*3+2]+wp[tri[t+1]*3+2]+wp[tri[t+2]*3+2])/3;if(zm>zMax-.06*k)tri2.push(tri[t],tri[t+1],tri[t+2]);}
+ const map=new Map(),pos=[],nor=[],uv=[],si=[],sk=[],idx=[];
+ for(const q of tri2){let j=map.get(q);if(j==null){j=map.size;map.set(q,j);v.set(wp[q*3]+wn[q*3]*off,wp[q*3+1]+wn[q*3+1]*off,wp[q*3+2]+wn[q*3+2]*off).applyMatrix4(Bi);pos.push(v.x,v.y,v.z);nor.push(N.getX(q),N.getY(q),N.getZ(q));
+   uv.push((wp[q*3]-x0)/w,(wp[q*3+1]-y0)/w);si.push(SI.getX(q),SI.getY(q),SI.getZ(q),SI.getW(q));sk.push(SW.getX(q),SW.getY(q),SW.getZ(q),SW.getW(q));}idx.push(j);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(nor,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sk,4));geo.setIndex(idx);geo.computeBoundingSphere();
+ const sm=new T.SkinnedMesh(geo,ecussonMatS77(T));sm.name='ecusson';sm.frustumCulled=false;sm.castShadow=false;sm.receiveShadow=true;
+ sm.position.copy(haut.position);sm.quaternion.copy(haut.quaternion);sm.scale.copy(haut.scale);haut.parent.add(sm);sm.bind(haut.skeleton,haut.bindMatrix);return sm;}
+function ecussonMH77(T,root){try{let haut=null;root.traverse(m=>{if(!haut&&m.isSkinnedMesh&&/^(haut|robe|tenue)\d*$/.test(m.name))haut=m;});if(!haut)return null;
+ const J={};for(const b of haut.skeleton.bones)J[b.name]=b.getWorldPosition(new T.Vector3());return ecussonPeau77(T,haut,J);}catch(e){console.warn('V77 écusson',e);return null;}}
+/* personnages dessinés (2D) : le logo remplace le petit carré de couleur sur la poche */
+function ecusson2D77(x,y,w){try{return logoSvg77(logoEcole77(),{px:w,mini:true,label:'Écusson'}).replace('<svg ',`<svg x="${x}" y="${y}" `);}catch(e){return'';}}
+function logoMaj77(){try{ecussonDessin77();}catch(e){}try{if(typeof STU!=='undefined'&&STU&&STU.img)STU.img.clear();}catch(e){}}
+
+/* ---------- Bulletin : logo de l'établissement, et version anglaise pour la section anglophone ---------- */
+function renderBulletin77(m){
+ const e=S.eleves.find(x=>x.id===m.id);if(!e)return'';
+ const E=anglo(e.level),X=(fr,en)=>E?en:fr,NM=s=>esc(E?(MAT_EN[s]||MATIERES[s]||s):(MATIERES[s]||s));
+ const t=clamp(m.t|0,0,2),key=gkey(e.level,e.serie),coefs=coefsOf(key),pm=profMap(),d=S.divisions.find(x=>x.nom===e.div),em=new Map(S.eleves.map(x=>[x.id,x]));
+ const membres=d?d.ids.map(i=>em.get(i)).filter(Boolean):[e];const eff=membres.length;
+ const mmS=(x,s)=>{const a=x.notes[2*t]&&x.notes[2*t][s],b=x.notes[2*t+1]&&x.notes[2*t+1][s];return a!=null&&b!=null?(a+b)/2:(a??b??null);};
+ const moyT=x=>{if(x.trim&&x.trim[t]!=null)return x.trim[t];let a=0,c=0;for(const s in coefs){const v=mmS(x,s);if(v!=null){a+=v*coefs[s];c+=coefs[s];}}return c?a/c:null;};
+ const off=e.trim[t]!=null;
+ const cls=v=>v==null?'vi':v>=14?'ex':v>=12?'bi':v>=10?'pa':'fa';const col=v=>v==null?'#d6d3d1':v>=14?'#16a34a':v>=12?'#0284c7':v>=10?'#ca8a04':'#dc2626';
+ const ord=v=>E?(v+(v%100>=11&&v%100<=13?'th':v%10===1?'st':v%10===2?'nd':v%10===3?'rd':'th')):v===1?(e.sexe==='F'?'1re':'1er'):v+'e';
+ const appr=v=>E?(v==null?'':v>=16?'Excellent':v>=14?'Very good':v>=12?'Good':v>=10?'Fairly good':v>=8?'Poor':'Very poor'):appreciation(v);
+ const distX=v=>E?(v==null?'':v>=16?'Congratulations':v>=14?'Encouragement':v>=12?'Honour roll':v<6?'Reprimand':v<8?'Warning':''):dist(v);
+ const GRP=E?['Arts subjects','Science subjects','Other subjects']:GRP54.map(g=>g[0]);
+ let tot=0,tc=0;const lignes=[],prof=[];
+ const groupes=GRP54.map(([n,L],i)=>[GRP[i]||n,L.filter(s=>coefs[s]!=null)]);const reste=Object.keys(coefs).filter(s=>!GRP54.some(([,L])=>L.includes(s)));if(reste.length)groupes[2][1].push(...reste);
+ for(const [gn,L] of groupes){if(!L.length)continue;let gt=0,gc=0;lignes.push(`<tr class="grp"><td colspan="11">${gn}</td></tr>`);
+  for(const s of L){const c=coefs[s],a=e.notes[2*t]&&e.notes[2*t][s],b=e.notes[2*t+1]&&e.notes[2*t+1][s],mm=mmS(e,s);if(mm!=null){tot+=mm*c;tc+=c;gt+=mm*c;gc+=c;}
+   const vals=membres.map(x=>mmS(x,s)).filter(v=>v!=null),moyC=avg(vals),mn=vals.length?Math.min(...vals):null,mx=vals.length?Math.max(...vals):null,rg=mm!=null?1+vals.filter(v=>v>mm+1e-9).length:null;
+   const p=pm[S.affect&&S.affect[e.div]&&S.affect[e.div][s]];prof.push({s,mm,moyC});
+   lignes.push(`<tr><td class="mat">${NM(s)}<small>${p?esc(p.nom):X('Enseignant non affecté','No teacher assigned')}</small></td><td class="b54-sq ${a!=null&&a<10?'r':''}">${a!=null?f2(a):'—'}</td><td class="b54-sq ${b!=null&&b<10?'r':''}">${b!=null?f2(b):'—'}</td><td><span class="b54-n ${cls(mm)}">${f2(mm)}</span></td><td>${c}</td><td>${mm!=null?f2(mm*c):'—'}</td><td>${rg?ord(rg):'—'}</td><td class="b54o">${f2(moyC)}</td><td class="b54o">${mn!=null?f2(mn)+' / '+f2(mx):'—'}</td><td class="b54-ap" style="color:${col(mm)}">${appr(mm)||'—'}</td><td class="b54o"><span class="b54-bar" title="${X('Élève / moyenne de la classe','Student / class average')}"><i style="width:${mm!=null?Math.round(mm/20*100):0}%;background:${col(mm)}"></i>${moyC!=null?`<u style="left:${Math.round(moyC/20*100)}%"></u>`:''}</span></td></tr>`);}
+  lignes.push(`<tr class="st"><td>${E?'Total · '+gn.toLowerCase():'Total '+gn.toLowerCase()}</td><td></td><td></td><td><span class="b54-n ${cls(gc?gt/gc:null)}">${f2(gc?gt/gc:null)}</span></td><td>${gc}</td><td>${f2(gt)}</td><td colspan="5"></td></tr>`);}
+ const moy=tc?tot/tc:null;
+ const moys=membres.map(moyT).filter(v=>v!=null),moyCl=avg(moys),prem=moys.length?Math.max(...moys):null,dern=moys.length?Math.min(...moys):null,reus=moys.length?Math.round(moys.filter(v=>v>=10).length/moys.length*100):null;
+ const rang=off&&e.rangs[t]?e.rangs[t]:(moy!=null?1+moys.filter(v=>v>moy+1e-9).length:null);
+ const r=rng((e.id||1)*7919+t*31),jour=1+Math.floor(r()*28),mois=1+Math.floor(r()*12),an=(S.annee||2026)-e.age-(mois>8?1:0);
+ const lieux=['Douala','Yaoundé','Bafoussam','Garoua','Bamenda','Ebolowa','Bertoua','Maroua','Ngaoundéré','Buea','Kribi','Edéa','Nkongsamba','Dschang','Limbe','Kumba'];const lieu=r()<.55?REG().v:lieux[Math.floor(r()*lieux.length)];
+ const matr=`${String(S.annee||2026).slice(2)}${esc(String(REG().r).slice(0,2).toUpperCase())}${String(e.id).padStart(5,'0')}`;
+ const pp=(()=>{const A=S.affect&&S.affect[e.div]||{};const k=['FR','MATH','ANG'].find(s=>A[s]!=null)||Object.keys(A)[0];const p=k!=null&&pm[A[k]];return p?p.nom:'—';})();
+ const absJ=Math.round(e.abs*(.45+r()*.3)),retards=Math.round((1-(e.assid??.8))*12*r());
+ const dz=moy!=null?distX(moy):'';const cases=[[X('Tableau d’honneur','Honour roll'),moy!=null&&moy>=12],[X('Encouragements','Encouragement'),moy!=null&&moy>=14],[X('Félicitations','Congratulations'),moy!=null&&moy>=16],[X('Avertissement (travail)','Warning (work)'),moy!=null&&moy<8&&moy>=6],[X('Blâme (travail)','Reprimand (work)'),moy!=null&&moy<6]];
+ const ring=v=>{const p=v==null?0:clamp(v/20,0,1),C=2*Math.PI*34;return`<svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e7e5e4" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${col(v)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="44" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1917">${f2(v)}</text><text x="42" y="58" text-anchor="middle" font-size="8" fill="#78716c">/ 20</text></svg>`;};
+ const prf=prof.filter(x=>x.mm!=null);const H1=prf.length*17+18;
+ const profil=`<svg viewBox="0 0 382 ${H1}" aria-label="${X('Profil de l’élève par matière','Student profile by subject')}">${[0,5,10,15,20].map(v=>`<line x1="${110+v*11.5}" x2="${110+v*11.5}" y1="4" y2="${H1-12}" stroke="${v===10?'#a8a29e':'#eeeae2'}" stroke-dasharray="${v===10?'3 2':'0'}"/><text x="${110+v*11.5}" y="${H1-2}" font-size="7" text-anchor="middle" fill="#a8a29e">${v}</text>`).join('')}${prf.map((x,i)=>{const y=6+i*17;return`<text x="104" y="${y+9}" font-size="8.5" text-anchor="end" fill="#44403c">${esc(String(E?(MAT_EN[x.s]||MATIERES[x.s]||x.s):(MATIERES[x.s]||x.s)).slice(0,22))}</text><rect x="110" y="${y+1}" width="${(x.mm*11.5).toFixed(1)}" height="10" rx="3" fill="${col(x.mm)}"/>${x.moyC!=null?`<rect x="${(110+x.moyC*11.5-1).toFixed(1)}" y="${y-1}" width="2.2" height="14" fill="#1c1917" opacity=".7"/>`:''}<text x="${(114+x.mm*11.5).toFixed(1)}" y="${y+9}" font-size="7.5" fill="#57534e">${f2(x.mm)}</text>`;}).join('')}</svg>`;
+ const seqE=[0,1,2,3,4,5].map(i=>moyW(e.notes[i]||{},coefs)),seqC=[0,1,2,3,4,5].map(i=>avg(membres.map(x=>moyW(x.notes[i]||{},coefs)).filter(v=>v!=null)));
+ const px=i=>22+i*46,py=v=>8+(20-v)/20*92;const chemin=a=>a.map((v,i)=>v==null?null:`${px(i).toFixed(1)},${py(v).toFixed(1)}`).filter(Boolean);
+ const pE=chemin(seqE),pC=chemin(seqC);
+ const evol=`<svg viewBox="0 0 270 122" aria-label="${X('Évolution des moyennes par séquence','Averages by sequence')}"><rect x="22" y="${py(20)}" width="230" height="${py(10)-py(20)}" fill="#f0fdf4"/>${[0,5,10,15,20].map(v=>`<line x1="18" x2="256" y1="${py(v)}" y2="${py(v)}" stroke="${v===10?'#a8a29e':'#eeeae2'}" stroke-dasharray="${v===10?'3 2':'0'}"/><text x="12" y="${py(v)+3}" font-size="7" text-anchor="middle" fill="#a8a29e">${v}</text>`).join('')}
+${[0,1,2,3,4,5].map(i=>`<text x="${px(i)}" y="118" font-size="7.5" text-anchor="middle" fill="${Math.floor(i/2)===t?'#1e3a8a':'#a8a29e'}" font-weight="${Math.floor(i/2)===t?800:400}">${X('Séq.','Seq.')} ${i+1}</text>`).join('')}
+${pC.length>1?`<polyline points="${pC.join(' ')}" fill="none" stroke="#a8a29e" stroke-width="1.6" stroke-dasharray="4 3"/>`:''}${pE.length>1?`<polyline points="${pE.join(' ')}" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>`:''}${seqE.map((v,i)=>v==null?'':`<circle cx="${px(i)}" cy="${py(v)}" r="3.6" fill="${col(v)}" stroke="#fff" stroke-width="1.2"/><text x="${px(i)}" y="${py(v)-6}" font-size="7.5" text-anchor="middle" fill="#1c1917" font-weight="700">${f2(v)}</text>`).join('')}</svg>`;
+ const nomS=x=>E?(MAT_EN[x.s]||MATIERES[x.s]||x.s):(MATIERES[x.s]||x.s);
+ const forts=prf.filter(x=>x.mm>=12).sort((a,b)=>b.mm-a.mm).slice(0,2).map(nomS),faibles=prf.filter(x=>x.mm<10).sort((a,b)=>a.mm-b.mm).slice(0,3).map(nomS);
+ const bilan=E?(moy==null?'Marks pending.':moy>=16?'Excellent term, outstanding work: congratulations!':moy>=14?'Very good term, serious and consistent work.':moy>=12?'Good term: encouraging results, keep it up.':moy>=10?'Fair term: more effort is needed to make progress.':moy>=8?'Poor term: more regular work is essential.':'Very weak term: the situation is worrying and close follow-up is required.')
+  :(moy==null?'Notes en attente.':moy>=16?'Excellent trimestre, travail remarquable : félicitations !':moy>=14?'Très bon trimestre, sérieux et régulier.':moy>=12?'Bon trimestre : résultats encourageants, à poursuivre.':moy>=10?'Trimestre passable : des efforts restent nécessaires pour progresser.':moy>=8?'Trimestre insuffisant : un travail plus régulier est indispensable.':'Trimestre très faible : la situation est préoccupante, un suivi rapproché s’impose.');
+ const comm=`<b>${X('Appréciation du conseil de classe :','Class council remarks:')}</b> <q>${bilan}${forts.length?X(` Points forts : ${esc(forts.join(', '))}.`,` Strengths: ${esc(forts.join(', '))}.`):''}${faibles.length?X(` À renforcer : ${esc(faibles.join(', '))}.`,` Needs work: ${esc(faibles.join(', '))}.`):''}${e.abs>12?X(' Attention à l’assiduité.',' Attendance must improve.'):''}</q>`;
+ const A0=S.annee||2026,fins=E?[`20 December ${A0}`,`27 March ${A0+1}`,`19 June ${A0+1}`]:[`20 décembre ${A0}`,`27 mars ${A0+1}`,`19 juin ${A0+1}`];
+ const T1=['PREMIER','DEUXIÈME','TROISIÈME'][t],T2=['FIRST','SECOND','THIRD'][t];
+ const tab=`<div class="b54-tbw"><table class="b54-tb"><thead><tr><th>${X('Matière · enseignant','Subject · teacher')}</th><th>${X('Séq.','Seq.')} ${2*t+1}</th><th>${X('Séq.','Seq.')} ${2*t+2}</th><th>${X('Moy./20','Avg./20')}</th><th>Coef.</th><th>${X('M × C','A × C')}</th><th>${X('Rang','Rank')}</th><th class="b54o">${X('Moy. classe','Class avg.')}</th><th class="b54o">Min / Max</th><th>${X('Appréciation','Remark')}</th><th class="b54o">Position</th></tr></thead><tbody>${lignes.join('')}</tbody>
+<tfoot><tr class="tot"><td>${X('Total général','Grand total')}</td><td></td><td></td><td><span class="b54-n ${cls(moy)}">${f2(moy)}</span></td><td>${tc}</td><td>${f2(tot)}</td><td>${rang?ord(rang):'—'}</td><td class="b54o">${f2(moyCl)}</td><td class="b54o">${prem!=null?f2(dern)+' / '+f2(prem):'—'}</td><td colspan="2"></td></tr></tfoot></table></div>`;
+ const MEN={Passable:'Pass','Assez bien':'Fairly good','Assez Bien':'Fairly good',Bien:'Good','Très bien':'Very good','Très Bien':'Very good',Excellent:'Excellent'};
+ const mention=x=>E?(MEN[x]||x):x;
+ const dec=e.decision==='admis'?X(e.sexe==='F'?'Admise en classe supérieure':'Admis en classe supérieure','Promoted to the next class'):e.decision==='redouble'?X('Redouble','Repeats the class'):X(e.sexe==='F'?'Exclue':'Exclu','Expelled');
+ const annuel=(t===2&&(e.annuelle!=null||e.decision))||e.examen?`<div class="b54-box" style="margin-top:12px"><h4>${X('Bilan de l’année','End-of-year summary')}</h4><div class="b54-kv">${e.annuelle!=null?`<span>${X('Moyenne annuelle','Annual average')}</span><b>${f2(e.annuelle)} / 20</b>`:''}${e.decision?`<span>${X('Décision du conseil','Council decision')}</span><b>${dec}</b>`:''}${e.examen?`<span>${esc(EXAM_OF[e.level]||X('Examen','Examination'))}</span><b>${e.examen.fraude?X('Exclusion pour fraude','Expelled for malpractice'):e.examen.admis?X('Admis·e, mention ','Passed, grade ')+esc(mention(e.examen.mention)):X('Échec','Failed')} (${f2(e.examen.moy)})</b>`:''}</div></div>`:'';
+ const cur=e.appr&&e.appr[t];
+ const APPR_EN={fel:'Principal’s congratulations',enc:'Principal’s encouragement',pmf:'Can do better',avt:'Warning for work',avc:'Warning for conduct'};
+ const L=logoEcole77();
+ const blocFR=`<div><b>République du Cameroun</b><br><i>Paix – Travail – Patrie</i><br>Ministère des Enseignements secondaires<br>Délégation régionale du ${esc(REG().r)}<br>Délégation départementale du ${esc(REG().d)}</div>`;
+ const blocEN=`<div><b>Republic of Cameroon</b><br><i>Peace – Work – Fatherland</i><br>Ministry of Secondary Education<br>Regional Delegation · ${esc(REG().r)}<br>Divisional Delegation · ${esc(REG().d)}</div>`;
+ let tamp=tampon54();if(E)tamp=tamp.replace('>LE</text>','>THE</text>').replace('>PROVISEUR</text>','>PRINCIPAL</text>');
+ const corps=`${ficheTabs(m)}<div class="b54-barre b54-noprint"><div class="row" role="group" aria-label="Trimestre">${[0,1,2].map(i=>`<button class="btn sm ${i===t?'primary':''}" data-act="bul-t" data-t="${i}">${i+1}${i?'e':'er'} trimestre</button>`).join('')}</div><div class="row">${E?'<span class="chip">Section anglophone · bulletin en anglais</span>':''}<button class="btn sm" data-act="lg77-open">🛡 Logo</button><button class="btn sm" data-act="doc-print">🖨 Imprimer le bulletin</button></div></div>
+<div class="b54" style="--bc:${esc((S.tenue||DEFAULT_TENUE).bas)}"${E?' lang="en"':''}><div class="b54-guil"></div><div class="b54-lgw" aria-hidden="true">${logoSvg77(L,{px:400,sansDevise:true,nom:S.nom})}</div>${S.holo54?`<div class="b54-holo">${X('BULLETIN<br>SÉCURISÉ<br>★','SECURE<br>REPORT<br>★')}</div>`:''}
+<div class="b54-tete">${E?blocEN:blocFR}<div>${armes54(70)}</div>${E?blocFR:blocEN}</div>
+<div class="b54-ecole lg77-ec"><span class="lg77-eb">${logoSvg77(L,{px:66,nom:S.nom,label:X('Logo de l’établissement','School logo')})}</span><div>${esc(S.nom)}<small>${S.type==='public'?X('Établissement public','Government school'):X('Établissement privé laïc','Private lay school')} · ${X('B.P.','P.O. Box')} ${100+((S.annee||0)*7)%900} ${esc(REG().v)} · ${X('Année scolaire','Academic year')} ${S.annee}–${S.annee+1}</small>${L.devise?`<em class="lg77-dv">« ${esc(L.devise)} »</em>`:''}</div><span></span></div>
+<div class="b54-titre"><div>${E?`${T2.charAt(0)+T2.slice(1).toLowerCase()} term report card<span>Bulletin de notes du ${T1.toLowerCase()} trimestre</span>`:`Bulletin de notes du ${T1.toLowerCase()} trimestre<span>${T2} TERM REPORT CARD</span>`}</div></div>
+<div class="b54-id"><div class="b54-photo">${photo54(e)}</div><div class="b54-champs">
+<div class="large"><span>${X('Nom et prénoms','Full name')}</span><b>${esc(e.nom)}</b></div><div><span>${X('Matricule','Registration No.')}</span><b>${matr}</b></div>
+<div><span>${X('Sexe','Sex')}</span><b>${e.sexe==='F'?X('Féminin','Female'):X('Masculin','Male')}</b></div><div><span>${E?'Date of birth':(e.sexe==='F'?'Née le':'Né le')}</span><b>${String(jour).padStart(2,'0')}/${String(mois).padStart(2,'0')}/${an}</b></div><div><span>${X('à','Place of birth')}</span><b>${esc(lieu)}</b></div>
+<div><span>${X('Classe','Class')}</span><b>${esc(e.div||'—')}</b></div><div><span>${X('Effectif','Class size')}</span><b>${eff}</b></div><div><span>${E?'Repeater':'Redoublant'+(e.sexe==='F'?'e':'')}</span><b>${e.redouble?X('Oui','Yes'):X('Non','No')}</b></div>
+<div class="large"><span>${X('Professeur principal','Class master')}</span><b>${esc(pp)}</b></div><div><span>${X('Langue locale','Local language')}</span><b>${esc(typeof langueEleveV34==='function'?langueEleveV34(e):'—')}</b></div></div></div>
+${tab}
+<div class="b54-bas">
+<div class="b54-box"><h4>${X('Résultats du trimestre','Term results')}${off?'':`<span class="b54-prov">${X('provisoire','provisional')}</span>`}</h4><div class="b54-res">${ring(moy)}<div class="b54-kv"><span>${X('Rang','Rank')}</span><b>${rang?ord(rang)+' / '+eff:'—'}</b><span>${X('Moyenne de la classe','Class average')}</span><b>${f2(moyCl)}</b><span>${X('Moyenne du premier','Highest average')}</span><b>${f2(prem)}</b><span>${X('Moyenne du dernier','Lowest average')}</span><b>${f2(dern)}</b><span>${X('Taux de réussite','Pass rate')}</span><b>${reus!=null?reus+' %':'—'}</b></div></div></div>
+<div class="b54-box"><h4>${X('Discipline et assiduité','Conduct and attendance')}</h4><div class="b54-kv"><span>${X('Absences (heures)','Absences (hours)')}</span><b>${e.abs}</b><span>${X('dont justifiées','excused')}</span><b>${absJ}</b><span>${X('non justifiées','unexcused')}</span><b>${Math.max(0,e.abs-absJ)}</b><span>${X('Retards','Late arrivals')}</span><b>${retards}</b><span>${X('Avertissement conduite','Conduct warning')}</span><b>${cur==='avc'?X('Oui','Yes'):X('Non','No')}</b><span>${X('Consigne / exclusion','Detention / suspension')}</span><b>${e.abs-absJ>10?X('1 consigne','1 detention'):X('Néant','None')}</b></div></div>
+<div class="b54-box"><h4>${X('Travail · conseil de classe','Work · class council')}</h4><div class="b54-cases">${cases.map(([l,on])=>`<div class="b54-case ${off&&on?'on':''}"><i>${off&&on?'✕':''}</i>${l}</div>`).join('')}</div>${off?'':`<div class="small" style="color:#78716c;margin-top:6px;font-size:.68rem">${X('Décisions arrêtées en fin de trimestre.','Decisions are made at the end of the term.')}</div>`}</div></div>
+<div class="b54-graphes"><div class="b54-box"><h4>${X('Profil par matière','Profile by subject')}</h4>${profil}<div class="b54-leg"><span style="color:#16a34a">${X('Moyenne de l’élève','Student average')}</span><span style="color:#1c1917">${X('Moyenne de la classe','Class average')}</span></div></div><div class="b54-box"><h4>${X('Évolution sur l’année','Progress over the year')}</h4>${evol}<div class="b54-leg"><span style="color:#1e3a8a">${X('Élève','Student')}</span><span style="color:#a8a29e">${X('Classe','Class')}</span></div></div></div>
+<div class="b54-comm">${comm}</div>
+<div class="b54-chef"><b>${X('Appréciation du chef d’établissement :','Principal’s remarks:')}</b> ${cur?`<span class="chip ${cur==='fel'||cur==='enc'?'ok':'bad'}">${esc(E?(APPR_EN[cur]||APPR[cur]):APPR[cur])}</span>`:`<span class="b54-noprint">${apprBloc(e,t).replace(/<span class="small"><b>Appréciation du chef d’établissement :<\/b><\/span>/,'')}</span>`}${dz&&off?` <span class="chip ${moy>=12?'ok':'bad'}">${dz}</span>`:''}</div>
+${annuel}
+<div class="b54-sign"><div><div class="zone"></div>${X('Visa du parent ou tuteur','Parent or guardian’s signature')}</div><div><div class="zone">${signature54((e.id||1)*13+t)}</div>${X('Le Professeur principal','The Class Master')}<b>${esc(pp)}</b></div><div><div class="zone">${signature54(((S.annee||1)*7)+3)}${tamp}</div>${X('Le Proviseur','The Principal')}<b>${esc(S.proviseur||'')}</b></div></div>
+<div class="b54-pied"><span>${X(`Fait à ${esc(REG().v)}, le ${fins[t]}`,`Done at ${esc(REG().v)}, on ${fins[t]}`)}</span><span>${X('Bulletin n°','Report card No.')} ${matr}-T${t+1} · ${X('Toute rature ou surcharge annule ce bulletin','Any erasure or alteration voids this report card')}${S.holo54?X(' · Sécurisé par hologramme',' · Secured by hologram'):''}</span><span>${X('Il n’est délivré qu’un seul exemplaire du bulletin.','Only one copy of this report card is issued.')}</span></div></div>`;
+ return form(`Fiche élève · bulletin du ${t+1}${t?'e':'er'} trimestre`,esc(e.nom),corps,'<button class="btn primary" data-act="close-ui">Fermer</button>');}
+
+;(function(){if(typeof document==='undefined'||document.getElementById('o77css'))return;const st=document.createElement('style');st.id='o77css';st.textContent=`
+.lg77{display:block;flex:none;overflow:visible}
+.lg77-mi{display:inline-block;vertical-align:middle;margin-right:7px;line-height:0}.lg77-mi .lg77{display:inline-block}
+.k73-pl .lg77-mi{margin:0 0 2px}
+.lg77-hero{margin:0 0 6px;line-height:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.b54>.b54-lgw{position:absolute!important;left:50%;top:57%;transform:translate(-50%,-50%);opacity:.055;pointer-events:none;line-height:0;z-index:0}
+.b54-ecole.lg77-ec{display:grid;grid-template-columns:78px 1fr 78px;align-items:center;gap:8px}
+.lg77-eb{display:flex;justify-content:center}
+.lg77-dv{display:block;font:italic 600 .72rem Georgia,serif;color:#57534e;margin-top:3px;letter-spacing:.02em}
+.lg77-carte{display:flex;gap:18px;align-items:center}
+.lg77-cg{flex:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+.lg77-ed{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.lg77-ap{display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:0}
+.lg77-grand{padding:14px;border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.12),transparent 70%)}
+.lg77-us{display:flex;flex-direction:column;gap:10px;width:100%}
+.lg77-u{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}
+.lg77-ux{display:flex;align-items:center;gap:8px;font-size:.84rem;min-width:0}.lg77-ux b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg77-ux.bul{background:#fffdf6;color:#1e3a8a;border-radius:6px;padding:6px 8px;font-family:Georgia,serif}
+.lg77-ctl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lg77-t{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-top:4px}
+.lg77-opts{display:flex;flex-wrap:wrap;gap:6px}
+.lg77-opt{display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;padding:6px 4px;border-radius:10px;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.06);color:inherit;cursor:pointer;font:inherit;font-size:.66rem;line-height:1.15;text-align:center}
+.lg77-opt:hover{border-color:rgba(202,138,4,.7)}.lg77-opt.on{border-color:#ca8a04;background:rgba(202,138,4,.16);box-shadow:0 0 0 1px #ca8a04 inset}
+.lg77-opts.sym .lg77-opt{width:70px}
+.lg77-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lg77-cols input{width:100%;height:34px;padding:2px}
+.lg77-txt{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+@media (max-width:760px){.lg77-ed{grid-template-columns:1fr}.lg77-ap{position:static}.lg77-cols{grid-template-columns:1fr 1fr}.lg77-txt{grid-template-columns:1fr}.b54-ecole.lg77-ec{grid-template-columns:56px 1fr 0}.lg77-eb .lg77{width:52px;height:auto}.lg77-carte{flex-direction:column;text-align:center}.lg77-hero{display:none}}
+@media print{.b54>.b54-lgw{opacity:.07}}
+`;document.head.appendChild(st);})();
+
+/* ---------- branchements ---------- */
+/* le blason peint sur le portail, les panneaux et le drapeau du campus devient le logo de l'établissement */
+{const _bl77=blason54;blason54=function(g,cx,cy,r){try{if(EC77.cv&&EC77.ok&&EC77.ok===logoSig77()){const h=r*2.05;g.drawImage(EC77.cv,cx-h/2,cy-h/2,h,h);return;}}catch(e){}return _bl77.apply(this,arguments);};}
+{const _ov77=ouvrirVisite;ouvrirVisite=function(){const a=arguments,self=this;if(typeof V3!=='undefined'&&V3)return;let fait=false;const go=()=>{if(fait)return;fait=true;_ov77.apply(self,a);};if(typeof Image==='undefined'||(EC77.ok&&EC77.ok===logoSig77()))return go();ecussonPret77().then(go,go);};}
+setTimeout(()=>{try{if(typeof S!=='undefined'&&S)ecussonDessin77();}catch(e){}},1200);
+{const _tT77=tTenue;tTenue=function(){try{ecussonDessin77();}catch(e){}const h=_tT77.apply(this,arguments);try{return h.replace('<div class="stack" style="gap:16px">','<div class="stack" style="gap:16px">'+carteLogo77());}catch(e){console.warn('V77 tenue',e);return h;}};}
+{const _rm77=renderModal;renderModal=function(){const m=UI.modal;if(m&&m.type==='logo77'&&!S.pending){const el=document.getElementById('modal');try{el.innerHTML=renderLogo77(m);return;}catch(e){console.warn('V77 logo',e);UI.modal=null;}}return _rm77.apply(this,arguments);};}
+if(typeof document!=='undefined'&&document.addEventListener){
+ document.addEventListener('input',ev=>{const t=ev.target;if(!t||!t.dataset||!UI.logoDraft)return;
+  if(t.dataset.in==='lg77c'&&/^(c1|c2|c3|c4)$/.test(t.dataset.k)){UI.logoDraft[t.dataset.k]=String(t.value);rafraichitLogo77();}
+  else if(t.dataset.in==='lg77t'&&/^(init|devise)$/.test(t.dataset.k)){UI.logoDraft[t.dataset.k]=t.dataset.k==='init'?String(t.value).toUpperCase().slice(0,4):String(t.value).slice(0,40);rafraichitLogo77();}});
+ document.addEventListener('change',ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.in==='lg77c'&&UI.logoDraft&&UI.modal&&UI.modal.type==='logo77')render();});}
+
+setTimeout(()=>{try{
+const lgFerme77=()=>{const m=UI.modal;UI.logoDraft=null;UI.modal=m&&m.retour?m.retour:null;render();};
+A['lg77-open']=()=>{UI.logoDraft={...logoEcole77()};const prev=UI.modal&&UI.modal.type!=='logo77'?UI.modal:null;UI.modal={type:'logo77',retour:prev};render();};
+A['lg77-set']=d=>{const L=UI.logoDraft;if(!L)return;const ok={forme:LG77.formes,part:LG77.parts,symb:LG77.symb}[d.k];if(ok&&ok.includes(d.v))L[d.k]=d.v;render();};
+A['lg77-hasard']=()=>{const L=logoAuto77(String(Math.random()));L.init=init77(S.nom);UI.logoDraft=L;render();};
+A['lg77-tenue']=()=>{const L=UI.logoDraft||logoEcole77(),a=logoAuto77(S.nom,S.tenue||DEFAULT_TENUE);UI.logoDraft={...L,c1:a.c1,c2:a.c2,c3:a.c3,c4:a.c4};render();};
+A['lg77-auto']=()=>{UI.logoDraft=logoAuto77(S.nom,S.tenue||DEFAULT_TENUE);render();};
+A['lg77-annule']=lgFerme77;
+A['lg77-ok']=()=>{const L=logoValide77(UI.logoDraft);if(!L)return lgFerme77();const neuf=!S.logo;S.logo=L;S.logoAn=S.annee;
+ try{log(neuf?`Nouveau logo pour ${S.nom} : il figurera sur les bulletins, aux classements et sur la poche des tenues.`:`Le logo de l’établissement a été redessiné.`,'good');}catch(e){}
+ logoMaj77();try{save();}catch(e){}try{toast(neuf?'Logo adopté : il apparaît désormais sur les bulletins, les classements et les tenues.':'Nouveau logo enregistré.');}catch(e){}lgFerme77();};
+}catch(e){console.warn('V77 actions',e);}},0);
+
 /* ================= Actions ================= */
 const A={
  avancer,
