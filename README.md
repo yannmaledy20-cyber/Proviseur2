@@ -2,6 +2,12 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 78 : logo partagé en ligne, cachets et documents officiels
+
+- **Le logo circule en multijoueur** : votre logo accompagne la fiche de votre lycée dans la ligue en ligne et dans les codes de lycée échangés. Les autres proviseurs le voient dans leurs classements, dans la liste des rivaux, dans la ligue et au face-à-face. Il est republié dès que vous le modifiez. Les logos reçus sont vérifiés champ par champ. Une école qui n’a pas encore de logo garde un logo dessiné d’après son nom.
+- **Le logo sur les cachets du proviseur** : il est gravé d’une seule couleur au centre du cachet rond, comme sur un vrai tampon encreur. Il figure sur le cachet bleu des bulletins (« THE PRINCIPAL » pour la section anglophone) et sur le cachet de l’établissement.
+- **Le logo sur les documents officiels de l’établissement** (avis de concours, résultats des concours) : il est en couleurs dans le bandeau de l’établissement, avec la devise, et en filigrane sur la première page. Les documents des examens officiels (OBC, DECC, GCE Board) restent aux armes de l’État.
+
 ## Nouveautés de la version 77 : logos des établissements et bulletins en anglais
 
 - **Créez le logo de votre établissement** (onglet Tenue, carte « Logo de l’établissement », ou bouton « 🛡 Logo » sur un bulletin). Vous choisissez :
@@ -494,7 +500,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 59 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 60 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

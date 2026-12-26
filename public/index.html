@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 77';
+const VERSION_JEU='Version 78';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -4938,7 +4938,7 @@ function carteLycee(){
  const best=H.map(h=>h.rangReg).filter(x=>x!=null);
  return{v:1,uid:S.uid,nom:String(S.nom).slice(0,60),prov:String(S.proviseur||'').slice(0,40),type:S.type,reg:REG().r,ville:REG().v,annee:S.annee,ans:H.length,
   rep:Math.round(S.reputation),eff:S.eleves.length,taux:r1(last.taux),rd:last.rangDep??null,rn:last.rangReg??null,best:best.length?Math.min(...best):null,
-  tn:{c:S.tenue?.chemise,b:S.tenue?.bas,a:S.tenue?.acc},dev:String(S.devise||'').slice(0,60),masc:S.mascotte||'',anglo:!!S.bat.anglo,sais,maj:Date.now()};
+  tn:{c:S.tenue?.chemise,b:S.tenue?.bas,a:S.tenue?.acc},dev:String(S.devise||'').slice(0,60),masc:S.mascotte||'',anglo:!!S.bat.anglo,lg:(typeof logoValide77==='function'&&logoValide77(S.logo))||null,sais,maj:Date.now()};
 }
 /* Tout ce qui vient d'un autre joueur est vérifié champ par champ. */
 function carteValide(o){
@@ -4946,7 +4946,7 @@ function carteValide(o){
  const n=x=>{if(x==null||x==='')return null;x=+x;return isFinite(x)?x:null;},p=x=>{x=n(x);return x==null?null:clamp(x,0,100);};
  const c={uid:propre(o.uid).replace(/[^A-Za-z0-9_.:@+~-]/g,'').slice(0,64),nom:propre(o.nom).slice(0,60)||'Lycée sans nom',prov:propre(o.prov).slice(0,40),type:o.type==='prive'?'prive':'public',
   reg:propre(o.reg).slice(0,30),ville:propre(o.ville).slice(0,30),annee:n(o.annee),ans:clamp(n(o.ans)||0,0,60),rep:clamp(n(o.rep)||0,0,100),eff:clamp(n(o.eff)||0,0,20000),
-  taux:p(o.taux),rd:n(o.rd),rn:n(o.rn),best:n(o.best),tn:{c:couleurOk(o.tn?.c),b:couleurOk(o.tn?.b),a:couleurOk(o.tn?.a)},dev:propre(o.dev).slice(0,60),masc:MASCOTTES[o.masc]?o.masc:'',anglo:!!o.anglo,sais:{},maj:n(o.maj)||0};
+  taux:p(o.taux),rd:n(o.rd),rn:n(o.rn),best:n(o.best),tn:{c:couleurOk(o.tn?.c),b:couleurOk(o.tn?.b),a:couleurOk(o.tn?.a)},dev:propre(o.dev).slice(0,60),masc:MASCOTTES[o.masc]?o.masc:'',anglo:!!o.anglo,lg:(o.lg&&typeof logoValide77==='function')?logoValide77(o.lg):null,sais:{},maj:n(o.maj)||0};
  for(const [k,v] of Object.entries(o.sais&&typeof o.sais==='object'?o.sais:{}).slice(-12)){const y=n(k);if(y==null||!v||typeof v!=='object')continue;
   c.sais[y]={t:p(v.t),bepc:p(v.bepc),prob:p(v.prob),bac:p(v.bac),go:p(v.go),ga:p(v.ga),rep:clamp(n(v.rep)||0,0,100),eff:clamp(n(v.eff)||0,0,20000),rd:n(v.rd),rn:n(v.rn)};}
  return c.uid?c:null;
@@ -4979,7 +4979,7 @@ function adversaires(){
 function tauxPour(a,annee){const s=a.sais?.[annee];return s&&s.t!=null?s.t:a.taux;}
 function rivauxReels(annee){
  const R0=REG().r,dep=[],nat=[];
- for(const a of adversaires()){const t=tauxPour(a,annee);if(t==null)continue;const r={nom:'★ '+a.nom,taux:t,ami:true,uid:a.uid};(a.reg===R0?dep:nat).push(r);}
+ for(const a of adversaires()){const t=tauxPour(a,annee);if(t==null)continue;const r={nom:'★ '+a.nom,taux:t,ami:true,uid:a.uid,lg:a.lg||null,tn:a.tn,dev:a.dev};(a.reg===R0?dep:nat).push(r);}
  return{dep,nat};
 }
 /* --- Réseau (lien publié uniquement) --- */
@@ -5057,7 +5057,7 @@ function nomJoueur(uid,ecole){const n=NET.noms[uid];return n||'';}
 function puceTenue(tn){return`<span class="mu-puce" style="background:linear-gradient(135deg,${couleurOk(tn?.c)} 50%,${couleurOk(tn?.b)} 50%)"></span>`;}
 function ligneJoueur(a,i,moi){
  const nm=nomJoueur(a.uid);const enLigne=NET.peers.some(p=>p.by===a.uid||p.presence?.uid===a.uid);
- return`<tr class="${moi?'me':''}"><td class="n">${i+1}</td><td>${puceTenue(a.tn)} <b>${esc(a.nom)}</b>${enLigne?' <span class="mu-on" title="En ligne">●</span>':''}<br><span class="small muted">${nm?esc(nm)+' · ':''}${a.prov&&!nm?esc(a.prov)+' · ':''}${esc(a.reg)} · ${a.type==='prive'?'Privé':'Public'}${a.anglo?' · bilingue':''}</span></td>
+ return`<tr class="${moi?'me':''}"><td class="n">${i+1}</td><td>${typeof lgCarte77==='function'?lgCarte77(a,26):puceTenue(a.tn)} <b>${esc(a.nom)}</b>${enLigne?' <span class="mu-on" title="En ligne">●</span>':''}<br><span class="small muted">${nm?esc(nm)+' · ':''}${a.prov&&!nm?esc(a.prov)+' · ':''}${esc(a.reg)} · ${a.type==='prive'?'Privé':'Public'}${a.anglo?' · bilingue':''}</span></td>
  <td class="n">${a.taux!=null?Math.round(a.taux)+' %':'—'}</td><td class="n">${a.rep}</td><td class="n">${a.eff}</td><td class="n">${a.best??'—'}</td>
  <td class="mu-act">${moi?'<span class="small muted">vous</span>':`<button class="btn sm" data-act="mu-duel" data-uid="${esc(a.uid)}">Face-à-face</button>${NET.etat==='en-ligne'&&a.src!=='code'&&NET.ecrit!==false?` <button class="btn sm" data-act="mu-defi" data-uid="${esc(a.uid)}">Défier</button> <button class="btn sm" data-act="mu-bravo" data-uid="${esc(a.uid)}" aria-label="Applaudir">👏</button>`:''}`}</td></tr>`;
 }
@@ -5103,7 +5103,7 @@ function blocCodes(){
  ${S?`<label class="f" for="mu-code">Mon code<textarea id="mu-code" class="json" rows="3" readonly spellcheck="false">${esc(codeLycee())}</textarea></label><div class="row"><button class="btn primary" data-act="mu-copier">Copier mon code</button><span id="mu-copie" class="small vert" role="status"></span></div>`:''}
  <label class="f" for="mu-coller">Code reçu d’un ami<textarea id="mu-coller" class="json" rows="3" spellcheck="false" placeholder="Collez ici un code qui commence par PROVISEUR-"></textarea></label>
  <div class="row"><button class="btn" data-act="mu-ajouter">Ajouter ce rival</button><span id="mu-err" class="small rouge" role="alert">${esc(UI.muErr||'')}</span></div>
- ${amis.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Rival</th><th class="n">Dernier taux</th><th class="n">Réput.</th><th>Code reçu le</th><th></th></tr></thead><tbody>${amis.map(a=>`<tr><td>${puceTenue(a.tn)} <b>${esc(a.nom)}</b><br><span class="small muted">${a.prov?esc(a.prov)+' · ':''}${esc(a.reg)}</span></td><td class="n">${a.taux!=null?Math.round(a.taux)+' %':'—'}</td><td class="n">${a.rep}</td><td class="small">${new Date(a.recu||0).toLocaleDateString('fr-FR')}</td><td class="mu-act"><button class="btn sm" data-act="mu-duel" data-uid="${esc(a.uid)}">Face-à-face</button> <button class="btn sm danger" data-act="mu-retirer" data-uid="${esc(a.uid)}">Retirer</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+ ${amis.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Rival</th><th class="n">Dernier taux</th><th class="n">Réput.</th><th>Code reçu le</th><th></th></tr></thead><tbody>${amis.map(a=>`<tr><td>${typeof lgCarte77==='function'?lgCarte77(a,26):puceTenue(a.tn)} <b>${esc(a.nom)}</b><br><span class="small muted">${a.prov?esc(a.prov)+' · ':''}${esc(a.reg)}</span></td><td class="n">${a.taux!=null?Math.round(a.taux)+' %':'—'}</td><td class="n">${a.rep}</td><td class="small">${new Date(a.recu||0).toLocaleDateString('fr-FR')}</td><td class="mu-act"><button class="btn sm" data-act="mu-duel" data-uid="${esc(a.uid)}">Face-à-face</button> <button class="btn sm danger" data-act="mu-retirer" data-uid="${esc(a.uid)}">Retirer</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
 }
 function tMulti(){
  initReseau();
@@ -5127,7 +5127,7 @@ function renderDuel(m){
   return`<div class="mu-duel-l"><span class="small">${l}${inv?' (plus petit = meilleur)':''}</span>${barre(x,me.tn.b)}${barre(y,a.tn.b)}</div>`;}).join('');
  const ans=[...new Set([...Object.keys(me.sais),...Object.keys(a.sais)])].map(Number).sort((x,y)=>x-y);
  const verdict=pm>pa?`Avantage à <b>${esc(S.nom)}</b> (${pm} critères contre ${pa}).`:pa>pm?`Avantage à <b>${esc(a.nom)}</b> (${pa} critères contre ${pm}).`:'Égalité parfaite entre les deux établissements.';
- return form('Face-à-face',`${esc(S.nom)} contre ${esc(a.nom)}`,`<div class="mu-duel-tete"><div>${puceTenue(me.tn)} <b>${esc(S.nom)}</b><span class="small muted">${esc(me.reg)} · vous</span></div><div>${puceTenue(a.tn)} <b>${esc(a.nom)}</b><span class="small muted">${esc(a.reg)}${a.prov?' · '+esc(a.prov):''}${a.dev?' · « '+esc(a.dev)+' »':''}</span></div></div>
+ return form('Face-à-face',`${esc(S.nom)} contre ${esc(a.nom)}`,`<div class="mu-duel-tete"><div>${typeof lgCarte77==='function'?lgCarte77(me,26):puceTenue(me.tn)} <b>${esc(S.nom)}</b><span class="small muted">${esc(me.reg)} · vous</span></div><div>${typeof lgCarte77==='function'?lgCarte77(a,26):puceTenue(a.tn)} <b>${esc(a.nom)}</b><span class="small muted">${esc(a.reg)}${a.prov?' · '+esc(a.prov):''}${a.dev?' · « '+esc(a.dev)+' »':''}</span></div></div>
  ${barres}<p>${verdict}</p>
  ${ans.length?`<details><summary class="small">Année par année</summary><div class="scroll"><table class="tbl"><thead><tr><th>Session</th><th class="n">Vous</th><th class="n">${esc(a.nom.slice(0,18))}</th></tr></thead><tbody>${ans.map(y=>`<tr><td>${y+1}</td><td class="n">${me.sais[y]?.t!=null?Math.round(me.sais[y].t)+' %':'—'}</td><td class="n">${a.sais[y]?.t!=null?Math.round(a.sais[y].t)+' %':'—'}</td></tr>`).join('')}</tbody></table></div></details>`:''}
  <p class="small muted">Source : ${a.src==='ligue'?'ligue en ligne':'code reçu le '+new Date(a.recu||0).toLocaleDateString('fr-FR')}.</p>`,'<button class="btn primary" data-act="close-ui">Fermer</button>');
@@ -6233,7 +6233,7 @@ function cachetEtabV35(uid){const nom=String(S.nom||'').toUpperCase().slice(0,44
 function signatureV35(nom,graine){const r=realAleaS(graine||7);let d='M8 46';let x=8;for(let i=0;i<7;i++){const a=10+r()*18,h=8+r()*26;d+=` q${(a/2).toFixed(1)} ${(-h).toFixed(1)} ${a.toFixed(1)} ${(r()*10-5).toFixed(1)}`;x+=a;}d+=` q 14 14 ${(40+r()*30).toFixed(0)} -10`;
  return`<svg class="signature" viewBox="0 0 220 64" aria-label="Signature"><path d="${d}" fill="none" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M${(20+r()*40).toFixed(0)} 54 L${(150+r()*40).toFixed(0)} 50" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></svg>${nom?`<div class="sig-nom">${esc(nom)}</div>`:''}`;}
 function enteteV35(droite){return`<div class="d-entete"><div>République du Cameroun<br><i>Paix – Travail – Patrie</i><br>————<br>Ministère des Enseignements secondaires<br>————<br>${droite||'Délégation régionale du '+esc(REG().r)}</div><div class="d-arm"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="10" width="17" height="40" fill="#007a5e"/><rect x="21" y="10" width="18" height="40" fill="#ce1126"/><rect x="39" y="10" width="17" height="40" fill="#fcd116"/><text x="30" y="37" text-anchor="middle" font-size="16" fill="#fcd116">★</text></svg></div><div>Republic of Cameroon<br><i>Peace – Work – Fatherland</i><br>————<br>Ministry of Secondary Education<br>————<br>Regional Delegation for ${esc(REG().r)}</div></div>`;}
-const etabLigneV35=()=>`<div class="d-etab"><b>${esc(S.nom)}</b><span>${S.type==='public'?'Établissement public':'Établissement privé laïc'} · ${esc(REG().v)}${S.devise?` · « ${esc(S.devise)} »`:''}</span></div>`;
+const etabLigneV35=()=>typeof etabLigne78==='function'?etabLigne78():`<div class="d-etab"><b>${esc(S.nom)}</b><span>${S.type==='public'?'Établissement public':'Établissement privé laïc'} · ${esc(REG().v)}${S.devise?` · « ${esc(S.devise)} »`:''}</span></div>`;
 const piedV35=()=>`<p class="d-pied">Document de jeu · sans valeur officielle · Proviseur, ${esc(VERSION_JEU)}</p>`;
 const signBlocV35=(qualite,nom,cachet,graine)=>`<div class="d-signe"><div class="d-signe-t"><span>${esc(qualite)}</span>${signatureV35(nom,graine)}</div>${cachet}</div>`;
 /* Épreuves des concours d’entrée */
@@ -14122,8 +14122,13 @@ function logoAuto77(nom,tn){const r=alea77(h77(nom)+97),pk=a=>a[Math.floor(r()*a
  const forme=pk(LG77.formes),symb=pk(LG77.symb);let part=pk(['uni','uni','coupe','pal','bande','chef']);
  if(part!=='uni'&&part!=='chef'&&cr77(c4,c2)<3)part=r()<.5?'uni':'chef';
  return{forme,part,symb,c1,c2,c3,c4,init:init77(nom),devise:pk(DEV77)};}
-function logoEcole77(){return logoValide77(S&&S.logo)||logoAuto77((S&&S.nom)||'Lycée',(S&&S.tenue)||null);}
-function logoDe77(r){return r&&r.me?logoEcole77():logoAuto77(r&&r.nom||'');}
+function logoEcole77(){const v=logoValide77(S&&S.logo);if(v)return v;const a=logoAuto77((S&&S.nom)||'Lycée',(S&&S.tenue)||null);if(S&&S.devise)a.devise=String(S.devise).replace(/[<>"`]/g,'').slice(0,40);return a;}
+/* logo d'un établissement du classement : le vôtre, celui qu'un joueur réel a partagé, ou un logo dessiné d'après le nom */
+function logoDe77(r){if(!r)return logoAuto77('');if(r.me)return logoEcole77();const v=r.lg&&logoValide77(r.lg);if(v)return v;
+ if(r.uid&&typeof adversaires==='function'){try{const a=adversaires().find(x=>x.uid===r.uid);if(a)return logoCarte77(a);}catch(e){}}
+ return logoAuto77(String(r.nom||'').replace(/^★\s*/,''));}
+function logoCarte77(a){if(!a)return logoAuto77('');try{if(typeof S!=='undefined'&&S&&(a.uid===S.uid||(typeof NET!=='undefined'&&NET.uid&&a.uid===NET.uid)))return logoEcole77();}catch(e){}
+ const v=a.lg&&logoValide77(a.lg);if(v)return v;const tn=a.tn&&a.tn.b?{chemise:a.tn.c||'#ffffff',bas:a.tn.b,acc:a.tn.a||'#facc15'}:null;const L=logoAuto77(String(a.nom||''),tn);if(a.dev)L.devise=String(a.dev).slice(0,40);return L;}
 function partSvg77(L){const c=L.c2;switch(L.part){case'coupe':return`<rect x="-5" y="-5" width="110" height="60" fill="${c}"/>`;case'pal':return`<rect x="-5" y="-5" width="35" height="125" fill="${c}"/><rect x="70" y="-5" width="35" height="125" fill="${c}"/>`;case'bande':return`<rect x="-30" y="43" width="160" height="24" fill="${c}" transform="rotate(38 50 55)"/>`;case'chef':return`<rect x="-5" y="-5" width="110" height="29" fill="${c}"/>`;}return'';}
 function sym77(k,I,F){
  switch(k){
@@ -14142,8 +14147,9 @@ function sym77(k,I,F){
  return'';}
 /* SVG du logo · o : {px, mini (sans texte), sansDevise, nom (texte du sceau rond), label, cls, style} */
 function logoSvg77(L0,o){o=o||{};const L=logoValide77(L0)||logoAuto77('Lycée'),id='lg77_'+(++LG77.n),mini=!!o.mini,rond=L.forme==='rond',P=LG77P[L.forme]||LG77P.ecu;
- const px=o.px||64,rib=!mini&&!rond&&!!L.devise&&!o.sansDevise,vb=rib?[-9,-2,118,124]:[-2,-2,104,114],h=Math.round(px*vb[3]/vb[2]),I=L.c4,F=L.c1;let c='';
- if(rond){const k=ct77(L.c3);
+ const mono=o.mono||null,px=o.px||64,rib=!mono&&!mini&&!rond&&!!L.devise&&!o.sansDevise,vb=rib?[-9,-2,118,124]:[-2,-2,104,114],h=Math.round(px*vb[3]/vb[2]),I=mono||L.c4,F=mono?'none':L.c1;let c='';
+ if(mono){c=rond?`<circle cx="50" cy="55" r="46" fill="none" stroke="${mono}" stroke-width="4"/><circle cx="50" cy="55" r="38" fill="none" stroke="${mono}" stroke-width="1.4"/>`:`<path d="${P}" fill="none" stroke="${mono}" stroke-width="5" stroke-linejoin="round"/><path d="${P}" fill="none" stroke="${mono}" stroke-width="1.3" transform="translate(50 55) scale(.84) translate(-50 -55)"/>`;}
+ else if(rond){const k=ct77(L.c3);
   c=`<clipPath id="${id}c"><circle cx="50" cy="55" r="34"/></clipPath><circle cx="50" cy="55" r="47" fill="${L.c3}"/><circle cx="50" cy="55" r="34" fill="${L.c1}"/><g clip-path="url(#${id}c)">${partSvg77(L)}</g><circle cx="50" cy="55" r="34" fill="none" stroke="${k}" stroke-width="1" opacity=".7"/>`;
   if(!mini){const nom=String(o.nom||'').toUpperCase().slice(0,34),dv=String(L.devise||'').toUpperCase().slice(0,30);
    c+=`<circle cx="50" cy="55" r="45" fill="none" stroke="${k}" stroke-width=".8" opacity=".6"/><path id="${id}h" d="M11.5 55A38.5 38.5 0 0 1 88.5 55" fill="none"/><path id="${id}b" d="M7.5 55A42.5 42.5 0 0 0 92.5 55" fill="none"/>`;
@@ -14282,7 +14288,7 @@ ${pC.length>1?`<polyline points="${pC.join(' ')}" fill="none" stroke="#a8a29e" s
  const L=logoEcole77();
  const blocFR=`<div><b>République du Cameroun</b><br><i>Paix – Travail – Patrie</i><br>Ministère des Enseignements secondaires<br>Délégation régionale du ${esc(REG().r)}<br>Délégation départementale du ${esc(REG().d)}</div>`;
  const blocEN=`<div><b>Republic of Cameroon</b><br><i>Peace – Work – Fatherland</i><br>Ministry of Secondary Education<br>Regional Delegation · ${esc(REG().r)}<br>Divisional Delegation · ${esc(REG().d)}</div>`;
- let tamp=tampon54();if(E)tamp=tamp.replace('>LE</text>','>THE</text>').replace('>PROVISEUR</text>','>PRINCIPAL</text>');
+ const tamp=typeof tampon77==='function'?tampon77(E):tampon54();
  const corps=`${ficheTabs(m)}<div class="b54-barre b54-noprint"><div class="row" role="group" aria-label="Trimestre">${[0,1,2].map(i=>`<button class="btn sm ${i===t?'primary':''}" data-act="bul-t" data-t="${i}">${i+1}${i?'e':'er'} trimestre</button>`).join('')}</div><div class="row">${E?'<span class="chip">Section anglophone · bulletin en anglais</span>':''}<button class="btn sm" data-act="lg77-open">🛡 Logo</button><button class="btn sm" data-act="doc-print">🖨 Imprimer le bulletin</button></div></div>
 <div class="b54" style="--bc:${esc((S.tenue||DEFAULT_TENUE).bas)}"${E?' lang="en"':''}><div class="b54-guil"></div><div class="b54-lgw" aria-hidden="true">${logoSvg77(L,{px:400,sansDevise:true,nom:S.nom})}</div>${S.holo54?`<div class="b54-holo">${X('BULLETIN<br>SÉCURISÉ<br>★','SECURE<br>REPORT<br>★')}</div>`:''}
 <div class="b54-tete">${E?blocEN:blocFR}<div>${armes54(70)}</div>${E?blocFR:blocEN}</div>
@@ -14359,8 +14365,34 @@ A['lg77-auto']=()=>{UI.logoDraft=logoAuto77(S.nom,S.tenue||DEFAULT_TENUE);render
 A['lg77-annule']=lgFerme77;
 A['lg77-ok']=()=>{const L=logoValide77(UI.logoDraft);if(!L)return lgFerme77();const neuf=!S.logo;S.logo=L;S.logoAn=S.annee;
  try{log(neuf?`Nouveau logo pour ${S.nom} : il figurera sur les bulletins, aux classements et sur la poche des tenues.`:`Le logo de l’établissement a été redessiné.`,'good');}catch(e){}
- logoMaj77();try{save();}catch(e){}try{toast(neuf?'Logo adopté : il apparaît désormais sur les bulletins, les classements et les tenues.':'Nouveau logo enregistré.');}catch(e){}lgFerme77();};
+ logoMaj77();try{save();}catch(e){}try{if(S.ligueOn&&typeof publierLigue==='function')publierLigue(true);}catch(e){}try{toast(neuf?'Logo adopté : il apparaît désormais sur les bulletins, les classements et les tenues.':'Nouveau logo enregistré.');}catch(e){}lgFerme77();};
 }catch(e){console.warn('V77 actions',e);}},0);
+
+/* ================= V78 : logo partagé en multijoueur, cachets et documents officiels ================= */
+function lgCarte77(a,px){return`<span class="lg77-mi">${logoSvg77(logoCarte77(a),{px:px||22,mini:true,label:'Logo · '+(a&&a.nom||'')})}</span>`;}
+/* le logo dans un cachet : gravé d'une seule couleur, comme un vrai tampon encreur */
+function logoTampon78(px,coul){return logoSvg77(logoEcole77(),{px,mono:coul,sansDevise:true});}
+/* cachet rond du bulletin (encre bleue) */
+function tampon77(E){const v=esc(String(S.nom||'').toUpperCase().slice(0,38)),vi=esc(String(REG().v).toUpperCase()),B='#1d4ed8';
+ return`<svg viewBox="0 0 140 140" width="96" height="96" style="transform:translate(-20%,-52%) rotate(-14deg);opacity:.8" aria-hidden="true"><defs><path id="b77c1" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+<circle cx="70" cy="70" r="66" fill="none" stroke="${B}" stroke-width="4"/><circle cx="70" cy="70" r="40" fill="none" stroke="${B}" stroke-width="2"/>
+<text font-size="11.5" font-weight="800" fill="${B}" letter-spacing="1"><textPath href="#b77c1" startOffset="0">${v} · ${vi} ·</textPath></text>
+<g transform="translate(53 34)">${logoTampon78(34,B)}</g>
+<text x="70" y="85" text-anchor="middle" font-size="8" font-weight="900" fill="${B}">${E?'THE':'LE'}</text><text x="70" y="95" text-anchor="middle" font-size="8.4" font-weight="900" fill="${B}" letter-spacing=".3">${E?'PRINCIPAL':'PROVISEUR'}</text></svg>`;}
+/* cachet de l'établissement sur les documents officiels (avis et résultats des concours) */
+cachetEtabV35=function(uid){const nom=String(S.nom||'').toUpperCase().slice(0,44),v=String(REG().v||'').toUpperCase();
+ return`<svg class="cachet etab" viewBox="0 0 200 200" role="img" aria-label="Cachet de l’établissement"><defs><path id="ce${uid}" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="95" stroke-width="4"/><circle cx="100" cy="100" r="89" stroke-width="1.2"/><circle cx="100" cy="100" r="56" stroke-width="2"/></g><text font-size="13" font-weight="700" fill="currentColor"><textPath href="#ce${uid}" textLength="452" lengthAdjust="spacing">${esc(nom)} ★ ${esc(v)} ★</textPath></text><g transform="translate(76 50)">${logoTampon78(48,'currentColor')}</g><text x="100" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">LE PROVISEUR</text><text x="100" y="134" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">${S.type==='public'?'MINESEC':'PRIVÉ LAÏC'}</text></svg>`;};
+/* bandeau de l'établissement en tête des documents officiels, avec le logo en couleurs et un filigrane */
+function etabLigne78(){const L=logoEcole77();
+ return`<div class="d-lgw" aria-hidden="true">${logoSvg77(L,{px:360,mini:true})}</div><div class="d-etab d-etab78"><span class="d-lg">${logoSvg77(L,{px:58,nom:S.nom,sansDevise:true})}</span><div><b>${esc(S.nom)}</b><span>${S.type==='public'?'Établissement public':'Établissement privé laïc'} · ${esc(REG().v)}${L.devise?` · « ${esc(L.devise)} »`:''}</span></div><span class="d-lg"></span></div>`;}
+(function(){try{if(typeof document==='undefined'||!document.head||document.getElementById('o78css'))return;const st=document.createElement('style');st.id='o78css';st.textContent=`
+.d-etab78{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px}
+.d-etab78 .d-lg{line-height:0;display:flex;justify-content:center}
+.doc-a4>.d-lgw{position:absolute!important;left:50%;top:92mm;transform:translateX(-50%);opacity:.055;pointer-events:none;z-index:0;line-height:0}
+.doc-a4:has(>.d-lgw) .d-fili72{display:none}
+.mu-lg{display:inline-flex;vertical-align:middle;margin-right:4px}
+.bulhead .lg78-bh{float:left;margin-right:8px;line-height:0}
+@media print{.doc-a4>.d-lgw{opacity:.06}}`;document.head.appendChild(st);}catch(e){}})();
 
 /* ================= Actions ================= */
 const A={
@@ -14942,7 +14974,7 @@ function renderBulletin(m){
  }).join('');
  const moy=tc?tot/tc:null;
  const off=e.trim[t]!=null;
- const body=ficheTabs(m)+`<div class="bulhead"><div>République du Cameroun<br><span class="devise">Paix – Travail – Patrie</span><br>Ministère des Enseignements secondaires</div><div>${esc(S.nom)}<br>${esc(REG().v)}<br>Année scolaire ${S.annee}–${S.annee+1}</div></div>
+ const body=ficheTabs(m)+`<div class="bulhead"><div>République du Cameroun<br><span class="devise">Paix – Travail – Patrie</span><br>Ministère des Enseignements secondaires</div><div>${typeof logoSvg77==='function'?`<span class="lg78-bh">${logoSvg77(logoEcole77(),{px:40,mini:true})}</span>`:''}${esc(S.nom)}<br>${esc(REG().v)}<br>Année scolaire ${S.annee}–${S.annee+1}</div></div>
  <div class="row between small"><span><b>${esc(e.nom)}</b> · ${e.sexe==='F'?'Née':'Né'} il y a ${e.age} ans · ${e.redouble?'Redoublant·e':'Nouveau·elle'} · Langue locale : ${esc(langueEleveV34(e))}</span><span>Classe : <b>${e.div}</b> · Effectif : ${d?.ids.length||'—'}</span></div>
  <div class="row">${[0,1,2].map(i=>`<button class="btn sm ${i===t?'primary':''}" data-act="bul-t" data-t="${i}">${i+1}${i?'e':'er'} trimestre</button>`).join('')}</div>
  <div class="scroll"><table class="tbl"><thead><tr><th>Matière</th><th class="n">Séq.${2*t+1}</th><th class="n">Séq.${2*t+2}</th><th class="n">Moy./20</th><th class="n">Coef.</th><th class="n">Moy.×coef.</th><th>Enseignant</th><th>Appréciation</th><th>Évolution</th></tr></thead><tbody>${rows}</tbody>
