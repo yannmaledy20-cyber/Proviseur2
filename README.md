@@ -2,6 +2,15 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 80 : emploi du temps
+
+- **Nouvel onglet « Emploi du temps »** (sous « Classes ») : une grille de 5 jours × 8 heures de 55 minutes (7 h 30 – 15 h 30, récréation à 10 h 15, pause à 13 h 15) pour chaque classe.
+- **Modification libre** : choisissez une matière dans la palette, puis cliquez sur les cases ; la gomme ou un second clic libère l’heure. Pour chaque matière, la palette montre l’enseignant et les heures placées par rapport aux heures conseillées (tirées des coefficients).
+- **Génération automatique** pour une classe ou pour tout le lycée. Elle répartit les matières sur la semaine (au plus 2 heures par jour, les grosses matières le matin), évite les conflits d’enseignants et ne met pas plus de 2 classes en EPS en même temps.
+- **Contrôles** : un enseignant placé dans deux classes à la même heure est signalé en rouge, avec le nombre de conflits par classe. La vue « Par enseignant » montre la semaine de chaque professeur.
+- **Visite 3D** : chaque salle montre le cours prévu à l’heure de la visite, avec son professeur au tableau, et le nom de la salle indique le cours. Une classe en EPS quitte sa salle et joue sur le terrain avec son professeur d’EPS. Sans enseignant affecté, ou pendant une heure libre, les élèves sont seuls en classe. La visite suit l’heure réelle ; vous pouvez aussi choisir un jour et une heure dans l’onglet, puis visiter. Un badge en haut de la visite rappelle le créneau.
+- Pendant les **semaines d’évaluation**, la visite montre les compositions, comme avant : l’emploi du temps ne s’applique qu’aux semaines de cours.
+
 ## Nouveautés de la version 79 : nouveau menu principal
 
 - **Fond d’écran cinématographique** : la cour du lycée à l’heure dorée, rendue spécialement pour le menu. Soleil couchant à contre-jour entre les palmiers, longues ombres sur la latérite, flaques qui reflètent le bâtiment et le drapeau, mont Cameroun dans la brume, élèves en uniforme. Une version portrait est cadrée pour les téléphones.
@@ -507,7 +516,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 61 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 62 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

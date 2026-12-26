@@ -3475,7 +3475,7 @@ function initVisite(ov){
   box(w+.6,.25,d+.6,'toit|#8d939c',cx,h+.12,cz);if(REALV)V3.plafonds.push({cx,cz,w,d,y:h-.01});box(w+.7,.36,.1,tn.acc,cx,h+.02,z0-.33);box(w+.7,.36,.1,tn.acc,cx,h+.02,z0+d+.33);box(.1,.36,d+.7,tn.acc,x0-.33,h+.02,cz);box(.1,.36,d+.7,tn.acc,x0+w+.33,h+.02,cz);
   const sp=porte==='N'?[cx,z0-.4]:porte==='S'?[cx,z0+d+.4]:porte==='W'?[x0-.4,cz]:[x0+w+.4,cz];
   {const _sp=panneau([nom,sousTitre||''].filter(Boolean),sp[0],h+.9,sp[1],3.6,.9);V3.bat44.push({x0,z0,w,d,porte,y0:0,h,nom,sous:sousTitre,cls:/^(Salle|Classroom) /.test(nom),sp:_sp});}
-  zones.push({nom:sousTitre?`${nom} · ${sousTitre}`:nom,a:x0,b:x0+w,c:z0,d:z0+d});
+  zones.push({nom:sousTitre?`${nom} · ${sousTitre}${typeof coursSous80==='function'?coursSous80(sousTitre):''}`:nom,a:x0,b:x0+w,c:z0,d:z0+d});
   const f=porte==='N'?[0,1]:porte==='S'?[0,-1]:porte==='W'?[1,0]:[-1,0];
   return{cx,cz,w,d,f,L:porte==='N'||porte==='S'?d:w,Wd:porte==='N'||porte==='S'?w:d};
  }
@@ -3843,12 +3843,12 @@ function initVisite(ov){
   const R0=R0de(r),y0=r.f*HF;V3.ventilos.push({x:R0.cx,z:R0.cz,y:y0+HF-.15});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(['Leçon : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,y0+1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
   if(typeof ecrit51==='function'){const [qx,qz]=pt(R0,0,-R0.L/2-.108);ecrit51(scene,[`Salle ${i+1}`,d.nom],qx,y0+2.96,qz,rotF(R0.f)+Math.PI,2.3);}else{const [px,pz]=pt(R0,0,-R0.L/2-.45);panneau([`Salle ${i+1}`,d.nom],px,y0+3.95,pz,3.4,.85);}
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});if(!pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(y0||0)+(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
+  const L=(typeof epsNow80==='function'&&epsNow80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0,box,REALV,V3,walls,f:r.f});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(y0||0)+(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;
    assis66.push({x,z,y0,f:r.f,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
-  const fr=EXC70()?null:pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
+  const fr=EXC70()?null:pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
   if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});g.position.y+=y0;g.userData.etage=r.f;try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0,R0,tn});}catch(e){console.warn(e);}
-  zones.unshift({nom:`Salle ${i+1} · ${d.nom}`,a:r.x0,b:r.x0+r.w,c:r.z0,d:r.z0+r.d,f:r.f});
+  zones.unshift({nom:`Salle ${i+1} · ${d.nom}${typeof coursZone80==='function'?coursZone80(d):''}`,a:r.x0,b:r.x0+r.w,c:r.z0,d:r.z0+r.d,f:r.f});
  }
 
  /* --- Salles de classe --- */
@@ -3862,9 +3862,9 @@ function initVisite(ov){
  const coul=['#cbd5e1','#bfdbfe','#fde68a','#bbf7d0','#fecaca','#e9d5ff'];
  divs.forEach((d,i)=>{const an=i>=frD.length;if(LIB&&!an){meublerLibre(LIB[i],d,i);return;}const [x0,z0,w,dd,pc]=an?SLX[i-frD.length]:slots[i];const R0=salle(x0,z0,w,dd,pc,an?`Classroom ${i-frD.length+1}`:`Salle ${i+1}`,coul[i%coul.length],d.nom);V3.ventilos.push({x:R0.cx,z:R0.cz,y:3.2});
   const [bx,bz]=pt(R0,0,R0.L/2-.12);const tab=new T.Mesh(new T.PlaneGeometry(3.4,1.3),new T.MeshBasicMaterial({map:texte([d.nom,pick(anglo(d.level)?['Lesson 4: Quadratic equations','Comprehension passage','Photosynthesis','Newton’s laws of motion','Essay writing','Revision: Sequence '+(S.seqFaites+1)]:['Leçon 4 : les fonctions','Dictée préparée','La photosynthèse','Les forces','Résumé de texte','Révisions : séquence '+(S.seqFaites+1)])],512,200,'#14532d','#f8fafc',40)}));tab.position.set(bx,1.6,bz);tab.rotation.y=rotF(R0.f)+Math.PI;scene.add(tab);
-  const L=d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});if(!pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
+  const L=(typeof epsNow80==='function'&&epsNow80(d))?[]:d.ids.map(id=>em.get(id)).filter(Boolean);const PL66=bancs66({R0,n:L.length,pt,rot:rotF(R0.f),y0:0,box,REALV,V3,walls});if(!pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]])for(const q of PL66.uv){const [cx,cz]=pt(R0,q.u,q.v+.42);cahiers66.push({x:cx,z:cz,y:(q.y!=null?q.y:.768),ry:rotF(R0.f)+Math.PI});}
   L.forEach((e,j)=>{const s66=PL66.places[j];if(!s66)return;const [x,z]=s66;assis66.push({x,z,y0:0,o:{...eleveOpts(e),assis:true,rot:rotF(R0.f)}});});
-  const fr=EXC70()?null:pm[S.affect[d.nom]?.[Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
+  const fr=EXC70()?null:pm[S.affect[d.nom]?.[typeof matSalle80==='function'?matSalle80(d):Object.keys(coefsOf(d.key))[0]]];if(EXC70())try{corr70({R0,PL66,pt,rot:rotF(R0.f),y0:typeof y0!=='undefined'?y0:0,f:typeof r!=='undefined'&&r&&r.f!=null?r.f:undefined,tab,texte,perso3,adulteOpts,d,i});}catch(e){console.warn('V70 correction',e);}
   if(fr){const [tx,tz]=pt(R0,1.4,R0.L/2-1);const g=perso3(tx,tz,{...adulteOpts(fr.nom,MATIERES[fr.mat],fr.id),rot:rotF(R0.f)+Math.PI,id:fr.id,type3:'prof'});try{profClasseV35(g,{pt:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tab,scene,mat:fr.mat,div:d.nom,en:anglo(d.level),n:L.length,pl66:PL66});}catch(e){console.warn(e);}}try{decorSalleV35({T,scene,box,P:(u,v)=>pt(R0,u,v),rot:rotF(R0.f),y0:0,R0,tn});}catch(e){console.warn(e);}
  });
  try{fin66({T,scene,persons,clickables,perso3,L:assis66,cah:cahiers66});}catch(e){console.warn('V66 élèves assis',e);}
@@ -3918,14 +3918,14 @@ function initVisite(ov){
   }}
  /* Partie de football */
  {const tx=S.bat.terrain?18:-15,tz=S.bat.terrain?2:-3,W2=S.bat.terrain?11:7,D2=S.bat.terrain?6:4;const J=[];
-  for(let i=0;i<8;i++){const e=prochain();if(!e)break;J.push(perso3(tx+(R()-.5)*W2*1.6,tz+(R()-.5)*D2*1.6,eleveOpts(e,{chemise:i%2?'#f8fafc':tn.acc,type:'aucun',cravate:false,sous:`${e.div||e.level} · football`})));}
+  const EPS80=typeof epsEleves80==='function'?epsEleves80(dispo,di):null;if(EPS80)di=EPS80.di;for(let i=0;i<(EPS80?EPS80.L.length:8);i++){const e=EPS80?EPS80.L[i]:prochain();if(!e)break;J.push(perso3(tx+(R()-.5)*W2*1.6,tz+(R()-.5)*D2*1.6,eleveOpts(e,{chemise:i%2?'#f8fafc':tn.acc,type:'aucun',cravate:false,sous:`${e.div||e.level} · ${EPS80?'EPS':'football'}`})));}if(EPS80&&EPS80.prof){try{const p=EPS80.prof;perso3(tx-W2-1.2,tz+.5,{...adulteOpts(p.nom,MATIERES.EPS,p.id),rot:Math.PI/2,id:p.id,type3:'prof'});}catch(e){console.warn('V80 EPS',e);}}
   if(J.length){const ballon=new T.Mesh(new T.SphereGeometry(.14,12,8),M('#f8fafc'));ballon.userData.dyn=true;ballon.position.set(tx,.14,tz);scene.add(ballon);let cible=J[0],tp=0;
    V3.anims.push((tt,dt)=>{tp+=dt;if(tp>1.8){tp=0;cible=J[Math.floor(R()*J.length)];}
     ballon.position.x+=(cible.position.x-ballon.position.x)*Math.min(1,dt*2.2);ballon.position.z+=(cible.position.z-ballon.position.z)*Math.min(1,dt*2.2);ballon.position.y=.14+Math.abs(Math.sin(tt*4))*.15;
     J.forEach((g,i)=>{const u=g.userData;if(u.faute||u.cible||!g.visible)return;const ox=g===cible?0:Math.cos(i*.8+tt*.3)*2.6,oz=g===cible?0:Math.sin(i*1.3+tt*.4)*1.8;
      const gx=clamp(ballon.position.x+ox,tx-W2,tx+W2),gz=clamp(ballon.position.z+oz,tz-D2,tz+D2),dx=gx-g.position.x,dz=gz-g.position.z,dd=Math.hypot(dx,dz);
      if(dd>.25){const st=Math.min(dd,2.7*dt);g.position.x+=dx/dd*st;g.position.z+=dz/dd*st;g.rotation.y=Math.atan2(dx,dz);u.jambes.forEach((l,k)=>l.rotation.x=Math.sin(tt*10+k*Math.PI)*.55);}else u.jambes.forEach(l=>l.rotation.x=0);});});
-   zones.push({nom:'Partie de football',a:tx-W2-1,b:tx+W2+1,c:tz-D2-1,d:tz+D2+1});}}
+   zones.push({nom:EPS80?`Cours d’EPS · ${EPS80.divs}`:'Partie de football',a:tx-W2-1,b:tx+W2+1,c:tz-D2-1,d:tz+D2+1});}}
  /* Exécution des sanctions */
  const allerVers=(g,x,z,fin)=>{g.userData.cible={x,z,fin};retirerP(g);};
  V3.anims.push((tt,dt)=>{for(const k in V3.parId){const g=V3.parId[k],u=g.userData;if(!u.cible)continue;const dx=u.cible.x-g.position.x,dz=u.cible.z-g.position.z,d=Math.hypot(dx,dz);
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 79';
+const VERSION_JEU='Version 80';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -6394,7 +6394,7 @@ function tableauChalkV35(T,tab,titre){const cv=document.createElement('canvas');
 function profClasseV35(g,ctx){
  if(!g||!ctx||typeof V3==='undefined'||!V3)return;const T=THREE;const P=ctx.pt,rot=ctx.rot,y0=ctx.y0||0,R0=ctx.R0;
  const mat=ctx.mat||'MATH',EN=!!ctx.en,L=(EN?LECONS_EN_V35[mat]||LECONS_EN_V35.MATH:LECONS_V35[mat]||LECONS_V35.MATH).slice();
- const chalk=tableauChalkV35(T,ctx.tab,`${ctx.div} · ${dateSem(Math.max(1,Math.min(36,S.semaine||1))).toLocaleDateString(EN?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'})}`);chalk.lignes=L;
+ const chalk=tableauChalkV35(T,ctx.tab,`${ctx.div} · ${(typeof dateEdt80==='function'?dateEdt80():dateSem(Math.max(1,Math.min(36,S.semaine||1)))).toLocaleDateString(EN?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'})}`);chalk.lignes=L;
  const n=ctx.n||0,cols=Math.min(4,Math.max(1,n)),rows=Math.ceil(n/4),pas=(R0.Wd-2.8)/3;
  const desk=j=>{if(ctx.pl66&&ctx.pl66.desk[j])return ctx.pl66.desk[j];const c=j%4,r=Math.floor(j/4),u=-(R0.Wd/2-1.4)+c*pas,v=R0.L/2-2.7-r*1.25;return{u,v};};
  const vFront=R0.L/2-1.75,vBack=R0.L/2-2.7-(rows-1)*1.25-.85;
@@ -14712,6 +14712,194 @@ html body .titre-ecran.v79 .v79-panneau .te-btn.primaire b,html body .titre-ecra
 `;
 function css79(){if(typeof document==='undefined'||!document.head||document.getElementById('css79'))return;const s=document.createElement('style');s.id='css79';s.textContent=CSS79;document.head.appendChild(s);}
 
+
+/* ================= V80 : emploi du temps des classes, modifiable, respecté pendant la visite 3D ================= */
+/* 5 jours × 8 heures de 55 min (7 h 30 – 15 h 30, récréation 10 h 15 – 10 h 30, pause 13 h 15 – 13 h 40).
+   S.edt80[nom de la division] = 40 cases (clé de matière ou null). Les semaines d'évaluation gardent les compositions. */
+const J80=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],NP80=8,NC80=40;
+const H80=[[450,'7 h 30','8 h 25'],[505,'8 h 25','9 h 20'],[560,'9 h 20','10 h 15'],[630,'10 h 30','11 h 25'],[685,'11 h 25','12 h 20'],[740,'12 h 20','13 h 15'],[820,'13 h 40','14 h 35'],[875,'14 h 35','15 h 30']];
+const COUL80={LL:'#a16207',FR:'#2563eb',ANG:'#dc2626',MATH:'#7c3aed',PCT:'#0891b2',SVT:'#16a34a',HG:'#b45309',ECM:'#64748b',LV2:'#db2777',LIT:'#9333ea',PHILO:'#4f46e5',INFO:'#0d9488',EPS:'#ea580c'};
+const COURT80={FR:'Français',ANG:'Anglais',MATH:'Maths',PCT:'Physique-Chimie',SVT:'SVT',HG:'Histoire-Géo',ECM:'Éduc. civique',LV2:'Langue vivante 2',LIT:'Littérature',PHILO:'Philosophie',INFO:'Informatique',EPS:'EPS'};
+const EDT80={now:null};
+const nomMat80=k=>COURT80[k]||(typeof MATIERES!=='undefined'&&MATIERES[k])||(k==='LL'?'Langues locales':k);
+const heures80=(k,c)=>k==='EPS'?2:Math.max(1,Math.min(6,Math.round(+c||1)+1));
+function conseil80(d){const co=coefsOf(d.key),o={};let t=0;for(const k in co){o[k]=heures80(k,co[k]);t+=o[k];}
+ while(t>34){const k=Object.keys(o).sort((a,b)=>o[b]-o[a])[0];if(!k||o[k]<=1)break;o[k]--;t--;}return o;}
+function profDe80(d,k){if(!k)return null;const id=S.affect[d.nom]?.[k];return id==null?null:S.profs.find(p=>p.id===id)||null;}
+const nomCourt80=p=>{if(!p)return'';const m=String(p.nom).split(' ');return(m[0]+' '+(m[1]||'')).trim();};
+/* occupation des enseignants et du terrain dans les autres classes */
+function occupe80(sauf){const B={eps:{}};for(const d of S.divisions){if(d.nom===sauf)continue;const g=S.edt80&&S.edt80[d.nom];if(!Array.isArray(g))continue;const af=S.affect[d.nom]||{};
+ for(let i=0;i<NC80;i++){const m=g[i];if(!m)continue;const p=af[m];if(p!=null)(B[p]||(B[p]={}))[i]=d.nom;if(m==='EPS')B.eps[i]=(B.eps[i]||0)+1;}}return B;}
+function genEdt80(d){
+ const co=coefsOf(d.key),H=conseil80(d),af=S.affect[d.nom]||{},B=occupe80(d.nom),g=Array(NC80).fill(null);
+ const ordre=Object.keys(H).sort((a,b)=>H[b]-H[a]||(co[b]||0)-(co[a]||0));
+ for(const k of ordre){const p=af[k];
+  for(let h=0;h<H[k];h++){let best=-1,bs=-1e9;
+   for(let i=0;i<NC80;i++){if(g[i])continue;if(p!=null&&B[p]&&B[p][i])continue;const j=Math.floor(i/NP80),q=i%NP80;
+    if(k==='EPS'&&((B.eps[i]||0)>=2||q===5))continue;
+    let n=0;for(let x=j*NP80;x<j*NP80+NP80;x++)if(g[x]===k)n++;if(n>=2)continue;
+    const adj=(q>0&&g[i-1]===k)||(q<NP80-1&&g[i+1]===k);
+    let sc=n===0?3:adj?1.2:-6;if((co[k]||0)>=3&&q<5)sc+=1;if(q>=6)sc-=1.1;if(q===5)sc-=.4;sc+=Math.random()*.7;
+    if(sc>bs){bs=sc;best=i;}}
+   if(best>=0&&bs>-5)g[best]=k;}}
+ return g;}
+function edtDe80(d){if(!S.edt80||typeof S.edt80!=='object'||Array.isArray(S.edt80))S.edt80={};
+ const co=coefsOf(d.key);let g=S.edt80[d.nom];
+ if(Array.isArray(g)&&g.length===NC80){for(let i=0;i<NC80;i++){if(g[i]!=null&&(typeof g[i]!=='string'||co[g[i]]==null))g[i]=null;}return g;}
+ g=genEdt80(d);S.edt80[d.nom]=g;return g;}
+function edtTous80(){if(!S||!Array.isArray(S.divisions))return;for(const d of S.divisions)edtDe80(d);}
+function conflits80(d){const g=edtDe80(d),af=S.affect[d.nom]||{},B=occupe80(d.nom),C={};for(let i=0;i<NC80;i++){const m=g[i];if(!m)continue;const p=af[m];if(p!=null&&B[p]&&B[p][i])C[i]=B[p][i];}return C;}
+/* ---------- créneau montré pendant la visite ---------- */
+function creneauReel80(){const t=new Date();let j=t.getDay()-1;const m=t.getHours()*60+t.getMinutes();
+ if(j<0||j>4)return{j:0,p:0,reel:true};let p=H80.findIndex(h=>m<h[0]+55);if(p<0){p=0;j=(j+1)%5;}return{j,p,reel:true};}
+function creneau80(){const v=UI.edtVis;if(v&&v.j>=0&&v.j<5&&v.p>=0&&v.p<NP80)return{j:v.j,p:v.p,reel:false};return creneauReel80();}
+const libCren80=c=>`${J80[c.j]} · ${H80[c.p][1]} – ${H80[c.p][2]}`;
+function evalSem80(){try{return typeof semaineEval43==='function'&&!!semaineEval43();}catch(e){return false;}}
+function coursActif80(){return !!(S&&S.semaine>=1&&S.semaine<=36&&!evalSem80());}
+function matNow80(d){const k0=Object.keys(coefsOf(d.key))[0];try{if(!coursActif80())return k0;const c=EDT80.now||creneau80();return edtDe80(d)[c.j*NP80+c.p]||null;}catch(e){return k0;}}
+function matSalle80(d){const m=matNow80(d);return m==='EPS'&&coursActif80()?null:m;}
+function epsNow80(d){try{return coursActif80()&&matNow80(d)==='EPS';}catch(e){return false;}}
+function coursZone80(d){try{if(!coursActif80())return'';const m=matNow80(d);if(!m)return' · heure libre';if(m==='EPS')return' · en EPS sur le terrain';const p=profDe80(d,m);return` · ${nomMat80(m)}${p?' ('+nomCourt80(p)+')':''}`;}catch(e){return'';}}
+function coursSous80(nom){try{const d=S.divisions.find(x=>x.nom===nom);return d?coursZone80(d):'';}catch(e){return'';}}
+/* élèves en EPS : ils quittent la salle pour le terrain de sport */
+function epsEleves80(dispo,di){try{if(!coursActif80())return null;const D=S.divisions.filter(epsNow80);if(!D.length)return null;
+ const ids=new Set(D.flatMap(d=>d.ids));const pris=[];for(let x=di;x<dispo.length&&pris.length<14;x++){if(ids.has(dispo[x].id))pris.push(dispo[x]);}
+ if(!pris.length)return null;for(const e of pris){const x=dispo.indexOf(e);if(x>=0)dispo.splice(x,1);}dispo.splice(di,0,...pris);
+ return{L:pris,di:di+pris.length,prof:profDe80(D[0],'EPS'),divs:D.map(d=>d.nom).join(', ')};}catch(e){return null;}}
+function dateEdt80(){const w=Math.max(1,Math.min(36,S.semaine||1)),d=new Date(dateSem(w));try{const c=EDT80.now||creneau80();const k=(c.j+1-d.getDay()+7)%7;d.setDate(d.getDate()+k);}catch(e){}return d;}
+{const _ov80=ouvrirVisite;ouvrirVisite=function(){
+ if(typeof V3!=='undefined'&&V3)return _ov80.apply(this,arguments);
+ try{EDT80.now=creneau80();edtTous80();}catch(e){console.warn('V80 emploi du temps',e);}
+ const r=_ov80.apply(this,arguments);
+ let n=0;const badge=()=>{const top=typeof document!=='undefined'&&document.querySelector&&document.querySelector('#v3d .v3-top');if(!top){if(++n<30)setTimeout(badge,200);return;}if(top.querySelector('.v3-edt80'))return;
+  const b=document.createElement('span');b.className='v3-edt80';b.textContent=evalSem80()?'Semaine d’évaluation : compositions':coursActif80()?`${libCren80(EDT80.now)}${EDT80.now.reel?'':' · créneau choisi'}`:'Pas de cours cette semaine';
+  const l=top.querySelector('.v3-lieu');if(l&&l.after)l.after(b);else top.appendChild(b);};
+ try{setTimeout(badge,50);}catch(e){}
+ return r;};}
+/* ---------- onglet ---------- */
+function grille80(cell){let h=`<div class="e80-wrap"><table class="e80-g"><thead><tr><th class="h"></th>${J80.map(j=>`<th>${j}</th>`).join('')}</tr></thead><tbody>`;
+ for(let q=0;q<NP80;q++){h+=`<tr><th class="h">${H80[q][1]}<small>${H80[q][2]}</small></th>${J80.map((_,j)=>`<td>${cell(j*NP80+q)}</td>`).join('')}</tr>`;
+  if(q===2)h+=`<tr class="e80-pause"><td></td><td colspan="5">Récréation · 10 h 15 – 10 h 30</td></tr>`;
+  if(q===5)h+=`<tr class="e80-pause"><td></td><td colspan="5">Pause · 13 h 15 – 13 h 40</td></tr>`;}
+ return h+'</tbody></table></div>';}
+function visite80(){const v=UI.edtVis,c=creneau80();
+ return`<div class="card e80-vis"><div class="row between" style="flex-wrap:wrap;gap:10px"><div><h3 style="margin:0">Visite 3D du lycée</h3><p class="small muted" style="margin:4px 0 0">Pendant la visite, chaque salle montre le cours prévu à ce moment, avec son professeur ; une classe en EPS est sur le terrain de sport.${evalSem80()?' <b>Cette semaine est une semaine d’évaluation : la visite montre les compositions, pas l’emploi du temps.</b>':''}</p></div>
+ <button class="btn primary" data-act="edt-visite">Visiter : ${esc(libCren80(c))}</button></div>
+ <div class="e80-vrow"><button class="e80-pill ${!v?'on':''}" data-act="edt-vreel">Heure réelle</button>${J80.map((j,k)=>`<button class="e80-pill ${v&&v.j===k?'on':''}" data-act="edt-vj" data-j="${k}">${j}</button>`).join('')}</div>
+ <div class="e80-vrow">${H80.map((h,k)=>`<button class="e80-pill ${v&&v.p===k?'on':''}" data-act="edt-vp" data-p="${k}">${h[1]}</button>`).join('')}</div></div>`;}
+function tEdt80(){
+ if(!S.divisions||!S.divisions.length)return`<div class="card"><h3>Emploi du temps</h3><p class="muted">Les classes sont formées à la rentrée : l’emploi du temps pourra être établi ensuite.</p></div>`;
+ edtTous80();const vue=UI.edtVue==='prof'?'prof':'classe';
+ const tete=`<div class="row between" style="flex-wrap:wrap;gap:10px"><div><span class="eyebrow">Organisation pédagogique</span><h2 style="margin:2px 0 0">Emploi du temps</h2></div>
+ <div class="e80-seg" role="group" aria-label="Affichage"><button class="${vue==='classe'?'on':''}" data-act="edt-vue" data-v="classe">Par classe</button><button class="${vue==='prof'?'on':''}" data-act="edt-vue" data-v="prof">Par enseignant</button></div></div>`;
+ const c=creneau80(),iv=coursActif80()?c.j*NP80+c.p:-1;
+ if(vue==='prof'){
+  const P=S.profs.filter(p=>S.divisions.some(d=>Object.values(S.affect[d.nom]||{}).includes(p.id)));
+  if(!P.length)return`<div class="stack e80">${tete}<div class="card"><p class="muted">Aucun enseignant n’est encore affecté à une classe.</p></div></div>`;
+  const p=P.find(x=>x.id===UI.edtProf)||P[0];UI.edtProf=p.id;const occ={};let tot=0;
+  for(const d of S.divisions){const g=edtDe80(d),af=S.affect[d.nom]||{};for(let i=0;i<NC80;i++){const m=g[i];if(m&&af[m]===p.id){(occ[i]||(occ[i]=[])).push({d,m});tot++;}}}
+  const nConf=Object.values(occ).filter(x=>x.length>1).length;
+  return`<div class="stack e80">${tete}<nav class="e80-pills" aria-label="Enseignants">${P.map(x=>`<button class="e80-pill ${x===p?'on':''}" data-act="edt-prof" data-id="${x.id}"><i style="background:${COUL80[x.mat]||'#94a3b8'}"></i>${esc(nomCourt80(x))}<small>${esc(nomMat80(x.mat))}</small></button>`).join('')}</nav>
+  <div class="e80-kpi"><div><span>Enseignant</span><b>${esc(p.nom)}</b></div><div><span>Heures de cours par semaine</span><b>${tot} h</b></div><div><span>Chevauchements</span><b class="${nConf?'rouge':''}">${nConf}</b></div></div>
+  ${grille80(i=>{const o=occ[i];if(!o)return`<span class="e80-c vide ${i===iv?'vis':''}"></span>`;const m=o[0].m;
+   return`<button class="e80-c plein ${o.length>1?'conf':''} ${i===iv?'vis':''}" style="--c:${COUL80[m]||'#94a3b8'}" data-act="edt-div" data-div="${esc(o[0].d.nom)}" title="${o.length>1?'Chevauchement : '+esc(o.map(x=>x.d.nom).join(', ')):'Ouvrir l’emploi du temps de '+esc(o[0].d.nom)}"><b>${esc(o.map(x=>x.d.nom).join(' + '))}</b><small>${esc(nomMat80(m))}</small></button>`;})}
+  ${visite80()}</div>`;}
+ const d=S.divisions.find(x=>x.nom===UI.edtDiv)||S.divisions.find(x=>x.nom===UI.div)||S.divisions[0];UI.edtDiv=d.nom;
+ const g=edtDe80(d),co=coefsOf(d.key),H=conseil80(d),C=conflits80(d),ks=Object.keys(co);
+ if(UI.edtPin!=='_gomme'&&!ks.includes(UI.edtPin))UI.edtPin=ks[0];
+ const nb={};g.forEach(m=>{if(m)nb[m]=(nb[m]||0)+1;});const tot=g.filter(Boolean).length,totC=Object.values(H).reduce((a,b)=>a+b,0),nConf=Object.keys(C).length;
+ const manque=ks.filter(k=>(nb[k]||0)<H[k]).length;
+ const pal=ks.map(k=>{const p=profDe80(d,k),n=nb[k]||0,cl=n===H[k]?'ok':n<H[k]?'manque':'trop';
+  return`<button class="e80-chip ${UI.edtPin===k?'on':''}" style="--c:${COUL80[k]||'#94a3b8'}" data-act="edt-pin" data-k="${k}" aria-pressed="${UI.edtPin===k}"><i></i><span><b>${esc(nomMat80(k))}</b><small>${p?esc(nomCourt80(p)):'Pas d’enseignant'}</small></span><span class="h ${cl}">${n}/${H[k]} h</span></button>`;}).join('')
+  +`<button class="e80-chip gomme ${UI.edtPin==='_gomme'?'on':''}" style="--c:#94a3b8" data-act="edt-pin" data-k="_gomme" aria-pressed="${UI.edtPin==='_gomme'}"><i></i><span><b>Gomme</b><small>Libérer une heure</small></span></button>`;
+ return`<div class="stack e80">${tete}
+ <nav class="e80-pills" aria-label="Classes">${S.divisions.map(x=>{const n=Object.keys(conflits80(x)).length;return`<button class="e80-pill ${x===d?'on':''}" data-act="edt-div" data-div="${esc(x.nom)}">${esc(x.nom)}${n?`<span class="badge">${n}</span>`:''}</button>`;}).join('')}</nav>
+ <div class="e80-kpi"><div><span>Heures prévues</span><b>${tot} h <small>/ ${totC} h conseillées</small></b></div><div><span>Matières incomplètes</span><b class="${manque?'orange':''}">${manque}</b></div><div><span>Conflits d’enseignants</span><b class="${nConf?'rouge':''}">${nConf}</b></div><div><span>Heures libres</span><b>${NC80-tot}</b></div></div>
+ <div class="card stack" style="gap:12px"><div class="row between" style="flex-wrap:wrap;gap:8px"><p class="small muted" style="margin:0">Choisissez une matière, puis cliquez sur les cases de la grille. Cliquer sur une case de la même matière la libère.</p>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="edt-gen" data-t="div">Générer pour ${esc(d.nom)}</button><button class="btn sm" data-act="edt-gen" data-t="tout">Générer pour tout le lycée</button><button class="btn sm" data-act="edt-vider">Vider</button></div></div>
+  <div class="e80-pal">${pal}</div>
+  ${grille80(i=>{const m=g[i];if(!m)return`<button class="e80-c ${i===iv?'vis':''}" data-act="edt-cell" data-i="${i}" aria-label="${J80[Math.floor(i/NP80)]} ${H80[i%NP80][1]} : libre"><small>libre</small></button>`;const p=profDe80(d,m);
+   return`<button class="e80-c plein ${C[i]?'conf':''} ${i===iv?'vis':''}" style="--c:${COUL80[m]||'#94a3b8'}" data-act="edt-cell" data-i="${i}" title="${C[i]?esc(`Conflit : ${nomCourt80(p)} a déjà cours en ${C[i]} à cette heure`):''}"><b>${esc(nomMat80(m))}</b><small>${p?esc(nomCourt80(p)):'sans enseignant'}</small></button>`;})}
+  ${nConf?`<p class="small rouge" style="margin:0">${nConf} heure${nConf>1?'s':''} en conflit : un même enseignant ne peut pas être dans deux classes en même temps. Pendant la visite, il n’apparaît que dans une seule salle.</p>`:''}</div>
+ ${visite80()}</div>`;}
+setTimeout(()=>{try{if(!TABS.some(t=>t[0]==='edt'))TABS.splice(Math.max(0,TABS.findIndex(t=>t[0]==='classes')+1),0,['edt','Emploi du temps']);if(typeof render==='function'&&typeof S!=='undefined'&&S&&UI.ecran!=='menu')render();}catch(e){console.warn('V80 onglet',e);}},0);
+{const _rt80=renderTab;renderTab=function(){if(UI.tab==='edt'){try{return tEdt80();}catch(e){console.warn('V80 onglet',e);return'<div class="card"><p>Emploi du temps indisponible.</p></div>';}}return _rt80.apply(this,arguments);};}
+const ACTIONS_V80={
+ 'edt-div':d=>{UI.edtDiv=String(d.div||'');UI.edtVue='classe';UI.tab='edt';render();},
+ 'edt-pin':d=>{UI.edtPin=String(d.k||'');render();},
+ 'edt-cell':d=>{const D=S.divisions.find(x=>x.nom===UI.edtDiv);if(!D)return;const g=edtDe80(D),i=+d.i;if(!(i>=0&&i<NC80))return;const k=UI.edtPin;
+  if(k==='_gomme'||g[i]===k)g[i]=null;else if(coefsOf(D.key)[k]!=null)g[i]=k;save();render();},
+ 'edt-gen':d=>{if(d.t==='tout'){S.edt80={};for(const D of S.divisions)S.edt80[D.nom]=genEdt80(D);}else{const D=S.divisions.find(x=>x.nom===UI.edtDiv);if(!D)return;S.edt80[D.nom]=null;S.edt80[D.nom]=genEdt80(D);}save();render();},
+ 'edt-vider':()=>{const D=S.divisions.find(x=>x.nom===UI.edtDiv);if(!D)return;edtDe80(D);S.edt80[D.nom]=Array(NC80).fill(null);save();render();},
+ 'edt-vue':d=>{UI.edtVue=d.v==='prof'?'prof':'classe';render();},
+ 'edt-prof':d=>{UI.edtProf=+d.id;render();},
+ 'edt-vj':d=>{const j=+d.j;if(!(j>=0&&j<5))return;UI.edtVis={j,p:UI.edtVis?UI.edtVis.p:creneauReel80().p};render();},
+ 'edt-vp':d=>{const p=+d.p;if(!(p>=0&&p<NP80))return;UI.edtVis={j:UI.edtVis?UI.edtVis.j:creneauReel80().j,p};render();},
+ 'edt-vreel':()=>{UI.edtVis=null;render();},
+ 'edt-visite':()=>{try{ouvrirVisite();}catch(e){console.warn('V80 visite',e);}}
+};
+try{for(const [f,en,es,pt] of[
+ ['Emploi du temps','Timetable','Horario','Horário'],['Lundi','Monday','Lunes','Segunda-feira'],['Mardi','Tuesday','Martes','Terça-feira'],['Mercredi','Wednesday','Miércoles','Quarta-feira'],['Jeudi','Thursday','Jueves','Quinta-feira'],['Vendredi','Friday','Viernes','Sexta-feira'],
+ ['Par classe','By class','Por clase','Por turma'],['Par enseignant','By teacher','Por profesor','Por professor'],['Organisation pédagogique','Teaching organisation','Organización pedagógica','Organização pedagógica'],
+ ['Heures prévues','Scheduled hours','Horas previstas','Horas previstas'],['Matières incomplètes','Incomplete subjects','Asignaturas incompletas','Disciplinas incompletas'],['Conflits d’enseignants','Teacher clashes','Conflictos de profesores','Conflitos de professores'],['Heures libres','Free periods','Horas libres','Horas livres'],
+ ['Gomme','Eraser','Borrador','Borracha'],['Libérer une heure','Free a period','Liberar una hora','Liberar uma hora'],['libre','free','libre','livre'],['Pas d’enseignant','No teacher','Sin profesor','Sem professor'],['sans enseignant','no teacher','sin profesor','sem professor'],
+ ['Vider','Clear','Vaciar','Limpar'],['Générer pour tout le lycée','Generate for the whole school','Generar para todo el centro','Gerar para toda a escola'],['Heure réelle','Real time','Hora real','Hora real'],['Visite 3D du lycée','3D school tour','Visita 3D del centro','Visita 3D da escola'],
+ ['Enseignant','Teacher','Profesor','Professor'],['Heures de cours par semaine','Teaching hours per week','Horas de clase por semana','Horas de aula por semana'],['Chevauchements','Overlaps','Solapamientos','Sobreposições'],
+ ['Récréation · 10 h 15 – 10 h 30','Break · 10:15 – 10:30','Recreo · 10:15 – 10:30','Recreio · 10h15 – 10h30'],['Pause · 13 h 15 – 13 h 40','Lunch break · 13:15 – 13:40','Pausa · 13:15 – 13:40','Pausa · 13h15 – 13h40'],
+ ['Choisissez une matière, puis cliquez sur les cases de la grille. Cliquer sur une case de la même matière la libère.','Pick a subject, then click the grid cells. Clicking a cell of the same subject frees it.','Elige una asignatura y haz clic en las casillas. Al pulsar una casilla de la misma asignatura se libera.','Escolha uma disciplina e clique nas casas da grade. Clicar numa casa da mesma disciplina libera-a.'],
+ ['Semaine d’évaluation : compositions','Assessment week: exams in progress','Semana de evaluación: exámenes','Semana de avaliação: provas'],['Pas de cours cette semaine','No lessons this week','Sin clases esta semana','Sem aulas esta semana']]){
+ if(typeof I18N!=='undefined'){if(I18N.en&&!I18N.en.has(f))I18N.en.set(f,en);if(I18N.es&&!I18N.es.has(f))I18N.es.set(f,es);if(I18N.pt&&!I18N.pt.has(f))I18N.pt.set(f,pt);}}}catch(e){}
+const CSS80=`
+.e80{gap:16px}
+.e80-seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.e80-seg button{border:0;background:transparent;color:var(--ink);font:600 .82rem/1 var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.e80-seg button.on{background:var(--accent);color:#1d1504}
+.e80-pills,.e80-vrow{display:flex;flex-wrap:wrap;gap:6px}
+.e80-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .8rem/1.1 var(--f-body);cursor:pointer}
+.e80-pill i{width:9px;height:9px;border-radius:50%}
+.e80-pill small{font-weight:500;color:var(--muted)}
+.e80-pill.on{background:var(--accent);border-color:transparent;color:#1d1504}.e80-pill.on small{color:#422006}
+.e80-pill .badge{margin-left:2px}
+.e80-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.e80-kpi div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sheet);display:flex;flex-direction:column;gap:4px}
+.e80-kpi span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.e80-kpi b{font:600 1.1rem/1.2 var(--f-mono);font-variant-numeric:tabular-nums}
+.e80-kpi b small{font:400 .74rem var(--f-body);color:var(--muted)}
+.e80-kpi .rouge{color:#dc2626}.e80-kpi .orange{color:#d97706}
+.e80-pal{display:flex;flex-wrap:wrap;gap:8px}
+.e80-chip{display:flex;align-items:center;gap:9px;padding:8px 10px 8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:box-shadow .15s,border-color .15s}
+.e80-chip>i{flex:none;width:12px;height:28px;border-radius:4px;background:var(--c)}
+.e80-chip.gomme>i{background:repeating-linear-gradient(45deg,#cbd5e1 0 4px,transparent 4px 8px);border:1px solid #94a3b8}
+.e80-chip span b{display:block;font-size:.84rem}.e80-chip span small{display:block;font-size:.7rem;color:var(--muted)}
+.e80-chip .h{white-space:nowrap;font:600 .72rem/1 var(--f-mono);padding:4px 6px;border-radius:6px;background:var(--soft)}
+.e80-chip .h.ok{color:#15803d}.e80-chip .h.manque{color:#b45309}.e80-chip .h.trop{color:#b91c1c}
+.e80-chip.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.e80-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.e80-g{width:100%;min-width:620px;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.e80-g thead th{font:700 .72rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.e80-g th.h{width:74px;text-align:right;padding-right:6px;font:600 .76rem/1.15 var(--f-mono);color:var(--ink);letter-spacing:0;text-transform:none;vertical-align:middle}
+.e80-g th.h small{display:block;font-weight:400;color:var(--muted);font-size:.68rem}
+.e80-g td{padding:0}
+.e80-c{width:100%;height:52px;border-radius:10px;border:1.5px dashed var(--line);background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);font:inherit;padding:2px 6px;overflow:hidden;position:relative;transition:transform .12s,box-shadow .12s}
+span.e80-c{cursor:default}
+.e80-c small{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.e80-c b{font-size:.8rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.e80-c.plein{border:1.5px solid color-mix(in srgb,var(--c) 75%,transparent);background:color-mix(in srgb,var(--c) 17%,var(--sheet));box-shadow:inset 4px 0 0 var(--c)}
+button.e80-c:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.12)}
+.e80-c.plein:hover{box-shadow:inset 4px 0 0 var(--c),0 4px 12px rgba(15,23,42,.14)}
+.e80-c.conf{border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--sheet))}
+.e80-c.conf::after{content:"!";position:absolute;top:3px;right:4px;width:15px;height:15px;border-radius:50%;background:#dc2626;color:#fff;font:700 .62rem/15px var(--f-body);text-align:center}
+.e80-c.vis{outline:2.5px solid var(--accent);outline-offset:1px}
+.e80-c.vis::before{content:"3D";position:absolute;top:3px;left:5px;font:700 .56rem/1 var(--f-body);color:var(--accent);letter-spacing:.05em}
+.e80-pause td[colspan]{text-align:center;font-size:.7rem;color:var(--muted);padding:3px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--soft) 0 8px,transparent 8px 16px)}
+.e80-vis{display:flex;flex-direction:column;gap:10px}
+.v3-edt80{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.5);color:#fde68a;font:600 .78rem/1.1 var(--f-body);white-space:nowrap}
+.v3-edt80::before{content:"";width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #facc15}
+@media (max-width:640px){.v3-edt80{font-size:.68rem;padding:4px 8px}.e80-pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.e80-chip{padding:6px 7px;gap:6px;width:auto!important;min-width:0}.e80-chip>i{width:8px;height:22px}.e80-chip span{min-width:0}.e80-chip span b{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e80-chip span small{font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e80-chip .h{margin-left:auto;font-size:.64rem;padding:3px 4px}.e80-kpi{grid-template-columns:1fr 1fr}.e80-kpi div{padding:9px 10px}.e80-kpi b{font-size:.96rem}}
+`;
+function css80(){if(typeof document==='undefined'||!document.head||document.getElementById('css80'))return;const s=document.createElement('style');s.id='css80';s.textContent=CSS80;document.head.appendChild(s);}
+try{css80();}catch(e){}
+
 /* ================= Actions ================= */
 const A={
  avancer,
@@ -14808,7 +14996,7 @@ const A={
 };
 Object.assign(A,{
  'ville3d':()=>{if(ville54())return;if(V3)fermerVisite();ouvrirVille();},
- ...ACTIONS_V29,...ACTIONS_V30,...ACTIONS_V32,...ACTIONS_V33,...ACTIONS_V34,...ACTIONS_V35,...ACTIONS_V39,'vie-logement':()=>{if(V3)fermerVisite();UI.entrerLogement=true;if(VL){fermerVille();setTimeout(ouvrirVille,60);}else ouvrirVille();},
+ ...ACTIONS_V29,...ACTIONS_V30,...ACTIONS_V32,...ACTIONS_V33,...ACTIONS_V34,...ACTIONS_V35,...ACTIONS_V39,...(typeof ACTIONS_V80!=='undefined'?ACTIONS_V80:{}),'vie-logement':()=>{if(V3)fermerVisite();UI.entrerLogement=true;if(VL){fermerVille();setTimeout(ouvrirVille,60);}else ouvrirVille();},
  'vie-train':d=>{if(TRAINS[d.k]){vie().train=d.k;save();render();}},
  'vie-achat':d=>{UI.vieMsg=acheter(d.cat,d.k);save();try{if(VL&&VL.majVoiture&&d.cat==='voiture')VL.majVoiture();}catch(e){}render();},
  'vie-vendre':d=>{UI.vieMsg=vendre(d.cat,d.k);save();try{if(VL&&VL.majVoiture)VL.majVoiture();}catch(e){}render();},
