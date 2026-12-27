@@ -2,6 +2,13 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 86 : résultats des examens officiels repensés
+
+- **Bilan de la session** : anneau de réussite globale, admis sur candidats, rappel du minimum exigé par le Ministère (atteint ou non), mentions Bien et plus, échecs (avec le nombre de recours possibles) et fraudes.
+- **Une carte par examen** : taux de réussite en anneau et en barre, admis, échecs et fraudes, répartition des mentions (Excellent → Passable) ou des grades GCE (A → U), résultats par série, et les trois majors avec médailles or, argent, bronze.
+- **Majors nationaux mis en valeur** : une carte par examen, avec l’établissement et la moyenne ; votre élève ressort en doré (« Votre élève ! »), et l’examen concerné porte le badge « Major national ».
+- Listes officielles des admis, recours, relevés de notes, proclamation en 3D : tout est conservé. Mise en page adaptée au téléphone, aux thèmes clair et sombre, et traduite.
+
 ## Nouveautés de la version 85 : des noms beaucoup plus variés
 
 - **386 noms de famille** (contre 63) et **387 prénoms** (200 masculins, 187 féminins, contre 60), puisés dans toutes les aires culturelles du Cameroun : Centre-Sud, Ouest, Littoral, Grand Nord, Nord-Ouest et Sud-Ouest, Adamaoua, Est et pays bamoun.
@@ -557,7 +564,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 67 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 68 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
