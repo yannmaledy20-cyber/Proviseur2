@@ -1210,7 +1210,7 @@ function newEleve(level,serie,mod=0){
 function newProf(mat,statut){
  const sexe=R()<.42?'F':'M';
  const q=clamp(Math.round(gauss(statut==='fonctionnaire'?3.2:3,1)),1,5);
- const p={id:S.nextId++,nom:(sexe==='F'?'Mme ':'M. ')+pick(NOMS)+' '+(sexe==='F'?pick(PRENOMS_F):pick(PRENOMS_M)),mat,statut,q,motiv:clamp(Math.round(gauss(66,10)),30,95),cap:mat==='EPS'?8:(statut==='vacataire'?4:5),anc:0};
+ const p={id:S.nextId++,nom:(sexe==='F'?'Mme ':'M. ')+(typeof nomProf85==='function'?nomProf85(sexe):pick(NOMS)+' '+(sexe==='F'?pick(PRENOMS_F):pick(PRENOMS_M))),mat,statut,q,motiv:clamp(Math.round(gauss(66,10)),30,95),cap:mat==='EPS'?8:(statut==='vacataire'?4:5),anc:0};
  p.grade=statut==='fonctionnaire'?(q>=3&&R()<.6?'PLEG':'PCEG'):statut==='vacataire'?'Vacataire':'Permanent';
  p.sal=statut==='fonctionnaire'?0:statut==='vacataire'?25000+q*10000:50000+q*18000;
  p.trait=tirerTrait(statut);p.connu=!!p.trait&&!['gonfleur','cumulant'].includes(p.trait);p.prime=0;
@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 84';
+const VERSION_JEU='Version 85';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -15265,6 +15265,62 @@ const CSS84=`
 @media (max-width:760px){.h84-g{grid-template-columns:1fr}}
 `;
 function css84(){if(typeof document==='undefined'||!document.head||document.getElementById('css84'))return;const s=document.createElement('style');s.id='css84';s.textContent=CSS84;document.head.appendChild(s);}
+
+
+/* ================= V85 : noms plus variés (élèves, professeurs, personnel) ================= */
+/* Réservoirs de noms bien plus larges, par aire culturelle (Centre-Sud, Ouest, Littoral, Nord, Nord-Ouest/Sud-Ouest,
+   Adamaoua-Est-Bamoun), pondérés selon la région du lycée et la section (francophone ou anglophone) ;
+   tirage qui privilégie les noms les moins portés dans l'établissement et refuse les homonymes complets. */
+const N85={
+ cs:['ABANDA','ABEGA','ADA','AKONO','AMOUGOU','ANDOMO','ASSIGA','AWONO','AYISSI','BELINGA','BIDZOGO','BILOA','BINDZI','EBOGO','EDOU','EKOTO','ELLA','EMANE','ENAMA','ENGOLO','ESSAMA','ESSIMI','ESSO','ETOGA','EVINA','MANI','MBALLA','MBEZELE','MBIDA','MBOUDOU','MEKA','MESSI','MESSINA','METOGO','MINKO','NANGA','NDZANA','NGA','NGOA','NKODO','NOAH','NTSAMA','OKALA','OLINGA','OMGBA','ONDOA','OTTOU','OYONO','TSIMI','ZAMBO','ZOA','ZOGO','ABOMO','ATANGANA','AVOM','EBODE','EDZOA','EFFA','ELOUNDOU','ENOUGA','ESSONO','ETEME','MBALA','MEBENGA','MENYE','MEYE','MINLA','NDONGO','NGUELE','NKOLO','NNANGA','OBOUNOU','ONGUENE','OWONO','TITI','YEBGA'],
+ ou:['DJIOFACK','DJOMO','FEUZEU','FOKOU','FOMEKONG','FOTUE','GUIMATSIA','KAMDEM','KAMENI','KAMTCHOUANG','KEMAJOU','KENGNE','KEPSEU','KOUAM','KOUEMO','MAGNE','MBOUKAM','MOGUEM','MOMO','NDEFO','NGUEMO','NGUETSOP','NJANDA','NJIKE','NKAMGA','NOUMSI','NZEFFO','PENKA','SIAKAM','SONKOUE','TAGNY','TAKAM','TAMO','TCHAMBA','TCHATCHOUA','TCHINDA','TCHOUPO','TCHUENTE','TEMGOUA','TIOMELA','WAMBA','WANDJI','YAMDJEU','YOUMBI','ZEBAZE','DJUIDJE','FANKAM','FONKOU','KADJI','KEMGNE','KOMGUEM','KUATE','MBOUENDE','NANKAM','NGANKAM','NGOUFACK','NJOMOU','NOUTCHA','TCHATAT','TCHOFFO','TOUKAM','WAFFO','YOMBI','ZANGUE'],
+ li:['BAYIHA','BAYEMI','BELL','BILONG','BIYIK','BIYONG','DIBONGUE','DOOH','EBELLE','EBOA','EBOUMBOU','EKAMBI','EKWALLA','EPEE','ESSAKA','HOGBE','KINGUE','KOTTO','KOUM','LIBAM','LIKENG','MAHOP','MAKON','MANDENG','MBOCK','MOUELLE','MOUKOKO','NDOUMBE','NGANDO','NGOS','NJOH','NJONGUE','NOUCK','NYEMB','POUGUE','PRISO','SONE','TONYE','DIKONGUE','DINA','ELAME','EYOUM','KOMBE','MBENOUN','MOUNOKO','NDEDI','NGOUE','NYAMSI','SAME','SOPPO'],
+ no:['ABBA','ABDOULAYE','AHMADOU','ALIOU','AMADOU','BABA','BAKARI','BOUBAKARI','DAOUDA','DJIBRILLA','GARBA','HAMAN','HAMIDOU','HAYATOU','IBRAHIMA','LAWAN','MAHAMAT','MAÏGARI','MALLOUM','MOHAMADOU','MOUSTAPHA','OUSMANOU','SADOU','SALI','SANDA','SOULEYMANOU','YAOUBA','YAYA','YERIMA','ALADJI','BELLO','DAHIROU','DJAOURO','HALILOU','HASSANA','IYA','KAÏGAMA','MAMOUDOU','NASSOUROU','OUMATE','SALIHOU','TIZI','WADJIRI','ZAKARI','ADJI','AMINOU','BOUBA','HAMADJODA'],
+ an:['ACHA','AGBOR','AKO','AMBE','ARREY','ASHU','ASONGANYI','AWAH','BESONG','CHE','CHIA','EGBE','EKOKO','ENOH','ENONGENE','ENOW','ETA','FON','FORBI','FRU','LYONGA','MBUA','MOLUA','NAMONDO','NCHE','NDANGOH','NDE','NEBA','NGALA','NGU','NJI','NKWAIN','NSOM','OJONG','SAMA','SHEY','TAMBE','TATAH','TITA','WIRBA','YUH','ABONG','AKUM','ANYE','ATEH','BANYE','BINUE','EBOT','FOMBANG','FONCHA','FUH','KUM','MBENG','MUNA','NCHAMI','NGWANG','NJUMBE','NKENG','TAKU','TANYI','TATA','VEFONGE','WANKI'],
+ ae:['BOMBA','DOKO','MBASSI','MFOUAPON','NCHARE','NGOUPAYOU','NJIKAM','NSANGOU','PEMBOURA','MAPOUT','KOUOTOU','MOMINOU','NJINGOUO','NCHOUWAT','MBOMBO','NGAMBA','BETOTE','DJIMBI','KOMBO','MEKOULOU','YANGA','ZOUA','BELOKO','GBAYA','NDOUBE','ABOUEM','LOMBA','MPOUMA']
+};
+const P85={
+ m:['Achille','Adolphe','Alphonse','Ambroise','André','Anicet','Antoine','Armand','Arsène','Augustin','Aurélien','Bertrand','Bienvenu','Bruno','Calixte','Charles','Clément','Clovis','Constant','Cyrille','Daniel','David','Davy','Denis','Dieudonné','Dominique','Donald','Edmond','Éric','Emmanuel','Ernest','Étienne','Eugène','Évariste','Fabien','Félix','Fidèle','Firmin','Florent','François','Frédéric','Gabriel','Gaël','Georges','Gérard','Germain','Gilbert','Guy','Henri','Hilaire','Honoré','Hugues','Innocent','Isaac','Jacques','Jean','Jean-Marie','Jean-Pierre','Jérémie','Jordan','Joseph','Jules','Justin','Kévin','Léandre','Léon','Lionel','Luc','Ludovic','Marc','Marcel','Mathias','Maurice','Maxime','Merlin','Michel','Modeste','Moïse','Narcisse','Nathan','Nelson','Nicolas','Noël','Olivier','Pascal','Philippe','Pierre','Prosper','Raoul','Raphaël','Rémy','Richard','Robert','Roger','Roland','Romaric','Samuel','Sébastien','Simon','Stéphane','Sylvain','Théodore','Thomas','Valentin','Victor','Vincent','William','Xavier','Yves','Zacharie','Abel','Aimé','Alex','Anselme','Basile','Benjamin','Brandon','Célestin','Christophe','Didier','Elvis','Ferdinand','Gédéon','Gervais','Habib','Jonathan','Josué','Laurent','Marius','Mathieu','Patrice','Roméo','Salomon','Ulysse'],
+ f:['Adèle','Agathe','Agnès','Albertine','Alice','Alvine','Amandine','Ange','Angèle','Anne','Arlette','Béatrice','Bernadette','Berthe','Carole','Cécile','Céline','Chantal','Charlotte','Christiane','Claire','Clarisse','Claudine','Colette','Cynthia','Diane','Dorcas','Édith','Edwige','Éliane','Élise','Élodie','Émilie','Esther','Eunice','Fabiola','Florence','Francine','Gisèle','Guylaine','Hélène','Henriette','Inès','Irène','Jacqueline','Jeanne','Joëlle','Judith','Julienne','Justine','Laetitia','Léontine','Lydie','Madeleine','Mariane','Marie','Marthe','Martine','Mélanie','Michèle','Monique','Nadia','Nathalie','Noëlle','Odette','Pascaline','Patricia','Pauline','Perpétue','Rachel','Rébecca','Régine','Rita','Ruth','Sabine','Sarah','Solange','Sonia','Stéphanie','Suzanne','Sylvie','Thérèse','Tatiana','Ursule','Valérie','Véronique','Virginie','Viviane','Yolande','Yvette','Yvonne','Zita','Adeline','Aline','Aurore','Bérénice','Clémence','Corinne','Danièle','Delphine','Denise','Dominique','Emmanuelle','Eugénie','Évelyne','Fanny','Gertrude','Huguette','Jocelyne','Juliette','Lucie','Mathilde','Nicole','Paola','Rosalie','Sidonie','Simone','Victorine'],
+ nm:['Aboubakar','Ahmadou','Ali','Bachirou','Djibril','Hamza','Ismaïla','Mamoudou','Moustapha','Ousmane','Saïdou','Souleymane','Yacouba','Abdou','Adamou','Alim','Hassan','Kader','Oumarou','Rachid'],
+ nf:['Aïssatou','Amina','Asta','Fadimatou','Haoua','Hadidja','Hawa','Kaltoumi','Maïmouna','Mariama','Rabiatou','Zara','Zeinabou','Djamila','Adama','Bintou','Fatimé','Halima','Nafissa','Salamatou'],
+ am:['Divine','Godlove','Kingsley','Clinton','Collins','Derick','Prince','Valery','Fritz','Blessing','Emmanuel','Elvis','Nelson','Gilbert','Desmond','Ebenezer','Gideon','Lambert','Peter','Wilson'],
+ af:['Brenda','Joyce','Mercy','Gladys','Precious','Comfort','Glory','Blessing','Bih','Lum','Ngum','Doris','Florence','Gwendoline','Linda','Mabel','Patience','Prudence','Sharon','Vivian']
+};
+/* le réservoir commun (personnel, visiteurs, parents…) profite aussi de tous ces noms */
+try{const add=(L,X)=>{const s=new Set(L);for(const x of X)if(!s.has(x)){L.push(x);s.add(x);}};for(const k in N85)add(NOMS,N85[k]);add(PRENOMS_M,[...P85.m,...P85.nm,...P85.am]);add(PRENOMS_F,[...P85.f,...P85.nf,...P85.af]);}catch(e){}
+/* noms d'origine répartis dans les aires (les autres restent dans un fonds commun) */
+const BASE85=(()=>{try{const all=new Set(Object.values(N85).flat());return NOMS.filter(n=>!all.has(n)).slice(0,63);}catch(e){return[];}})();
+const MEM85={s:new Map(),p:new Map(),f:new Set(),q:[]};
+function compte85(){const s=new Map(),p=new Map(),f=new Set();const vu=n=>{if(!n)return;let x=String(n).replace(/^(M\.|Mme|Dr)\s+/,'');f.add(x);const w=x.split(' ');const pr=w.pop();for(const a of w)s.set(a,(s.get(a)||0)+1);p.set(pr,(p.get(pr)||0)+1);};
+ try{(S&&S.eleves||[]).forEach(e=>vu(e.nom));(S&&S.profs||[]).forEach(e=>vu(e.nom));}catch(e){}
+ for(const [k,v] of MEM85.s)s.set(k,Math.max(s.get(k)||0,v));for(const [k,v] of MEM85.p)p.set(k,Math.max(p.get(k)||0,v));for(const x of MEM85.f)f.add(x);return{s,p,f};}
+function retenir85(sur,pre,full){MEM85.q.push([sur,pre,full]);for(const a of sur)MEM85.s.set(a,(MEM85.s.get(a)||0)+1);MEM85.p.set(pre,(MEM85.p.get(pre)||0)+1);MEM85.f.add(full);
+ while(MEM85.q.length>700){const [s0,p0,f0]=MEM85.q.shift();for(const a of s0){const v=(MEM85.s.get(a)||1)-1;v?MEM85.s.set(a,v):MEM85.s.delete(a);}const v=(MEM85.p.get(p0)||1)-1;v?MEM85.p.set(p0,v):MEM85.p.delete(p0);MEM85.f.delete(f0);}}
+function poids85(anglo){let r='';try{r=REG().r;}catch(e){}const w={cs:1,ou:1,li:1,no:.7,an:.6,ae:.5,base:1.2};
+ if(r==='Centre'||r==='Sud'){w.cs=3.2;}else if(r==='Littoral'){w.li=2.6;w.ou=1.8;}else if(r==='Ouest'){w.ou=3.4;w.ae=1.2;}else if(r==='Est'){w.ae=2.6;w.cs=1.6;}else if(r==='Adamaoua'){w.ae=2.4;w.no=2.4;}else if(r==='Nord'||r==='Extrême-Nord'){w.no=4;w.ae=1.2;}
+ if(anglo){w.an=5;}return w;}
+function tirage85(listes,compte,k){/* k candidats tirés selon les poids, on garde le moins porté */
+ const tot=listes.reduce((a,[L,w])=>a+(L.length?w:0),0);let best=null,bc=1e9;
+ for(let i=0;i<k;i++){let x=R()*tot,L=null;for(const [l,w] of listes){if(!l.length)continue;x-=w;if(x<=0){L=l;break;}}if(!L)L=listes.find(z=>z[0].length)[0];
+  const c=L[Math.floor(R()*L.length)],n=(compte.get(c)||0)+R()*.5;if(n<bc){bc=n;best=c;}}return best;}
+function nomPers85(sexe,level){
+ const anglo=/^(Form|Lower|Upper)/.test(level||'');const w=poids85(anglo),C=compte85();
+ const LS=[[N85.cs,w.cs],[N85.ou,w.ou],[N85.li,w.li],[N85.no,w.no],[N85.an,w.an],[N85.ae,w.ae],[BASE85,w.base]];
+ const f=sexe==='F';let r='';try{r=REG().r;}catch(e){}const nord=r==='Nord'||r==='Extrême-Nord'||r==='Adamaoua';
+ const LP=f?[[P85.f,3],[PRENOMS_F.slice(0,30),1.4],[P85.nf,nord?2.4:.35],[P85.af,anglo?3:.25]]:[[P85.m,3],[PRENOMS_M.slice(0,30),1.4],[P85.nm,nord?2.4:.35],[P85.am,anglo?3:.25]];
+ let sur,pre,full;
+ for(let essai=0;essai<12;essai++){
+  sur=[tirage85(LS,C.s,5)];const G=LS.find(([l])=>l.includes(sur[0]))||LS[0];
+  if(R()<.3){const b=tirage85([[G[0],1]],C.s,4);if(b!==sur[0])sur.push(b);}
+  /* le prénom suit l'origine du nom : prénoms du Nord avec un nom du Nord, prénoms anglais avec un nom du Nord-Ouest/Sud-Ouest */
+  const LP2=LP.map(([l,p],i)=>[l,i===2?(G[0]===N85.no?p*12+2:p):i===3?(G[0]===N85.an?p*3+1.5:p):(G[0]===N85.no&&i<2?p*.5:p)]);
+  pre=tirage85(LP2,C.p,5);full=sur.join(' ')+' '+pre;if(!C.f.has(full))break;}
+ retenir85(sur,pre,full);return full;}
+let NIV85=null;
+nomComplet=function(sexe){try{return nomPers85(sexe,NIV85);}catch(e){return pick(NOMS)+' '+(sexe==='F'?pick(PRENOMS_F):pick(PRENOMS_M));}};
+{const _ne85=newEleve;newEleve=function(level){NIV85=level;try{return _ne85.apply(this,arguments);}finally{NIV85=null;}};}
+function nomProf85(sexe){try{const n=nomPers85(sexe,null).split(' ');/* les adultes portent un seul nom de famille et un prénom */return n.length>2?n[0]+' '+n[n.length-1]:n.join(' ');}catch(e){return pick(NOMS)+' '+(sexe==='F'?pick(PRENOMS_F):pick(PRENOMS_M));}}
 
 /* ================= Actions ================= */
 const A={

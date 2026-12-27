@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 85 : des noms beaucoup plus variés
+
+- **386 noms de famille** (contre 63) et **387 prénoms** (200 masculins, 187 féminins, contre 60), puisés dans toutes les aires culturelles du Cameroun : Centre-Sud, Ouest, Littoral, Grand Nord, Nord-Ouest et Sud-Ouest, Adamaoua, Est et pays bamoun.
+- **Tirage anti-répétition** : parmi plusieurs candidats, le jeu choisit le nom et le prénom les moins portés dans l’établissement, et refuse deux élèves ou professeurs au nom complet identique. Dans une école de 356 élèves, un même nom de famille revient au plus deux fois (contre quinze auparavant).
+- **Noms cohérents avec la région et la section** : plus de noms du Nord dans un lycée de Garoua ou de Maroua, de l’Ouest à Dschang, beti à Yaoundé ou Ebolowa ; noms et prénoms anglophones dans la section anglophone. Un nom composé reste dans la même aire, et le prénom suit l’origine du nom.
+- Professeurs, censeur, personnel, parents et visiteurs de la visite 3D profitent aussi de ces nouveaux noms.
+- Les élèves et professeurs déjà présents dans une partie gardent leur nom ; les nouveaux (rentrées, recrutements) bénéficient du nouveau tirage.
+
 ## Nouveautés de la version 84 : seuils des distinctions réglables
 
 - Vous choisissez la **moyenne exigée pour le tableau d’honneur**, ainsi que pour les **encouragements** et les **félicitations** (par défaut 12 · 14 · 16), de 10 à 19 par demi-point.
@@ -549,7 +557,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 66 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 67 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
