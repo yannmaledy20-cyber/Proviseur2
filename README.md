@@ -2,6 +2,13 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 87 : les professeurs vont et viennent en voiture
+
+- **Parking du personnel vivant (visite 3D)** : des professeurs arrivent par la rue, passent le portail (le gardien lève la barrière), se garent, descendent et rejoignent les bâtiments à pied.
+- **Départs en ville** : d’autres reviennent à leur voiture, reculent pour sortir de leur place et repartent par le portail, à droite ou à gauche dans la rue.
+- **Conduite prudente** : au pas dans l’établissement, ralentissement aux dos-d’âne ; les voitures se suivent, cèdent le passage aux piétons et au joueur, et klaxonnent si vous restez devant.
+- Plus d’arrivées le matin, plus de départs à la sortie des cours ; on peut parler à chaque professeur croisé à pied.
+
 ## Nouveautés de la version 86 : résultats des examens officiels repensés
 
 - **Bilan de la session** : anneau de réussite globale, admis sur candidats, rappel du minimum exigé par le Ministère (atteint ou non), mentions Bien et plus, échecs (avec le nombre de recours possibles) et fraudes.
@@ -564,7 +571,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 68 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 69 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
