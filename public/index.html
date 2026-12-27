@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 88';
+const VERSION_JEU='Version 89';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -15732,6 +15732,316 @@ html[data-theme="light"] body .action .what>.eyebrow{color:#1e40af!important}
 @media (max-width:420px){.h88-act span{font-size:.82rem}.h88-now{padding:12px}.h88-pr{width:70px;height:70px}.k88{gap:8px;padding:9px}.k88-ic,.k88-ring{width:32px;height:32px}.k88-ic .i88{width:17px;height:17px}.k88 b{font-size:.9rem}.k88-l{letter-spacing:.06em}}
 `;
 function css88(){try{if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function'||document.getElementById('css88'))return;const s=document.createElement('style');s.id='css88';s.textContent=CSS88;document.head.appendChild(s);}catch(e){}}
+
+/* ================= V89 : panneau de la semaine et onglets repensés ================= */
+const T89=(fr,en,es,pt)=>{let l='fr';try{l=langue();}catch(e){}return l==='en'?en:l==='es'?es:l==='pt'?pt:fr;};
+const TA89=a=>Array.isArray(a)?T89(a[0],a[1],a[2],a[3]):a;
+const ICO89={
+ home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+ eleves:'<circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><circle cx="17" cy="9.2" r="2.6"/><path d="M16.2 14.5c2.6.1 4.4 1.9 5 5"/>',
+ horloge:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+ bulle:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ chemise:'<path d="M8.5 3.5L4 6l1.8 4.2 2-1V20.5h8.4V9.2l2 1L20 6l-4.5-2.5c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z"/>',
+ livre:'<path d="M4 5c2.8-1 5.5-.8 8 .8V20c-2.5-1.5-5.2-1.8-8-.8z"/><path d="M20 5c-2.8-1-5.5-.8-8 .8V20c2.5-1.5 5.2-1.8 8-.8z"/>',
+ badge:'<rect x="4" y="6.5" width="16" height="13" rx="2.5"/><path d="M9 6.5V4.5h6v2"/><circle cx="12" cy="12" r="2.2"/><path d="M8.5 17c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4"/>',
+ reseau:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+ argent:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+ batiment:'<path d="M3 20.5h18M5 20.5V9l7-4.5L19 9v11.5"/><path d="M9 20.5v-5h6v5M8.5 11h1M14.5 11h1"/>',
+ diplome:'<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 11.5h8M8 15h4"/><path d="M15 15.5l1.5 1.5 2.5-3"/>',
+ podium:'<path d="M3.5 20.5h17M9 20.5V9h6v11.5M3.5 20.5v-6.5H9M15 13h5.5v7.5"/><path d="M12 3.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+ trophee:'<path d="M7.5 4h9v5a4.5 4.5 0 01-9 0z"/><path d="M7.5 5.5H4.5c0 3 1.3 4.5 3.3 4.8M16.5 5.5h3c0 3-1.3 4.5-3.3 4.8M12 13.5v3.5M8.5 20.5h7M9.5 17h5"/>',
+ coeur:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0112 7.3a4.2 4.2 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',
+ toque:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.3c1.5 1.4 3.4 2.2 5.5 2.2s4-.8 5.5-2.2v-4.3M21.5 9.5v5"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z"/>',
+ balance:'<path d="M12 4v16.5M7 20.5h10M5 7.5h14"/><path d="M5 7.5l-2.5 6a2.5 2.5 0 005 0zM19 7.5l-2.5 6a2.5 2.5 0 005 0z"/>',
+ journal:'<path d="M4 5h13v14.5H6A2 2 0 014 17.5z"/><path d="M17 9h3v8.5a2 2 0 01-2 2M7.5 8.5h6M7.5 11.5h6M7.5 14.5h4"/>',
+ point:'<circle cx="12" cy="12" r="3.5"/>',
+ loupe:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+ table:'<path d="M4 10.5h16M6 10.5V18M18 10.5V18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/><circle cx="12" cy="5.5" r="2"/>',
+ bouclier:'<path d="M12 3l7.5 3v5.5c0 4.8-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.6"/>',
+ poignee:'<path d="M2.5 11.5l4-4 4 1.5 2-1.5 3.5 1 5.5 3.5"/><path d="M6.5 7.5L3 13l5.5 5 1.8-1.5M10.5 9l-2.5 3c.8.8 2 .8 2.8 0l1.7-1.5 4.5 4.5c.6.6.4 1.5-.4 1.8l-1.2.4"/>',
+ fusee:'<path d="M12 3c3.5 2 5 5.5 4.5 10.5L12 16l-4.5-2.5C7 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 13.5L5 17l3.5-.5M16.5 13.5L19 17l-3.5-.5M10.5 18.5l1.5 2.5 1.5-2.5"/>',
+ porte:'<path d="M5 20.5h14M7 20.5V4h10v16.5"/><circle cx="14.2" cy="12.5" r=".9" fill="currentColor"/>',
+ copie:'<path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M14 3.5v4.5h4.5M9 12.5h6M9 16h4"/><path d="M15.5 15.5l1 1 2-2.2"/>',
+ sourire:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.9 1.4 2.1 2 3.5 2s2.6-.6 3.5-2M9 9.8h.01M15 9.8h.01"/>',
+ sifflet:'<path d="M3.5 12.5a5 5 0 008.8 3.3l8.2-3.3V8.5H9a5 5 0 00-5.5 4z"/><circle cx="8.5" cy="13" r="1.6"/><path d="M13 8.5V6.5"/>',
+ crayon:'<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5z"/><path d="M13.5 7l3.5 3.5"/>',
+ fiole:'<path d="M9.5 3.5h5M10.5 3.5v6L5 18.5A1.5 1.5 0 006.3 20.5h11.4a1.5 1.5 0 001.3-2L13.5 9.5v-6"/><path d="M7.5 14.5h9"/>',
+ ballon:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.5 2.6-1.3 4.1H9.8l-1.3-4.1z"/><path d="M12 3.5v4M15.5 10.1l4.3-1.4M14.2 14.2l2.6 3.7M9.8 14.2l-2.6 3.7M8.5 10.1L4.2 8.7"/>',
+ masque:'<path d="M4 5.5c5 1.5 11 1.5 16 0v6c0 4.5-3.5 8-8 8s-8-3.5-8-8z"/><path d="M8 10.5h2M14 10.5h2M9 15c1.8 1.2 4.2 1.2 6 0"/>',
+ drapeau:'<path d="M5 21V4"/><path d="M5 4.5c3-1.5 5 1.5 8 0s4.5-1 6 0v8c-1.5-1-3-1.5-6 0s-5-1.5-8 0"/>',
+ oeil:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+ info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/>',
+ fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ avance:'<path d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ radio:'<path d="M4 9.5h16v10.5H4z"/><circle cx="15.5" cy="14.8" r="2.6"/><path d="M7 13h4M7 16.5h4M6 9.5L17 4"/>',
+ etoile:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'};
+function ico89(k,c){return`<svg class="${c||'i89'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO89[k]||ICO89.point}</svg>`;}
+
+/* ---------- Onglets ---------- */
+const TABG89=[
+ {k:'pilot',c:'#f5c451',l:['Pilotage','Overview','Dirección','Direção'],t:['dash','journal']},
+ {k:'peda',c:'#60a5fa',l:['Élèves et cours','Students and lessons','Alumnos y clases','Alunos e aulas'],t:['classes','edt','vie','tenue','peda','examens']},
+ {k:'etab',c:'#34d399',l:['Établissement','School','Centro','Escola'],t:['personnel','infra','finances','reseau']},
+ {k:'ray',c:'#c084fc',l:['Rayonnement','Prestige','Prestigio','Prestígio'],t:['classement','trophees','anciens','multi']},
+ {k:'moi',c:'#f472b6',l:['Moi et le jeu','Me and the game','Yo y el juego','Eu e o jogo'],t:['perso','regles']}];
+const TABI89={dash:'home',journal:'journal',classes:'eleves',edt:'horloge',vie:'bulle',tenue:'chemise',peda:'livre',examens:'diplome',personnel:'badge',infra:'batiment',finances:'argent',reseau:'reseau',classement:'podium',trophees:'trophee',anciens:'toque',multi:'globe',perso:'coeur',regles:'balance'};
+function renderTabs89(){
+ const cov=couverture();const manque=cov.need-cov.cov;let nl=0;try{nl=nonLus();}catch(e){}
+ const dispo=new Map(TABS.map(t=>[t[0],t[1]]));const vus=new Set();
+ const btn=(k,col)=>{const l=dispo.get(k);if(l==null)return'';vus.add(k);const on=UI.tab===k;
+  let b='';if(k==='personnel'&&manque>0)b=`<span class="badge tb89-b">${manque}</span>`;else if(k==='vie'&&nl)b=`<span class="badge tb89-b">${nl}</span>`;else if(k==='finances'&&S.tresor<0)b='<span class="tb89-alert" aria-hidden="true">!</span>';
+  return`<button class="tb89-t${on?' on':''}" role="tab" aria-selected="${on}" data-act="tab" data-tab="${k}" style="--g:${col}"><span class="tb89-i">${ico89(TABI89[k]||'point')}</span><span class="tb89-l">${l}</span>${b}</button>`;};
+ let h='';
+ for(const g of TABG89){const inner=g.t.map(k=>btn(k,g.c)).join('');if(inner)h+=`<div class="tb89-g" style="--g:${g.c}"><span class="tb89-gl">${TA89(g.l)}</span>${inner}</div>`;}
+ const reste=TABS.filter(t=>!vus.has(t[0]));
+ if(reste.length)h+=`<div class="tb89-g" style="--g:#94a3b8"><span class="tb89-gl">${T89('Autres','More','Más','Mais')}</span>${reste.map(t=>btn(t[0],'#94a3b8')).join('')}</div>`;
+ return`<nav class="tabs tb89" role="tablist" aria-label="${T89('Onglets','Tabs','Pestañas','Separadores')}">${h}</nav>`;
+}
+
+/* ---------- Panneau de la semaine ---------- */
+const CHX89={
+ discours:{moral:['sourire',[['+ Moral','+ Morale','+ Moral','+ Moral'],1],[['+ Assiduité','+ Attendance','+ Asistencia','+ Assiduidade'],1],[['+ Humeur','+ Mood','+ Ánimo','+ Humor'],1]],
+  discipline:['sifflet',[['+ Discipline','+ Discipline','+ Disciplina','+ Disciplina'],1],[['− Moral léger','− Morale (slight)','− Moral leve','− Moral ligeiro'],0]],
+  rigueur:['crayon',[['+ Notes','+ Marks','+ Notas','+ Notas'],1],[['− Moral','− Morale','− Moral','− Moral'],0],[['− Humeur','− Mood','− Ánimo','− Humor'],0]]},
+ mercredi:{revision:['fiole',[['+ Maths, PCT, SVT','+ Maths, physics, biology','+ Mates, FyQ, biología','+ Matemática, FQ, biologia'],1]],
+  sport:['ballon',[['+ EPS','+ PE','+ Ed. física','+ Ed. física'],1],[['+ Discipline','+ Discipline','+ Disciplina','+ Disciplina'],1]],
+  clubs:['masque',[['+ Lettres et langues','+ Arts and languages','+ Letras e idiomas','+ Letras e línguas'],1],[['+ Parents','+ Parents','+ Padres','+ Pais'],1]]},
+ parade:{intense:['drapeau',[['− 10 % notes','− 10 % marks','− 10 % notas','− 10 % notas'],0],[['Défilé brillant','Brilliant parade','Desfile brillante','Desfile brilhante'],1]],
+  modere:['drapeau',[['− 5 % notes','− 5 % marks','− 5 % notas','− 5 % notas'],0],[['Défilé honorable','Decent parade','Desfile digno','Desfile digno'],1]],
+  aucune:['drapeau',[['Notes intactes','Marks untouched','Notas intactas','Notas intactas'],1],[['Défilé raté','Poor parade','Desfile fallido','Desfile falhado'],0]]},
+ surv:{legere:['oeil',[['Notes gonflées','Inflated marks','Notas infladas','Notas inflacionadas'],0],[['Triche','Cheating','Trampas','Batota'],0]],
+  normale:['oeil',[['Équilibré','Balanced','Equilibrado','Equilibrado'],1]],
+  renforcee:['oeil',[['− 40 000 F','− 40,000 F','− 40 000 F','− 40 000 F'],0],[['Tricheurs démasqués','Cheats caught','Tramposos descubiertos','Batoteiros apanhados'],1]]}};
+const PAH89={inspecter:['loupe',['Découvre le caractère caché d’un enseignant.','Reveals a teacher’s hidden trait.','Descubre el carácter oculto de un profesor.','Revela o carácter oculto de um professor.']],
+ reunion:['table',['Moral +3, légère hausse des notes.','Morale +3, slightly better marks.','Moral +3, notas algo mejores.','Moral +3, notas um pouco melhores.']],
+ ronde:['bouclier',['Discipline +2.','Discipline +2.','Disciplina +2.','Disciplina +2.']],
+ parents:['poignee',['Satisfaction des parents +3.','Parent satisfaction +3.','Satisfacción de los padres +3.','Satisfação dos pais +3.']],
+ examen:['fusee',['3e, 1ère et Tle : meilleures notes et examens.','Exam classes: better marks and results.','Clases de examen: mejores notas y resultados.','Turmas de exame: melhores notas e resultados.']],
+ tenues:['chemise',['Discipline +2, quelques élèves renvoyés se changer.','Discipline +2, a few students sent home to change.','Disciplina +2, algunos alumnos vuelven a cambiarse.','Disciplina +2, alguns alunos mandados trocar de roupa.']],
+ visite:['porte',['Une scène imprévue vous attend…','An unexpected scene awaits you…','Te espera una escena imprevista…','Uma cena imprevista espera por si…']],
+ interro:['copie',['Mesure le niveau réel d’une classe.','Measures a class’s real level.','Mide el nivel real de una clase.','Mede o nível real de uma turma.']]};
+const MET89={soleil:['Grand soleil','Bright sunshine','Sol radiante','Sol radiante'],nuages:['Ciel couvert','Overcast sky','Cielo cubierto','Céu nublado'],pluie:['Fortes pluies','Heavy rain','Lluvias fuertes','Chuvas fortes'],canicule:['Canicule, plus de 40 °C','Heatwave, over 40 °C','Ola de calor, más de 40 °C','Onda de calor, mais de 40 °C'],harmattan:['Harmattan poussiéreux','Dusty harmattan','Harmatán polvoriento','Harmatão poeirento']};
+const METE89={pluie:['Plus d’absences','More absences','Más ausencias','Mais faltas'],canicule:['Élèves assommés de chaleur','Students dazed by the heat','Alumnos agobiados por el calor','Alunos abafados pelo calor'],harmattan:['Toux et yeux rouges','Coughs and red eyes','Tos y ojos rojos','Tosse e olhos vermelhos'],soleil:['Bonne assiduité','Good attendance','Buena asistencia','Boa assiduidade'],nuages:['Semaine normale','Normal week','Semana normal','Semana normal']};
+const HNT89={mercredi:{revision:['Maths, PCT, SVT et informatique progressent.','Maths, physics, biology and computing improve.','Mejoran mates, física, biología e informática.','Matemática, física, biologia e informática progridem.'],sport:['EPS, discipline et préparation des jeux OSSUCAM.','PE, discipline and training for the OSSUCAM games.','Educación física, disciplina y preparación de los juegos OSSUCAM.','Educação física, disciplina e preparação dos jogos OSSUCAM.'],clubs:['Lettres et langues progressent, les parents apprécient.','Arts and languages improve, parents approve.','Mejoran letras e idiomas, los padres lo valoran.','Letras e línguas progridem, os pais apreciam.']},
+ parade:{intense:['−10 % sur les notes de la séquence, défilé brillant.','−10 % on test marks, brilliant parade.','−10 % en las notas, desfile brillante.','−10 % nas notas, desfile brilhante.'],modere:['−5 % sur les notes, défilé honorable.','−5 % on marks, decent parade.','−5 % en las notas, desfile digno.','−5 % nas notas, desfile digno.'],aucune:['Aucun effet sur les notes, défilé raté.','No effect on marks, poor parade.','Sin efecto en las notas, desfile fallido.','Sem efeito nas notas, desfile falhado.']},
+ surv:{legere:['Les élèves s’entraident… et trichent : notes gonflées d’environ 0,4.','Students help each other… and cheat: marks inflated by about 0.4.','Los alumnos se ayudan… y copian: notas infladas unos 0,4.','Os alunos ajudam-se… e copiam: notas inflacionadas cerca de 0,4.'],normale:['Un surveillant par salle. Petit risque de flagrant délit.','One invigilator per room. Small risk of catching someone.','Un vigilante por aula. Pequeño riesgo de pillar a alguien.','Um vigilante por sala. Pequeno risco de flagrante.'],renforcee:['Salles mélangées, sujets par rangée : notes justes, tricheurs démasqués.','Mixed rooms, papers by row: fair marks, cheats caught.','Aulas mezcladas, exámenes por fila: notas justas, tramposos descubiertos.','Salas mistas, enunciados por fila: notas justas, batoteiros apanhados.']}};
+function choix89(name,obj,cur,leg,ico){
+ const M=CHX89[name]||{};const HN=HNT89[name]||{};
+ return`<fieldset class="wk89-card wk89-chx"><legend class="wk89-h"><span class="wk89-hi">${ico89(ico)}</span><span>${leg}</span></legend><div class="wk89-opts">${Object.entries(obj).map(([k,[l,h]])=>{const m=M[k]||['point'];const on=cur===k;
+  return`<label class="wk89-o${on?' on':''}" for="${name}-${k}"><input type="radio" id="${name}-${k}" name="${name}" value="${k}" data-in="hebdo" data-k="${name}" ${on?'checked':''}><span class="wk89-oi">${ico89(m[0])}</span><span class="wk89-ot"><b>${l}</b><small>${HN[k]?TA89(HN[k]):h}</small></span>${m.length>1?`<span class="wk89-fx">${m.slice(1).map(([t,g])=>`<i class="${g?'up':'dn'}">${TA89(t)}</i>`).join('')}</span>`:''}<span class="wk89-ok">${ico89('check')}</span></label>`;}).join('')}</div></fieldset>`;
+}
+function initiales89(t){const p=String(t||'').replace(/\(.*?\)/g,'').trim().split(/\s+/).filter(x=>/^[A-Za-zÀ-ÿ]/.test(x));return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase();}
+function agenda89(){
+ const A=S.agenda||[];if(!A.length)return'';const cols=['#60a5fa','#f472b6','#34d399','#f5c451','#c084fc','#fb923c'];
+ return`<section class="wk89-card wk89-ag"><div class="wk89-h"><span class="wk89-hi">${ico89('cal')}</span><span>Agenda · demandes de rendez-vous</span><span class="wk89-n">${A.filter(a=>!a.fait).length}</span></div><div class="wk89-rdvs">${A.map((a,i)=>{const T=RDV_V32.find(x=>x.k===a.k);if(!T)return'';const qui=T.qui(a.c);
+  return`<div class="wk89-rdv${a.fait?' fait':''}"><span class="wk89-av" style="--c:${cols[i%cols.length]}">${esc(initiales89(qui))}</span><span class="wk89-rt"><b>${esc(qui)}</b><small>${esc(T.motif(a.c))}</small></span>${a.fait?`<span class="wk89-recu">${ico89('check')}${T89('Reçu','Seen','Recibido','Recebido')}</span>`:`<button class="btn sm wk89-rb" data-act="rdv" data-i="${i}" ${S.pa<1||S.pending?'disabled':''}>Recevoir · 1 pt</button>`}</div>`;}).join('')}</div><p class="wk89-note">Chaque rendez-vous coûte un point d’action. Ceux que vous ignorez s’en souviendront.</p></section>`;
+}
+ICO89.cal='<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
+function pa89(){
+ const tot=Math.max(1,PA_MAX+bonusPA()),pa=Math.max(0,S.pa||0),off=pa<1||S.pending;
+ const pips=Array.from({length:Math.max(tot,pa)},(_,i)=>`<i class="${i<pa?'on':''}"></i>`).join('');
+ return`<section class="wk89-card wk89-pa"><div class="wk89-h"><span class="wk89-hi">${ico89('etoile')}</span><span>Points d’action</span><span class="wk89-pips" title="${pa} / ${tot}">${pips}</span><span class="wk89-pan"><b>${pa}</b>/${tot}</span><span class="wk89-sr pa-dots">${'●'.repeat(pa)}${'○'.repeat(Math.max(0,tot-pa))}</span></div>
+ <div class="wk89-acts">${PA_ACTIONS.map(a=>{const m=PAH89[a.k];return`<button class="wk89-a" data-act="pa" data-k="${a.k}" title="${esc(m?TA89(m[1]):a.h)}" ${off?'disabled':''}><span class="wk89-ai">${ico89(m?m[0]:'point')}</span><span class="wk89-at"><b>${a.l}</b><small>${esc(m?TA89(m[1]):a.h)}</small></span></button>`;}).join('')}</div>
+ <p class="wk89-note">${T89(`${tot} points par semaine, non cumulables. Les visites de l’onglet Réseau en coûtent aussi un.`,`${tot} points per week, not carried over. Visits from the Network tab also cost one.`,`${tot} puntos por semana, no acumulables. Las visitas de la pestaña Red también cuestan uno.`,`${tot} pontos por semana, não acumuláveis. As visitas do separador Rede também custam um.`)}</p></section>`;
+}
+function renderSemaine89(){
+ const w=S.semaine,sp=specialSem(w),nx=prochainJalon(),cl=climatV32();
+ const mt=meteo(w);const eds=S.eds?.w===w?S.eleves.find(x=>x.id===S.eds.id):null;const rum=S.rumeurW?.w===w?S.rumeurW.t:null;
+ const seqW=MIL[w]!=null&&MIL[w]===S.phase&&PH().id==='seq';
+ const reste=Math.max(0,nx.w-w);const seg=Math.min(10,Math.max(1,reste));
+ const type=seqW?'seq':sp.parade?'fete':sp.unite?'fete':sp.pluie?'pluie':'cours';
+ const date=fmtDate(dateSem(w));
+ const ctd=nx.w===w?`<div class="wk89-next fin"><span class="wk89-nl">${T89('En fin de semaine','At the end of the week','Al final de la semana','No fim da semana')}</span><b>${nx.nom}</b></div>`
+  :`<div class="wk89-next"><span class="wk89-nl">${T89('Prochaine étape','Next step','Próxima etapa','Próxima etapa')}</span><b>${nx.nom}</b><span class="wk89-in">${T89(`dans ${reste} semaine${reste>1?'s':''}`,`in ${reste} week${reste>1?'s':''}`,`en ${reste} semana${reste>1?'s':''}`,`em ${reste} semana${reste>1?'s':''}`)}</span><span class="wk89-trk">${Array.from({length:seg},(_,i)=>`<i class="${i===0?'now':''}"></i>`).join('')}<em>${ico89('drapeau')}</em></span></div>`;
+ return`<section class="action wk89 t-${type}">
+ <div class="wk89-hero">
+  <div class="wk89-hl">
+   <div class="wk89-eb"><span class="wk89-wk"><b>${w}</b>/41</span><span>Semaine ${w} sur 41 · ${date}</span><span class="climat ${cl[1]}" title="Climat de l’établissement : il change la fréquence des crises">Climat : ${cl[0]}</span></div>
+   <h2 class="wk89-tt">${sp.titre||'Semaine de cours'}</h2>
+   ${ctd}
+   ${sp.pluie?`<p class="wk89-warn">${ico89('info')}<span>${T89('Les pluies de mars peuvent inonder les salles et retarder les enseignants.','March rains can flood classrooms and delay teachers.','Las lluvias de marzo pueden inundar las aulas y retrasar a los profesores.','As chuvas de março podem inundar as salas e atrasar os professores.')}</span></p>`:''}
+   ${S.derniere?`<p class="wk89-last"><span class="wk89-lt">${ico89('radio')}${T89('Dernière nouvelle','Latest news','Última noticia','Última notícia')}</span><span>${esc(S.derniere)}</span></p>`:''}
+  </div>
+  <div class="wk89-met m-${mt.k}">
+   <div class="wk89-mt"><span class="wk89-mi">${iconeMeteo(mt.k)}</span><span><small>${T89('Cette semaine','This week','Esta semana','Esta semana')}</small><b>${TA89(MET89[mt.k])||mt.l}</b><em>${TA89(METE89[mt.k])||''}</em></span></div>
+   ${eds&&S.eleveSemaine?`<p class="wk89-eds"><span>${ico89('etoile')}</span><span><small>${T89('Élève de la semaine','Student of the week','Alumno de la semana','Aluno da semana')}</small><b>${esc(eds.nom)}</b> ${eds.div?`<em>${esc(eds.div)}</em>`:''}</span></p>`:''}
+   ${rum?`<p class="wk89-rum"><small>${T89('Radio-trottoir','Grapevine','Radio pasillo','Boatos')}</small>${esc(rum)}</p>`:''}
+   <button class="btn sm wk89-3d" data-act="c3d" data-k="couleurs">${ico89('drapeau')}<span>${T89('Levée des couleurs en 3D','Flag-raising in 3D','Izado de bandera en 3D','Içar da bandeira em 3D')}</span></button>
+  </div>
+ </div>
+ <div class="wk89-grid">
+  <div class="wk89-col">
+   <div class="wk89-sec">${T89('Décisions de la semaine','This week’s decisions','Decisiones de la semana','Decisões da semana')}</div>
+   ${seqW?choix89('surv',SURV,S.hebdo.surv||'normale','Surveillance des épreuves de séquence','oeil'):''}
+   ${choix89('discours',DISCOURS,S.hebdo.discours,'Lundi · Levée des couleurs','drapeau')}
+   ${choix89('mercredi',MERCREDI,S.hebdo.mercredi,'Mercredi après-midi','ballon')}
+   ${sp.parade?choix89('parade',PARADE,S.hebdo.parade,'Défilé du 11 février','drapeau'):''}
+  </div>
+  <div class="wk89-col">
+   <div class="wk89-sec">${T89('Votre agenda de proviseur','Your principal’s diary','Tu agenda de director','A sua agenda de diretor')}</div>
+   ${pa89()}
+   ${agenda89()}
+  </div>
+ </div>
+ <div class="wk89-foot"><span class="wk89-fn">${ico89('info')}<span>Les effets de la semaine comptent pour la prochaine séquence.</span></span><span class="wk89-fb"><button class="btn wk89-rap" data-act="rapide" ${S.pending?'disabled':''} title="Le censeur utilise vos points d’action et reçoit les visiteurs ; arrêt dès qu’une décision vous attend">${ico89('avance')}<span>Avancer jusqu’à : ${nx.nom}</span></button><button class="btn primary wk89-go" data-act="avancer" ${S.pending?'disabled':''}><span>Terminer la semaine</span>${ico89('fleche')}</button></span></div>
+</section>`;
+}
+function css89(){try{if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function'||document.getElementById('css89'))return;const s=document.createElement('style');s.id='css89';s.textContent=CSS89;document.head.appendChild(s);}catch(e){}}
+{const _rs89=renderSemaine;renderSemaine=function(){try{css89();return renderSemaine89();}catch(e){console.warn('V89 semaine',e);return _rs89.apply(this,arguments);}};}
+{const _rt89=renderTabs;renderTabs=function(){try{css89();return renderTabs89();}catch(e){console.warn('V89 onglets',e);return _rt89.apply(this,arguments);}};}
+
+const CSS89=`
+/* ----- onglets ----- */
+html body main.wrap>nav.tabs.tb89,html body nav.tabs.tb89{display:flex;flex-direction:column;gap:8px;padding:10px 10px;border-radius:20px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.3) transparent;background:linear-gradient(180deg,#0f1a33 0%,#0b1326 100%);border:1px solid rgba(255,255,255,.07);box-shadow:0 18px 40px -18px rgba(2,6,23,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.tb89-g{display:flex;flex-direction:column;gap:2px}
+.tb89-gl{display:flex;align-items:center;gap:7px;font:700 .64rem/1 var(--f-ui,inherit);letter-spacing:.14em;text-transform:uppercase;color:#7c88a3;padding:3px 10px 4px}
+.tb89-gl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+html body .tb89-t{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:4px 10px 4px 5px;border-radius:11px;cursor:pointer;color:#c3cbdc;font-weight:600;font-size:.88rem;line-height:1.2;transition:background .18s,color .18s,transform .15s}
+html body .tb89-t:hover{background:rgba(255,255,255,.05);color:#fff;transform:translateX(2px)}
+html body .tb89-t:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.tb89-i{flex:0 0 27px;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;color:var(--g);background:color-mix(in srgb,var(--g) 13%,transparent);border:1px solid color-mix(in srgb,var(--g) 22%,transparent);transition:all .18s}
+.tb89-i .i89{width:15px;height:15px}
+.tb89-l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tb89-t.on{color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--g) 24%,transparent),color-mix(in srgb,var(--g) 4%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 30%,transparent)}
+html body .tb89-t.on::before{content:"";position:absolute;left:-10px;top:22%;bottom:22%;width:3px;border-radius:0 3px 3px 0;background:var(--g);box-shadow:0 0 12px var(--g)}
+html body .tb89-t.on .tb89-i{background:var(--g);color:#0b1326;border-color:transparent;box-shadow:0 6px 16px -6px var(--g)}
+html body .tb89 .tb89-b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:700 .7rem/1 var(--f-mono,monospace);background:#ef4444;color:#fff;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+.tb89-alert{margin-left:auto;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 .72rem/1 sans-serif;background:#f59e0b;color:#1a1200}
+html[data-theme="light"] body main.wrap>nav.tabs.tb89,html[data-theme="light"] body nav.tabs.tb89{background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:rgba(15,23,42,.08);box-shadow:0 14px 34px -18px rgba(15,23,42,.35)}
+html[data-theme="light"] .tb89-gl{color:#7a8499}
+html[data-theme="light"] body .tb89-t{color:#334155}
+html[data-theme="light"] body .tb89-t:hover{background:rgba(15,23,42,.045);color:#0f172a}
+html[data-theme="light"] body .tb89-t.on{color:#0f172a;background:linear-gradient(90deg,color-mix(in srgb,var(--g) 22%,#fff),#fff)}
+html[data-theme="light"] .tb89-i{color:color-mix(in srgb,var(--g) 70%,#0f172a);background:color-mix(in srgb,var(--g) 14%,#fff)}
+html[data-theme="light"] body .tb89-t.on .tb89-i{color:#fff;background:color-mix(in srgb,var(--g) 85%,#0f172a)}
+@media (max-width:1259px){
+ html body main.wrap>nav.tabs.tb89,html body nav.tabs.tb89{flex-direction:row;gap:6px;overflow-x:auto;padding:7px;border-radius:16px;scrollbar-width:thin;position:sticky;top:6px;z-index:6}
+ .tb89-g{flex-direction:row;gap:3px;padding-right:6px;border-right:1px solid rgba(148,163,184,.18)}
+ .tb89-g:last-child{border-right:0}
+ .tb89-gl{display:none}
+ html body .tb89-t{width:auto;padding:5px 11px 5px 5px}
+ html body .tb89-t:hover{transform:none}
+ html body .tb89-t.on::before{left:12px;right:12px;top:auto;bottom:-7px;width:auto;height:3px;border-radius:3px 3px 0 0}
+ .tb89-i{flex-basis:26px;width:26px;height:26px;border-radius:8px}
+ .tb89-l{overflow:visible}
+}
+@media (max-width:640px){html body main.wrap>nav.tabs.tb89{position:static}}
+
+/* ----- panneau de la semaine ----- */
+html body main.wrap>section.action.wk89{display:block!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin-bottom:22px;--wc:#60a5fa;--card:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));--cbd:rgba(255,255,255,.08);--ink9:#eef2fa;--mu9:#98a3bb;--soft9:rgba(255,255,255,.05)}
+html[data-theme="light"] body main.wrap>section.action.wk89{--card:linear-gradient(180deg,#ffffff,#fbfcfe);--cbd:rgba(15,23,42,.09);--ink9:#0f172a;--mu9:#5b6478;--soft9:rgba(15,23,42,.04)}
+.wk89.t-seq{--wc:#a78bfa}.wk89.t-fete{--wc:#facc15}.wk89.t-pluie{--wc:#38bdf8}
+.wk89 .i89{width:18px;height:18px;flex:0 0 auto}
+.wk89-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;padding:24px 26px;border-radius:22px;color:#eef2fa;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--wc) 30%,transparent) 0%,transparent 55%),radial-gradient(80% 120% at 100% 100%,rgba(245,196,81,.14),transparent 60%),linear-gradient(135deg,#0d1730 0%,#111d3b 55%,#0a1226 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px -24px rgba(2,6,23,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+.wk89-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px);pointer-events:none}
+.wk89-hl,.wk89-met{position:relative;z-index:1;min-width:0}
+.wk89-eb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:700 .72rem/1.2 var(--f-ui,inherit);letter-spacing:.12em;text-transform:uppercase;color:#a9b6d2}
+.wk89-wk{display:inline-flex;align-items:baseline;gap:1px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--wc) 22%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent);color:#fff;letter-spacing:.04em;font-family:var(--f-mono,monospace)}
+.wk89-wk b{font-size:.95rem}
+html body .wk89-eb .climat{letter-spacing:.04em;text-transform:none}
+html body .wk89 h2.wk89-tt{margin:10px 0 12px;font:700 clamp(1.7rem,2.6vw,2.35rem)/1.05 var(--f-display,Georgia,serif);background:linear-gradient(100deg,#ffffff 0%,#e6ecff 45%,color-mix(in srgb,var(--wc) 70%,#fff) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.wk89-next{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);max-width:620px}
+.wk89-nl{font:700 .66rem/1 var(--f-ui,inherit);letter-spacing:.12em;text-transform:uppercase;color:#9fb0d0}
+.wk89-next b{color:#ffd978;font-size:1.02rem}
+.wk89-in{color:#c9d3e8;font-size:.9rem}
+.wk89-trk{flex:1 1 160px;display:flex;align-items:center;gap:4px;min-width:140px}
+.wk89-trk i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.12)}
+.wk89-trk i.now{background:var(--wc);box-shadow:0 0 10px var(--wc)}
+.wk89-trk em{color:#ffd978;display:grid}
+.wk89-trk em .i89{width:16px;height:16px}
+.wk89-next.fin{background:linear-gradient(90deg,rgba(245,196,81,.18),rgba(245,196,81,.04));border-color:rgba(245,196,81,.35)}
+.wk89-warn,.wk89-last{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;font-size:.9rem;line-height:1.45;color:#d5ddef;max-width:680px}
+.wk89-warn{color:#bae6fd}
+.wk89-lt{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:3px 9px;border-radius:999px;background:rgba(245,196,81,.14);color:#ffd978;font:700 .64rem/1.4 var(--f-ui,inherit);letter-spacing:.1em;text-transform:uppercase}
+.wk89-lt .i89{width:14px;height:14px}
+.wk89-met{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.wk89-mt{display:flex;align-items:center;gap:14px}
+.wk89-mi{flex:0 0 64px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(251,191,36,.25),rgba(255,255,255,.04) 70%)}
+.wk89-met.m-pluie .wk89-mi{background:radial-gradient(circle at 35% 30%,rgba(56,189,248,.3),rgba(255,255,255,.04) 70%)}
+.wk89-mi svg{width:52px;height:52px}
+.wk89-mt>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk89-mt small,.wk89-eds small,.wk89-rum small{font:700 .62rem/1.2 var(--f-ui,inherit);letter-spacing:.12em;text-transform:uppercase;color:#9fb0d0}
+.wk89-mt b{font-size:1.08rem;color:#fff}
+.wk89-mt em{font-style:normal;font-size:.84rem;color:#c3cde2}
+.wk89-eds{display:flex;gap:10px;align-items:center;margin:0;padding:8px 10px;border-radius:12px;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.22);font-size:.88rem}
+.wk89-eds>span:first-child{color:#ffd978;display:grid}
+.wk89-eds>span:last-child{display:flex;flex-direction:column}
+.wk89-eds em{font-style:normal;color:#c3cde2;font-size:.8rem}
+.wk89-rum{margin:0;display:flex;flex-direction:column;gap:3px;font-size:.85rem;line-height:1.4;color:#d5ddef;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04)}
+html body .btn.wk89-3d{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:.55rem .9rem;font-weight:600}
+html body .btn.wk89-3d:hover{background:rgba(255,255,255,.14)}
+.wk89-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.wk89-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.wk89-sec{font:700 .7rem/1 var(--f-ui,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--mu9);padding:2px 4px;display:flex;align-items:center;gap:10px}
+.wk89-sec::after{content:"";flex:1;height:1px;background:var(--cbd)}
+html body .wk89-card{margin:0;min-width:0;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--cbd);box-shadow:0 10px 26px -18px rgba(2,6,23,.55);color:var(--ink9)}
+html body fieldset.wk89-card{min-inline-size:0}
+.wk89-h{display:flex;align-items:center;gap:10px;font:700 .78rem/1.2 var(--f-ui,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--ink9);padding:0;margin-bottom:12px;width:100%}
+html body legend.wk89-h{float:left;margin:0 0 12px}
+.wk89-chx .wk89-opts{clear:both}
+.wk89-hi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 16%,transparent);color:var(--wc)}
+.wk89-hi .i89{width:16px;height:16px}
+.wk89-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+html body .wk89-o{position:relative;display:flex;flex-direction:column;gap:8px;padding:13px 13px 12px;border-radius:14px;border:1.5px solid var(--cbd);background:var(--soft9);cursor:pointer;transition:border-color .18s,transform .15s,box-shadow .18s,background .18s;margin:0}
+html body .wk89-o:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--wc) 45%,var(--cbd))}
+.wk89-o input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.wk89-o:has(input:focus-visible){outline:2px solid var(--wc);outline-offset:2px}
+.wk89-oi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 12%,transparent);color:var(--wc);transition:all .18s}
+.wk89-oi .i89{width:20px;height:20px}
+.wk89-ot{display:flex;flex-direction:column;gap:3px}
+.wk89-ot b{font-size:.98rem;color:var(--ink9)}
+.wk89-ot small{font-size:.8rem;line-height:1.4;color:var(--mu9)}
+.wk89-fx{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.wk89-fx i{font-style:normal;font:700 .68rem/1 var(--f-ui,inherit);padding:4px 7px;border-radius:999px}
+.wk89-fx i.up{background:rgba(34,197,94,.14);color:#4ade80}
+.wk89-fx i.dn{background:rgba(239,68,68,.13);color:#f87171}
+html[data-theme="light"] .wk89-fx i.up{color:#15803d;background:rgba(22,163,74,.12)}
+html[data-theme="light"] .wk89-fx i.dn{color:#b91c1c;background:rgba(220,38,38,.1)}
+.wk89-ok{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--cbd);color:transparent;transition:all .18s}
+.wk89-ok .i89{width:13px;height:13px;stroke-width:3}
+html body .wk89-o.on,html body .wk89-o:has(input:checked){border-color:var(--wc);background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 16%,transparent),color-mix(in srgb,var(--wc) 3%,transparent));box-shadow:0 12px 26px -16px var(--wc)}
+.wk89-o.on .wk89-oi,.wk89-o:has(input:checked) .wk89-oi{background:var(--wc);color:#0b1326}
+.wk89-o.on .wk89-ok,.wk89-o:has(input:checked) .wk89-ok{background:var(--wc);border-color:var(--wc);color:#0b1326}
+.wk89-pips{display:flex;gap:5px;margin-left:auto}
+.wk89-pips i{width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in srgb,#f5c451 55%,transparent);background:transparent}
+.wk89-pips i.on{background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c451 55%,#d99a0b);border-color:#f5c451;box-shadow:0 0 10px rgba(245,196,81,.55)}
+.wk89-pan{font:600 .85rem/1 var(--f-mono,monospace);color:var(--mu9);letter-spacing:0}
+.wk89-pan b{color:var(--ink9);font-size:1.05rem}
+.wk89-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wk89-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+html body .wk89-a{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;border:1px solid var(--cbd);background:var(--soft9);cursor:pointer;color:var(--ink9);transition:transform .15s,border-color .18s,background .18s}
+html body .wk89-a:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(245,196,81,.55);background:linear-gradient(160deg,rgba(245,196,81,.12),transparent)}
+html body .wk89-a:focus-visible{outline:2px solid #f5c451;outline-offset:2px}
+html body .wk89-a:disabled{opacity:.45;cursor:not-allowed}
+.wk89-ai{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(245,196,81,.14);color:#f5c451}
+html[data-theme="light"] .wk89-ai{color:#b7791f;background:rgba(245,158,11,.13)}
+.wk89-at{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk89-at b{font-size:.88rem;font-weight:700;line-height:1.25}
+.wk89-at small{font-size:.74rem;line-height:1.35;color:var(--mu9)}
+.wk89-note{margin:12px 2px 0;font-size:.78rem;line-height:1.45;color:var(--mu9)}
+.wk89-n{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:11px;display:grid;place-items:center;background:var(--wc);color:#0b1326;font:700 .72rem/1 var(--f-mono,monospace);letter-spacing:0}
+.wk89-rdvs{display:flex;flex-direction:column;gap:8px}
+.wk89-rdv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--soft9);border:1px solid var(--cbd)}
+.wk89-rdv.fait{opacity:.6}
+.wk89-av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 .85rem/1 var(--f-ui,inherit);color:#0b1326;background:radial-gradient(circle at 30% 25%,#fff8,transparent 60%),var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.wk89-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wk89-rt b{font-size:.92rem;color:var(--ink9);overflow-wrap:anywhere}
+.wk89-rt small{font-size:.8rem;color:var(--mu9);line-height:1.35}
+html body .btn.wk89-rb{flex:0 0 auto;white-space:nowrap;border-radius:10px}
+.wk89-recu{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:#4ade80;font-weight:600}
+.wk89-recu .i89{width:14px;height:14px}
+.wk89-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--cbd)}
+.wk89-fn{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mu9)}
+.wk89-fb{display:flex;flex-wrap:wrap;gap:10px}
+html body .btn.wk89-rap,html body .btn.wk89-go{display:inline-flex;align-items:center;gap:9px;border-radius:13px;padding:.7rem 1.15rem;font-weight:700}
+html body .btn.wk89-go{font-size:1rem;padding:.75rem 1.4rem}
+html body .btn.wk89-go .i89{transition:transform .18s}
+html body .btn.wk89-go:hover .i89{transform:translateX(3px)}
+@media (max-width:1100px){.wk89-hero{grid-template-columns:1fr}.wk89-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.wk89-last{flex-direction:column;gap:6px}.wk89-lt{align-self:flex-start}.wk89-eb{font-size:.66rem;letter-spacing:.08em}.wk89-hero{padding:18px 16px;border-radius:18px}.wk89-opts{grid-template-columns:1fr}html body .wk89-o{flex-direction:row;align-items:flex-start;flex-wrap:wrap;padding-right:40px}.wk89-ot{flex:1 1 150px}.wk89-fx{flex-basis:100%}.wk89-acts{grid-template-columns:1fr}.wk89-fb,.wk89-fb .btn{width:100%;justify-content:center}.wk89-rdv{flex-wrap:wrap}.wk89-rt{flex:1 1 calc(100% - 56px)}html body .btn.wk89-rb{margin-left:52px}}
+`;
 
 /* ================= Actions ================= */
 const A={

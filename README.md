@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 89 : semaine de cours et onglets repensés
+
+- **Bandeau de la semaine** : numéro de semaine, date, climat, compte à rebours visuel jusqu’à la prochaine étape, dernière nouvelle, et une carte météo avec l’élève de la semaine, la radio-trottoir et la levée des couleurs en 3D.
+- **Décisions de la semaine en cartes** : levée des couleurs du lundi, mercredi après-midi, défilé et surveillance des séquences se choisissent sur des cartes illustrées, avec leurs effets en pastilles vertes ou rouges.
+- **Points d’action** : jetons dorés, et chaque action en tuile avec icône et effet.
+- **Agenda des rendez-vous** : avatars, motif de la visite, compteur des demandes en attente.
+- **Onglets regroupés** : Pilotage, Élèves et cours, Établissement, Rayonnement, Moi et le jeu, avec une icône colorée par onglet et des pastilles d’alerte. Barre horizontale sur tablette et téléphone, thème clair soigné.
+
 ## Nouveautés de la version 88 : un en-tête d’établissement repensé
 
 - **Identité du lycée** : grand écusson (cliquable, il ouvre la tenue et les couleurs), nom en lettres dorées, devise, et badges pour le proviseur, le statut, le cycle et la ville.
@@ -580,7 +588,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 70 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 71 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
