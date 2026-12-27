@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 87';
+const VERSION_JEU='Version 88';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -15559,6 +15559,179 @@ function dyn87(c,P){
     continue;}
    const e=pt87(L,car.d);p.set(e.x,.04,e.z);g.rotation.y=hv;}
  });}
+
+
+/* ================= V88 : en-tête de l'établissement repensé ================= */
+/* Écusson et identité, carte « aujourd'hui » (progression de l'année, prochaine étape), huit indicateurs
+   cliquables avec jauges et sous-titres, barre d'actions hiérarchisée, calendrier scolaire groupé par mois. */
+const T88=(fr,en,es,pt)=>{let l='fr';try{l=langue();}catch(e){}return l==='en'?en:l==='es'?es:l==='pt'?pt:fr;};
+const ICO88={
+ cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ sablier:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+ argent:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+ etoile:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+ bouclier:'<path d="M12 3l7.5 3v5.5c0 4.8-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.6"/>',
+ billet:'<path d="M12 3v18M16.5 7.2c-.8-1.3-2.5-2-4.5-2-2.6 0-4.4 1.3-4.4 3.3 0 4.5 9.3 2.5 9.3 7 0 2-1.9 3.4-4.9 3.4-2.1 0-3.9-.8-4.8-2.3"/>',
+ eleves:'<circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><circle cx="17" cy="9.2" r="2.6"/><path d="M16.6 14.4c2.6.2 4.2 2 4.7 4.8"/>',
+ courbe:'<path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/>',
+ cube:'<path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6v9.6"/>',
+ marche:'<circle cx="13" cy="4.5" r="2"/><path d="M9.5 21l2.5-6.5 2.5 2.5V21M8 12l2.5-4.5h3.5l2.5 3.5 2.5 1M12 14.5l-1-4"/>',
+ ordi:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ palette:'<path d="M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.8 0-1 .8-1.7 1.9-1.7H17a4 4 0 004-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',
+ disque:'<path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V5A1.5 1.5 0 015 3.5z"/><path d="M7.5 3.5v5h8v-5M7.5 20.5v-6.5h9v6.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ theme:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 000 17z" fill="currentColor"/>',
+ user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/>',
+ pin:'<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ ecole:'<path d="M3 9.5L12 4l9 5.5-9 5.5z"/><path d="M6.5 11.8V17c1.4 1.6 3.3 2.4 5.5 2.4s4.1-.8 5.5-2.4v-5.2M21 9.5V15"/>',
+ cle:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+ fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+function ico88(k,c){return`<svg class="${c||'i88'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO88[k]||''}</svg>`;}
+const MOIS88={fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],es:['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],pt:['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.']};
+function mois88(m){let l='fr';try{l=langue();}catch(e){}return(MOIS88[l]||MOIS88.fr)[m];}
+function coul88(v){return v>=75?'#34d399':v>=55?'#a3e635':v>=40?'#facc15':v>=25?'#fb923c':'#f87171';}
+function qual88(v,integ){const L=integ?[T88('Exemplaire','Exemplary','Ejemplar','Exemplar'),T88('Solide','Solid','Sólida','Sólida'),T88('Moyenne','Average','Media','Média'),T88('Fragile','Fragile','Frágil','Frágil'),T88('Compromise','Compromised','Comprometida','Comprometida')]:[T88('Excellente','Excellent','Excelente','Excelente'),T88('Bonne','Good','Buena','Boa'),T88('Moyenne','Average','Media','Média'),T88('Fragile','Fragile','Frágil','Frágil'),T88('Mauvaise','Poor','Mala','Má')];return L[v>=80?0:v>=60?1:v>=40?2:v>=20?3:4];}
+/* position dans l'année : R = 0, semaines 1 à 41, bilan = 42 */
+function pos88(){let cw=0;try{cw=typeof cur70==='function'?(cur70()||0):0;}catch(e){}if(S.phase===12)return 42;if(cw)return cw;if(S.semaine>=1&&S.semaine<=36)return S.semaine;return 0;}
+function calendrier88(){
+ const school=S.semaine>=1&&S.semaine<=36;let cw=0;try{cw=typeof cur70==='function'?(cur70()||0):0;}catch(e){}
+ const C=[];const typ=mk=>!mk?'':/^S\d/.test(mk)?'seq':/^C\d/.test(mk)?'cons':mk==='EB'?'blanc':(mk==='11F'||mk==='20M')?'fete':'exam';
+ C.push({m:8,mk:'R',cls:(S.phase===0&&S.semaine===0?'now':'done'),t:'rentree',ti:T88('Rentrée','Start of year','Inicio de curso','Início do ano')});
+ for(let w=1;w<=36;w++){const d=dateSem(w),sp=specialSem(w);const mk=MIL[w]!=null?MARK[MIL[w]]:sp.parade&&!specialSem(w+1).parade?'11F':sp.unite?'20M':'';
+  C.push({m:d.getMonth(),mk:mk||String(w),w,cls:(school&&w===S.semaine?'now':w<S.semaine||cw||S.phase===12?'done':''),t:typ(mk),ti:`${T88('Semaine','Week','Semana','Semana')} ${w} · ${fmtDate(d)}${MIL[w]!=null?' · '+PHASES[MIL[w]].nom:sp.parade?' · Fête de la Jeunesse':sp.unite?' · Fête nationale':''}`});}
+ if(typeof POST70!=='undefined'&&typeof date70==='function')for(let w=37;w<=41;w++){const d=date70(w);C.push({m:d.getMonth(),mk:POST70[w][0],w,cls:(cw===w?'now':cw>w||S.phase===12?'done':''),t:'exam',ti:`${T88('Semaine','Week','Semana','Semana')} ${w} · ${fmtDate(d)} · ${POST70[w][1]}`});}
+ C.push({m:7,mk:'BL',cls:(S.phase===12?'now':''),t:'bilan',ti:T88('Bilan de l’année','End-of-year review','Balance del curso','Balanço do ano')});
+ const G=[];for(const c of C){const g=G[G.length-1];if(g&&g.m===c.m)g.L.push(c);else G.push({m:c.m,L:[c]});}
+ return G.map((g,i)=>`<div class="c88-m"><div class="c88-ml">${mois88(g.m)}${g.m===8&&i===0?` <small>${S.annee}</small>`:g.m===0?` <small>${S.annee+1}</small>`:''}</div><div class="c88-ws">${g.L.map(c=>`<div class="c88 tl ${c.cls} ${c.t}" title="${esc(c.ti)}"><b>${esc(c.mk)}</b>${c.cls.includes('now')?`<span class="c88-auj">${T88('Auj.','Now','Hoy','Hoje')}</span>`:''}</div>`).join('')}</div></div>`).join('');}
+function kpi88(o){const ring=o.g!=null?`<span class="k88-ring" style="--v:${clamp(Math.round(o.g),0,100)};--c:${o.c||coul88(o.g)}">${ico88(o.ic,'i88 k88-ri')}</span>`:`<span class="k88-ic" style="--c:${o.c||'#93c5fd'}">${ico88(o.ic)}</span>`;
+ return`<button class="k88${o.neg?' neg':''}" data-act="tab" data-tab="${o.tab}" title="${esc(o.ti||'')}">${ring}<span class="k88-t"><span class="k88-l">${o.l}</span><b>${o.v}</b>${o.bar!=null?`<i class="k88-bar"><i style="width:${clamp(Math.round(o.bar),0,100)}%"></i></i>`:''}${o.s?`<small>${o.s}</small>`:''}</span></button>`;}
+function renderHeader88(){
+ css88();
+ const reg=REG(),last=S.hist[S.hist.length-1],lycee=!!S.bat.bloc;
+ const P=pos88(),pct=Math.round(P/42*100),cw=P>=37&&P<=41?P:0;
+ let titreN,dateN,suiteN='';
+ if(P===42){titreN=T88('Bilan de l’année','End-of-year review','Balance del curso','Balanço do ano');dateN=`${mois88(7)} ${S.annee+1}`;}
+ else if(P===0){titreN=T88('Rentrée scolaire','Start of the school year','Inicio de curso','Início do ano letivo');dateN=`${mois88(8)} ${S.annee}`;}
+ else{titreN=`${T88('Semaine','Week','Semana','Semana')} ${P} <small>/ 41</small>`;try{dateN=fmtDate(cw?date70(cw):dateSem(P));}catch(e){dateN='';}}
+ try{if(P>=1&&P<=36){const nx=prochainJalon();suiteN=nx.w===P?`${T88('Cette semaine :','This week:','Esta semana:','Esta semana:')} <b>${esc(nx.nom)}</b>`:`${T88('Prochaine étape :','Next step:','Próxima etapa:','Próxima etapa:')} <b>${esc(nx.nom)}</b> · ${T88('dans','in','en','em')} ${nx.w-P} ${T88('sem.','wk','sem.','sem.')}`;}
+  else{const ph=PH();suiteN=`${T88('Étape :','Step:','Etapa:','Etapa:')} <b>${esc(ph.nom)}</b>`;}}catch(e){}
+ let logo='';try{logo=logoSvg77(logoEcole77(),{px:92,nom:S.nom,sansDevise:true,label:T88('Écusson de l’établissement','School crest','Escudo del centro','Brasão da escola')});}catch(e){logo=ico88('ecole','i88 h88-ecole');}
+ const car=Math.min(MAX_ANS,anneesCarriere()+1),rep=Math.round(S.reputation),integ=Math.round(S.integrite),tx=last&&last.taux!=null?Math.round(last.taux):null;
+ const seuil=typeof SEUIL_RENVOI!=='undefined'?SEUIL_RENVOI:35;
+ const kp=[
+  kpi88({ic:'cal',l:T88('Année scolaire','School year','Curso escolar','Ano letivo'),v:`${S.annee}–${S.annee+1}`,bar:pct,s:`${pct} % ${T88('de l’année écoulée','of the year done','del curso','do ano')}`,tab:'journal',c:'#93c5fd'}),
+  kpi88({ic:'sablier',l:T88('Carrière','Career','Carrera','Carreira'),v:`${car} <span class="k88-u">/ ${MAX_ANS} ${T88('ans','yrs','años','anos')}</span>`,bar:car/MAX_ANS*100,s:T88('année à la tête du lycée','year as principal','año como director','ano como diretor'),tab:'perso',c:'#c4b5fd'}),
+  kpi88({ic:'argent',l:T88('Trésorerie','Treasury','Tesorería','Tesouraria'),v:`${moneyS(S.tresor)} <span class="k88-u">F</span>`,neg:S.tresor<0,s:S.tresor<0?T88('Déficit : redressez les comptes','Deficit: fix the accounts','Déficit: sanee las cuentas','Défice: equilibre as contas'):T88('en caisse','in the bank','en caja','em caixa'),tab:'finances',c:S.tresor<0?'#f87171':'#6ee7b7'}),
+  kpi88({ic:'etoile',l:T88('Réputation','Reputation','Reputación','Reputação'),v:`${rep}<span class="k88-u">/100</span>`,g:rep,s:qual88(rep,false),tab:'classement'}),
+  kpi88({ic:'bouclier',l:T88('Intégrité','Integrity','Integridad','Integridade'),v:`${integ}<span class="k88-u">/100</span>`,g:integ,s:qual88(integ,true),tab:'regles'}),
+  kpi88({ic:'billet',l:T88('Mon salaire','My salary','Mi salario','O meu salário'),v:`${moneyS(vie().salaire)} <span class="k88-u">F</span>`,s:T88('par mois','per month','al mes','por mês'),tab:'perso',c:'#fcd34d'}),
+  kpi88({ic:'eleves',l:T88('Élèves','Students','Alumnos','Alunos'),v:S.eleves.length,s:`${(S.divisions||[]).length} ${T88('classes','classes','clases','turmas')} · ${(S.profs||[]).length} ${T88('enseignants','teachers','profesores','professores')}`,tab:'classes',c:'#7dd3fc'}),
+  kpi88({ic:'courbe',l:T88('Dernier taux','Last pass rate','Última tasa','Última taxa'),v:tx!=null?`${tx}<span class="k88-u"> %</span>`:'—',g:tx!=null?tx:null,c:tx!=null?(tx>=seuil?coul88(tx):'#f87171'):'#94a3b8',s:tx!=null?`${T88('session','session','sesión','sessão')} ${last.annee+1} · ${T88('minimum','minimum','mínimo','mínimo')} ${seuil} %`:T88('Aucune session encore','No exams yet','Aún sin exámenes','Ainda sem exames'),tab:'examens'})];
+ const typeL=S.type==='public'?T88('Public','Public','Público','Público'):T88('Privé laïc','Private (secular)','Privado laico','Privado laico');
+ const cycleL=lycee?T88('Lycée · 1er et 2nd cycles','Secondary · both cycles','Liceo · 1.º y 2.º ciclo','Liceu · 1.º e 2.º ciclos'):T88('Collège · 1er cycle','Lower secondary','Colegio · 1.er ciclo','Colégio · 1.º ciclo');
+ const sg=typeof boutonSG61==='function'?boutonSG61().replace('class="btn sm sg61-btn"','class="btn sm sg61-btn h88-tb"'):'';
+ return`<header class="hd88"><div class="h88-fx" aria-hidden="true"></div><div class="wrap h88-in">
+  <div class="h88-top">
+   <button class="h88-crest" data-act="tab" data-tab="tenue" title="${T88('Écusson, couleurs et tenue','Crest, colours and uniform','Escudo, colores y uniforme','Brasão, cores e uniforme')}">${logo}</button>
+   <div class="h88-id">
+    <div class="h88-eb"><i class="h88-drap" aria-hidden="true"></i>${T88('République du Cameroun','Republic of Cameroon','República de Camerún','República dos Camarões')} · ${T88('Région','Region','Región','Região')} ${esc(reg.r)} · ${esc(reg.d)}</div>
+    <h1 class="h88-nom">${esc(S.nom)}</h1>
+    ${S.devise?`<div class="h88-dev">« ${esc(S.devise)} »</div>`:''}
+    <div class="h88-chips">${S.proviseur?`<span class="h88-chip">${ico88('user')}${T88('Proviseur·e :','Principal:','Director/a:','Diretor/a:')} <b>${esc(S.proviseur)}</b></span>`:''}<span class="h88-chip">${ico88('cle')}${typeL}</span><span class="h88-chip">${ico88('ecole')}${cycleL}</span><span class="h88-chip">${ico88('pin')}${esc(reg.v)}</span>${S.mascotte&&typeof MASCOTTES!=='undefined'&&MASCOTTES[S.mascotte]?`<span class="h88-chip">${esc(MASCOTTES[S.mascotte])}</span>`:''}</div>
+   </div>
+   <div class="h88-now">
+    <span class="h88-pr" style="--v:${pct}"><b>${pct}<small>%</small></b><span>${T88('de l’année','of the year','del curso','do ano')}</span></span>
+    <div class="h88-nt"><span class="h88-nl">${T88('Aujourd’hui','Today','Hoy','Hoje')}</span><b class="h88-nw">${titreN}</b><span class="h88-nd">${esc(dateN||'')}</span>${suiteN?`<span class="h88-ns">${suiteN}</span>`:''}</div>
+   </div>
+  </div>
+  <div class="h88-kpis">${kp.join('')}</div>
+  <div class="h88-bar">
+   <div class="h88-main"><button class="h88-act or v39-dirbtn" data-act="dir3d">${ico88('cube')}<span>${T88('Vue directeur 3D','Principal’s 3D view','Vista del director 3D','Vista do diretor 3D')}</span></button><button class="h88-act" data-act="visite3d">${ico88('marche')}<span>${T88('Visite 3D','3D tour','Visita 3D','Visita 3D')}</span></button><button class="h88-act" data-act="ordi">${ico88('ordi')}<span>${T88('Ordinateur','Computer','Ordenador','Computador')}</span></button></div>
+   <div class="h88-tools"><button class="btn sm h88-tb" data-act="menu">${ico88('menu')}<span>${T88('Menu','Menu','Menú','Menu')}</span></button><button class="btn sm h88-tb" data-act="pal-suiv" title="${T88('Changer les couleurs','Change colours','Cambiar colores','Mudar cores')}">${ico88('palette')}<span>${T88('Couleurs','Colours','Colores','Cores')}</span></button><button class="btn sm h88-tb" data-act="export">${ico88('disque')}<span>${T88('Sauvegarde','Save','Guardar','Gravar')}</span></button><button class="btn sm h88-tb" data-act="ask-new">${ico88('plus')}<span>${T88('Nouvelle partie','New game','Nueva partida','Novo jogo')}</span></button>${sg}<button class="btn sm h88-tb h88-ic" data-act="theme" aria-label="${T88('Changer de thème','Change theme','Cambiar tema','Mudar tema')}" title="${T88('Thème clair ou sombre','Light or dark theme','Tema claro u oscuro','Tema claro ou escuro')}">${ico88('theme')}</button></div>
+  </div>
+  <div class="h88-calh"><span class="h88-calt">${ico88('cal')}${T88('Calendrier scolaire','School calendar','Calendario escolar','Calendário escolar')} ${S.annee}–${S.annee+1}</span><span class="h88-leg"><i class="seq"></i>${T88('Séquences','Tests','Evaluaciones','Avaliações')}<i class="cons"></i>${T88('Conseils','Councils','Consejos','Conselhos')}<i class="blanc"></i>${T88('Examens blancs','Mock exams','Exámenes de prueba','Exames simulados')}<i class="exam"></i>${T88('Examens officiels','Official exams','Exámenes oficiales','Exames oficiais')}<i class="fete"></i>${T88('Fêtes','Holidays','Fiestas','Festas')}</span></div>
+  <nav class="timeline c88-tl" id="timeline" aria-label="${T88('Calendrier scolaire','School calendar','Calendario escolar','Calendário escolar')}">${calendrier88()}</nav>
+ </div></header>`;}
+{const _rh88=renderHeader;renderHeader=function(){try{return renderHeader88();}catch(e){console.warn('V88 en-tête',e);return _rh88.apply(this,arguments);}};}
+const CSS88=`
+.hd88{position:relative;overflow:hidden;color:#eef2ff;background:radial-gradient(1200px 420px at 12% -10%,rgba(59,130,246,.28),transparent 60%),radial-gradient(900px 380px at 95% 0%,rgba(234,179,8,.16),transparent 60%),linear-gradient(180deg,#0b1430 0%,#0a1128 60%,#0b1228 100%);border-bottom:1px solid rgba(255,255,255,.08)}
+.hd88::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#16a34a 0 33.33%,#dc2626 33.33% 66.66%,#facc15 66.66%);z-index:2}
+.h88-fx{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 16px);mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.h88-in{position:relative;padding-top:24px}
+.h88-top{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.h88-crest{all:unset;cursor:pointer;display:grid;place-items:center;width:104px;height:104px;border-radius:26px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .2s}
+.h88-crest:hover{transform:translateY(-2px) rotate(-1deg)}.h88-crest:focus-visible{outline:2px solid #facc15;outline-offset:3px}
+.h88-crest svg{width:92px;height:92px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}.h88-ecole{width:56px;height:56px;color:#fde68a}
+.h88-id{min-width:0}
+.h88-eb{display:flex;align-items:center;gap:8px;font:700 .72rem/1.2 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#a5b4d4}
+.h88-drap{width:22px;height:14px;border-radius:3px;flex:none;background:linear-gradient(90deg,#16a34a 0 33.3%,#dc2626 33.3% 66.6%,#facc15 66.6%);position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.h88-drap::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:8px;color:#facc15;letter-spacing:0}
+.h88-nom{margin:6px 0 0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:1.04;letter-spacing:-.015em;background:linear-gradient(100deg,#fff 0%,#dbeafe 38%,#fde68a 78%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;overflow-wrap:anywhere}
+.h88-dev{margin-top:4px;font:italic 500 1rem/1.3 var(--f-display);color:#fcd9a0}
+.h88-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.h88-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font:500 .82rem/1.2 var(--f-body);color:#dbe4f5}
+.h88-chip b{color:#fff;font-weight:700}.h88-chip .i88{width:15px;height:15px;color:#93c5fd}
+.h88-now{display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.3);min-width:270px;max-width:360px}
+.h88-pr{--v:0;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#0e1836 79%,transparent 80% 100%),conic-gradient(#facc15 calc(var(--v)*1%),rgba(255,255,255,.1) 0)}
+.h88-pr b{font:800 1.35rem/1 var(--f-mono);color:#fff}.h88-pr b small{font-size:.7rem;color:#fde68a}.h88-pr span{font-size:.58rem;color:#a5b4d4;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.h88-nt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.h88-nl{font:700 .66rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#facc15}
+.h88-nw{font:800 1.3rem/1.15 var(--f-display);color:#fff}.h88-nw small{font-size:.8rem;color:#a5b4d4;font-family:var(--f-body)}
+.h88-nd{font-size:.82rem;color:#c7d2fe;text-transform:capitalize}
+.h88-ns{margin-top:4px;font-size:.78rem;color:#cbd5e1;line-height:1.35}.h88-ns b{color:#fde68a}
+.h88-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin-top:20px}
+.k88{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 12px;border-radius:16px;background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);min-width:0;transition:transform .15s,border-color .15s,background .15s}
+.k88:hover{transform:translateY(-2px);border-color:rgba(250,204,21,.45);background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}.k88:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.k88-ic{--c:#93c5fd;flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.k88-ic .i88{width:21px;height:21px}
+.k88-ring{--v:0;--c:#34d399;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:radial-gradient(closest-side,#0f1a38 76%,transparent 78% 100%),conic-gradient(var(--c) calc(var(--v)*1%),rgba(255,255,255,.1) 0)}
+.k88-ring .i88{width:18px;height:18px}
+.k88-t{display:flex;flex-direction:column;min-width:0;gap:1px}
+.k88-l{font:700 .62rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#a5b4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k88 b{font:700 1.16rem/1.15 var(--f-mono);font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k88 b .k88-u{font-size:.72rem;color:#a5b4d4;font-weight:500}
+.k88.neg b{color:#fca5a5}
+.k88 small{font-size:.7rem;color:#94a3c4;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.k88-bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin:4px 0 2px;overflow:hidden}.k88-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#60a5fa,#facc15)}
+.h88-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.h88-main{display:flex;flex-wrap:wrap;gap:8px}
+.h88-act{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:10px 18px 10px 14px;border-radius:14px;font:700 .92rem/1 var(--f-body);color:#e0e7ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:transform .15s,background .15s,border-color .15s}
+.h88-act .i88{width:19px;height:19px}
+.h88-act:hover{transform:translateY(-1px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}.h88-act:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.h88-act.or{color:#1a1204;background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fbbf24;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+.h88-act.or:hover{background:linear-gradient(180deg,#fef3c7,#fbbf24)}
+.h88-tools{display:flex;flex-wrap:wrap;gap:6px}
+html body .hd88 .h88-tb{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#c7d2fe;font:600 .8rem/1 var(--f-body);box-shadow:none}
+html body .hd88 .h88-tb:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+.h88-tb .i88{width:15px;height:15px}.h88-ic{padding:7px 9px!important}
+.h88-calh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.h88-calt{display:inline-flex;align-items:center;gap:7px;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#a5b4d4}.h88-calt .i88{width:15px;height:15px;color:#facc15}
+.h88-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.72rem;color:#94a3c4}
+.h88-leg i{width:10px;height:10px;border-radius:3px;margin-left:8px}
+.h88-leg i.seq,html body .hd88 .c88.seq{--k:#60a5fa}.h88-leg i.cons,html body .hd88 .c88.cons{--k:#c084fc}.h88-leg i.blanc,html body .hd88 .c88.blanc{--k:#fb923c}.h88-leg i.exam,html body .hd88 .c88.exam{--k:#f87171}.h88-leg i.fete,html body .hd88 .c88.fete{--k:#facc15}html body .hd88 .c88.rentree,html body .hd88 .c88.bilan{--k:#34d399}
+.h88-leg i{background:var(--k)}
+html body .hd88 .c88-tl{display:flex;gap:10px;overflow-x:auto;margin:10px 0 0;padding:6px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.c88-m{flex:none;display:flex;flex-direction:column;gap:6px}
+.c88-ml{font:700 .68rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#cbd5e1;padding-left:2px;white-space:nowrap}.c88-ml small{color:#facc15;font-weight:600;letter-spacing:.04em}
+.c88-ws{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+html body .hd88 .c88{position:relative;flex:none;width:36px;height:38px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);color:#9aa6c2;font-family:var(--f-mono);padding:0}
+html body .hd88 .c88 b{font:700 .74rem/1 var(--f-mono);color:inherit}
+html body .hd88 .c88.seq,html body .hd88 .c88.cons,html body .hd88 .c88.blanc,html body .hd88 .c88.exam,html body .hd88 .c88.fete,html body .hd88 .c88.rentree,html body .hd88 .c88.bilan{color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);border-color:color-mix(in srgb,var(--k) 38%,transparent)}
+html body .hd88 .c88.done{opacity:.42}
+html body .hd88 .c88.done::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
+html body .hd88 .c88.now{opacity:1;width:46px;color:#1a1204;background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fde68a;box-shadow:0 0 0 3px rgba(250,204,21,.25),0 8px 18px rgba(245,158,11,.35)}
+html body .hd88 .c88.now b{font-size:.86rem}
+.c88-auj{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:#fff;color:#92400e;font:800 .52rem/1.4 var(--f-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+html[data-theme="light"] body .action h2{background-image:linear-gradient(120deg,#0f2a6b 0%,#1d4ed8 55%,#b45309 100%)!important;-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] body .action .what>.eyebrow{color:#1e40af!important}
+@media (max-width:1100px){.h88-top{grid-template-columns:auto 1fr}.h88-now{grid-column:1/-1;max-width:none}}
+@media (max-width:760px){.h88-in{padding-top:18px}.h88-top{gap:14px}.h88-crest{width:72px;height:72px;border-radius:20px}.h88-crest svg{width:62px;height:62px}.h88-eb{font-size:.6rem;letter-spacing:.1em}.h88-chip{font-size:.74rem}
+ .h88-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.k88{padding:10px}.k88-ic,.k88-ring{width:36px;height:36px}.k88 b{font-size:1rem}
+ .h88-main{width:100%}.h88-act{flex:1 1 auto;justify-content:center;padding:10px 12px}.h88-tb span{display:none}.h88-tools{width:100%;justify-content:space-between}.sg61-btn.h88-tb span{display:inline}}
+@media (max-width:760px){.h88-top{align-items:start}.h88-chips{gap:5px}}
+@media (max-width:420px){.h88-act span{font-size:.82rem}.h88-now{padding:12px}.h88-pr{width:70px;height:70px}.k88{gap:8px;padding:9px}.k88-ic,.k88-ring{width:32px;height:32px}.k88-ic .i88{width:17px;height:17px}.k88 b{font-size:.9rem}.k88-l{letter-spacing:.06em}}
+`;
+function css88(){try{if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function'||document.getElementById('css88'))return;const s=document.createElement('style');s.id='css88';s.textContent=CSS88;document.head.appendChild(s);}catch(e){}}
 
 /* ================= Actions ================= */
 const A={
