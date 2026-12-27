@@ -4719,7 +4719,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 83';
+const VERSION_JEU='Version 84';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -11183,7 +11183,7 @@ function renderBulletin54(m){
  const matr=`${String(S.annee||2026).slice(2)}${esc(String(REG().r).slice(0,2).toUpperCase())}${String(e.id).padStart(5,'0')}`;
  const pp=(()=>{const A=S.affect&&S.affect[e.div]||{};const k=['FR','MATH','ANG'].find(s=>A[s]!=null)||Object.keys(A)[0];const p=k!=null&&pm[A[k]];return p?p.nom:'—';})();
  const absJ=Math.round(e.abs*(.45+r()*.3)),retards=Math.round((1-(e.assid??.8))*12*r());
- const dz=moy!=null?dist(moy):'';const cases=[['Tableau d’honneur',moy!=null&&moy>=12],['Encouragements',moy!=null&&moy>=14],['Félicitations',moy!=null&&moy>=16],['Avertissement (travail)',moy!=null&&moy<8&&moy>=6],['Blâme (travail)',moy!=null&&moy<6]];
+ const dz=moy!=null?dist(moy):'';const cases=[['Tableau d’honneur',moy!=null&&moy>=TH84('th')],['Encouragements',moy!=null&&moy>=TH84('enc')],['Félicitations',moy!=null&&moy>=TH84('fel')],['Avertissement (travail)',moy!=null&&moy<8&&moy>=6],['Blâme (travail)',moy!=null&&moy<6]];
  const ring=v=>{const p=v==null?0:clamp(v/20,0,1),C=2*Math.PI*34;return`<svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e7e5e4" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${col(v)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="44" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1917">${f2(v)}</text><text x="42" y="58" text-anchor="middle" font-size="8" fill="#78716c">/ 20</text></svg>`;};
  /* graphiques */
  const prf=prof.filter(x=>x.mm!=null);const H1=prf.length*17+18;
@@ -11221,7 +11221,7 @@ ${tab}
 <div class="b54-box"><h4>Travail · conseil de classe</h4><div class="b54-cases">${cases.map(([l,on])=>`<div class="b54-case ${off&&on?'on':''}"><i>${off&&on?'✕':''}</i>${l}</div>`).join('')}</div>${off?'':'<div class="small" style="color:#78716c;margin-top:6px;font-size:.68rem">Décisions arrêtées en fin de trimestre.</div>'}</div></div>
 <div class="b54-graphes"><div class="b54-box"><h4>Profil par matière</h4>${profil}<div class="b54-leg"><span style="color:#16a34a">Moyenne de l’élève</span><span style="color:#1c1917">Moyenne de la classe</span></div></div><div class="b54-box"><h4>Évolution sur l’année</h4>${evol}<div class="b54-leg"><span style="color:#1e3a8a">Élève</span><span style="color:#a8a29e">Classe</span></div></div></div>
 <div class="b54-comm">${comm}</div>
-<div class="b54-chef"><b>Appréciation du chef d’établissement :</b> ${cur?`<span class="chip ${cur==='fel'||cur==='enc'?'ok':'bad'}">${esc(APPR[cur])}</span>`:`<span class="b54-noprint">${apprBloc(e,t).replace(/<span class="small"><b>Appréciation du chef d’établissement :<\/b><\/span>/,'')}</span>`}${dz&&off?` <span class="chip ${moy>=12?'ok':'bad'}">${dz}</span>`:''}</div>
+<div class="b54-chef"><b>Appréciation du chef d’établissement :</b> ${cur?`<span class="chip ${cur==='fel'||cur==='enc'?'ok':'bad'}">${esc(APPR[cur])}</span>`:`<span class="b54-noprint">${apprBloc(e,t).replace(/<span class="small"><b>Appréciation du chef d’établissement :<\/b><\/span>/,'')}</span>`}${dz&&off?` <span class="chip ${moy>=TH84('th')?'ok':'bad'}">${dz}</span>`:''}</div>
 ${annuel}
 <div class="b54-sign"><div><div class="zone"></div>Visa du parent ou tuteur</div><div><div class="zone">${signature54((e.id||1)*13+t)}</div>Le Professeur principal<b>${esc(pp)}</b></div><div><div class="zone">${signature54(((S.annee||1)*7)+3)}${tampon54()}</div>Le Proviseur<b>${esc(S.proviseur||'')}</b></div></div>
 <div class="b54-pied"><span>Fait à ${esc(REG().v)}, le ${fins[t]}</span><span>Bulletin n° ${matr}-T${t+1} · Toute rature ou surcharge annule ce bulletin${S.holo54?' · Sécurisé par hologramme':''}</span><span>Il n’est délivré qu’un seul exemplaire du bulletin.</span></div></div>`;
@@ -12534,7 +12534,7 @@ function maison63(c,k,cx,cz,z0){
 /* ================= V63 : parcours scolaire et entretien refaits ================= */
 function decCls63(t){t=String(t||'');return /redou|exclu|échec|renvoy/i.test(t)?'ko':/repêch/i.test(t)?'mid':'ok';}
 function distinctions63(moy,rang){const L=[];if(rang===1)L.push(['Major de classe','or']);else if(rang&&rang<=3)L.push(['Podium de la classe','ar']);
- if(moy!=null){if(moy>=16)L.push(['Félicitations','or']);else if(moy>=14)L.push(['Tableau d’honneur','ar']);else if(moy>=12)L.push(['Encouragements','br']);}return L;}
+ if(moy!=null){if(moy>=TH84('fel'))L.push(['Félicitations','or']);else if(moy>=TH84('enc'))L.push(['Encouragements','ar']);else if(moy>=TH84('th'))L.push(['Tableau d’honneur','br']);}return L;}
 function matieres63(e){const c=coefsOf(gkey(e.level,e.serie));const L=[];for(const k in c){const v=[];for(const n of e.notes||[]){const x=n&&n[k];if(typeof x==='number')v.push(x);}L.push({k,l:MATIERES[k]||k,v:v.length?avg(v):null,a:(e.apt&&e.apt[k])||0});}
  const notes=L.some(x=>x.v!=null);L.forEach(x=>x.s=notes?(x.v??-1):x.a);L.sort((a,b)=>b.s-a.s);return{L,notes};}
 function photo63(e,cl){return`<span class="${cl||'p63-ph'}">${photo54(e)}</span>`;}
@@ -13892,7 +13892,7 @@ const _tPersonnel75=tPersonnel;tPersonnel=function(){try{return tPersonnel75();}
 function tRegles76(){
  const keys=Object.keys(S.coefs).filter(k=>S.bat.anglo||!anglo(k)),subj=Object.keys(MATIERES);const mx=Math.max(1,...keys.flatMap(k=>subj.map(s=>S.coefs[k][s]||0)));
  const seuil=typeof SEUIL_RENVOI!=='undefined'?SEUIL_RENVOI:35,adm=S.seuil||10;
- const echelle=[[0,6,'#7f1d1d','Blâme'],[6,8,'#dc2626','Avertissement'],[8,10,'#f97316','Insuffisant'],[10,12,'#65a30d','Passable'],[12,14,'#16a34a','Assez Bien · tableau d’honneur'],[14,16,'#0d9488','Bien · encouragements'],[16,18,'#2563eb','Très Bien · félicitations'],[18,20,'#7c3aed','Excellent']];
+ const echelle=[[0,6,'#7f1d1d','Blâme'],[6,8,'#dc2626','Avertissement'],[8,10,'#f97316','Insuffisant'],[10,TH84('th'),'#65a30d','Passable'],[TH84('th'),TH84('enc'),'#16a34a','Tableau d’honneur'],[TH84('enc'),TH84('fel'),'#0d9488','Encouragements'],[TH84('fel'),20,'#2563eb','Félicitations']].filter(x=>x[1]>x[0]);
  return`<div class="stack p66" style="gap:18px">
  <section class="p66-hero g76-hero"><div class="p66-hl"><span class="eyebrow">Règlement du jeu</span><h2 class="p66-h2">Les règles, en clair</h2><p class="small muted" style="max-width:60ch">Comment se calculent les notes, ce qui fait réussir un examen, quand le Ministère vous renvoie, et les coefficients de chaque classe. Pour tout le reste, ouvrez le guide du joueur.</p></div>
   <div class="p66-hk">
@@ -13902,7 +13902,7 @@ function tRegles76(){
    <div class="p66-kpi"><span>Carrière</span><b class="p66-t">${MAX_ANS} ans</b><small>au plus, puis la retraite</small></div>
   </div></section>
  <div class="card p66-card"><div class="p66-ct"><b>L’échelle des notes</b><span class="small muted">mentions et décisions du conseil de classe</span></div>
-  <div class="g76-echelle">${echelle.map(([a,b,c,l])=>`<div style="flex:${b-a};--c:${c}"><i></i><span>${l}</span><b>${a}</b></div>`).join('')}<em>20</em></div></div>
+  <div class="g76-echelle">${echelle.map(([a,b,c,l])=>`<div style="flex:${b-a};--c:${c}"><i></i><span>${l}</span><b>${String(a).replace('.',',')}</b></div>`).join('')}<em>20</em></div></div>
  <div class="p66-duo">
   <div class="card p66-card"><b>Comment se calcule une note</b><div class="g76-formule"><span class="g76-res">Note d’une séquence</span><span class="g76-eq">=</span>${['Niveau de l’élève','Aptitude dans la matière','Assiduité','Qualité de l’enseignant','Infrastructures','Hasard'].map((x,i)=>`<span class="g76-f ${i===2||i===5?'':'plus'}">${x}</span>`).join('<span class="g76-op">+</span>')}</div>
    <p class="small muted">Bornée entre 0 et 20, moins les absences. La triche ajoute un bonus, avec un risque d’être pris.</p>
@@ -14242,7 +14242,7 @@ function renderBulletin77(m){
  const cls=v=>v==null?'vi':v>=14?'ex':v>=12?'bi':v>=10?'pa':'fa';const col=v=>v==null?'#d6d3d1':v>=14?'#16a34a':v>=12?'#0284c7':v>=10?'#ca8a04':'#dc2626';
  const ord=v=>E?(v+(v%100>=11&&v%100<=13?'th':v%10===1?'st':v%10===2?'nd':v%10===3?'rd':'th')):v===1?(e.sexe==='F'?'1re':'1er'):v+'e';
  const appr=v=>E?(v==null?'':v>=16?'Excellent':v>=14?'Very good':v>=12?'Good':v>=10?'Fairly good':v>=8?'Poor':'Very poor'):appreciation(v);
- const distX=v=>E?(v==null?'':v>=16?'Congratulations':v>=14?'Encouragement':v>=12?'Honour roll':v<6?'Reprimand':v<8?'Warning':''):dist(v);
+ const distX=v=>E?(v==null?'':v>=TH84('fel')?'Congratulations':v>=TH84('enc')?'Encouragement':v>=TH84('th')?'Honour roll':v<6?'Reprimand':v<8?'Warning':''):dist(v);
  const GRP=E?['Arts subjects','Science subjects','Other subjects']:GRP54.map(g=>g[0]);
  let tot=0,tc=0;const lignes=[],prof=[];
  const groupes=GRP54.map(([n,L],i)=>[GRP[i]||n,L.filter(s=>coefs[s]!=null)]);const reste=Object.keys(coefs).filter(s=>!GRP54.some(([,L])=>L.includes(s)));if(reste.length)groupes[2][1].push(...reste);
@@ -14260,7 +14260,7 @@ function renderBulletin77(m){
  const matr=`${String(S.annee||2026).slice(2)}${esc(String(REG().r).slice(0,2).toUpperCase())}${String(e.id).padStart(5,'0')}`;
  const pp=(()=>{const A=S.affect&&S.affect[e.div]||{};const k=['FR','MATH','ANG'].find(s=>A[s]!=null)||Object.keys(A)[0];const p=k!=null&&pm[A[k]];return p?p.nom:'—';})();
  const absJ=Math.round(e.abs*(.45+r()*.3)),retards=Math.round((1-(e.assid??.8))*12*r());
- const dz=moy!=null?distX(moy):'';const cases=[[X('Tableau d’honneur','Honour roll'),moy!=null&&moy>=12],[X('Encouragements','Encouragement'),moy!=null&&moy>=14],[X('Félicitations','Congratulations'),moy!=null&&moy>=16],[X('Avertissement (travail)','Warning (work)'),moy!=null&&moy<8&&moy>=6],[X('Blâme (travail)','Reprimand (work)'),moy!=null&&moy<6]];
+ const dz=moy!=null?distX(moy):'';const cases=[[X('Tableau d’honneur','Honour roll'),moy!=null&&moy>=TH84('th')],[X('Encouragements','Encouragement'),moy!=null&&moy>=TH84('enc')],[X('Félicitations','Congratulations'),moy!=null&&moy>=TH84('fel')],[X('Avertissement (travail)','Warning (work)'),moy!=null&&moy<8&&moy>=6],[X('Blâme (travail)','Reprimand (work)'),moy!=null&&moy<6]];
  const ring=v=>{const p=v==null?0:clamp(v/20,0,1),C=2*Math.PI*34;return`<svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e7e5e4" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="${col(v)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="44" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1917">${f2(v)}</text><text x="42" y="58" text-anchor="middle" font-size="8" fill="#78716c">/ 20</text></svg>`;};
  const prf=prof.filter(x=>x.mm!=null);const H1=prf.length*17+18;
  const profil=`<svg viewBox="0 0 382 ${H1}" aria-label="${X('Profil de l’élève par matière','Student profile by subject')}">${[0,5,10,15,20].map(v=>`<line x1="${110+v*11.5}" x2="${110+v*11.5}" y1="4" y2="${H1-12}" stroke="${v===10?'#a8a29e':'#eeeae2'}" stroke-dasharray="${v===10?'3 2':'0'}"/><text x="${110+v*11.5}" y="${H1-2}" font-size="7" text-anchor="middle" fill="#a8a29e">${v}</text>`).join('')}${prf.map((x,i)=>{const y=6+i*17;return`<text x="104" y="${y+9}" font-size="8.5" text-anchor="end" fill="#44403c">${esc(String(E?(MAT_EN[x.s]||MATIERES[x.s]||x.s):(MATIERES[x.s]||x.s)).slice(0,22))}</text><rect x="110" y="${y+1}" width="${(x.mm*11.5).toFixed(1)}" height="10" rx="3" fill="${col(x.mm)}"/>${x.moyC!=null?`<rect x="${(110+x.moyC*11.5-1).toFixed(1)}" y="${y-1}" width="2.2" height="14" fill="#1c1917" opacity=".7"/>`:''}<text x="${(114+x.mm*11.5).toFixed(1)}" y="${y+9}" font-size="7.5" fill="#57534e">${f2(x.mm)}</text>`;}).join('')}</svg>`;
@@ -14306,7 +14306,7 @@ ${tab}
 <div class="b54-box"><h4>${X('Travail · conseil de classe','Work · class council')}</h4><div class="b54-cases">${cases.map(([l,on])=>`<div class="b54-case ${off&&on?'on':''}"><i>${off&&on?'✕':''}</i>${l}</div>`).join('')}</div>${off?'':`<div class="small" style="color:#78716c;margin-top:6px;font-size:.68rem">${X('Décisions arrêtées en fin de trimestre.','Decisions are made at the end of the term.')}</div>`}</div></div>
 <div class="b54-graphes"><div class="b54-box"><h4>${X('Profil par matière','Profile by subject')}</h4>${profil}<div class="b54-leg"><span style="color:#16a34a">${X('Moyenne de l’élève','Student average')}</span><span style="color:#1c1917">${X('Moyenne de la classe','Class average')}</span></div></div><div class="b54-box"><h4>${X('Évolution sur l’année','Progress over the year')}</h4>${evol}<div class="b54-leg"><span style="color:#1e3a8a">${X('Élève','Student')}</span><span style="color:#a8a29e">${X('Classe','Class')}</span></div></div></div>
 <div class="b54-comm">${comm}</div>
-<div class="b54-chef"><b>${X('Appréciation du chef d’établissement :','Principal’s remarks:')}</b> ${cur?`<span class="chip ${cur==='fel'||cur==='enc'?'ok':'bad'}">${esc(E?(APPR_EN[cur]||APPR[cur]):APPR[cur])}</span>`:`<span class="b54-noprint">${apprBloc(e,t).replace(/<span class="small"><b>Appréciation du chef d’établissement :<\/b><\/span>/,'')}</span>`}${dz&&off?` <span class="chip ${moy>=12?'ok':'bad'}">${dz}</span>`:''}</div>
+<div class="b54-chef"><b>${X('Appréciation du chef d’établissement :','Principal’s remarks:')}</b> ${cur?`<span class="chip ${cur==='fel'||cur==='enc'?'ok':'bad'}">${esc(E?(APPR_EN[cur]||APPR[cur]):APPR[cur])}</span>`:`<span class="b54-noprint">${apprBloc(e,t).replace(/<span class="small"><b>Appréciation du chef d’établissement :<\/b><\/span>/,'')}</span>`}${dz&&off?` <span class="chip ${moy>=TH84('th')?'ok':'bad'}">${dz}</span>`:''}</div>
 ${annuel}
 <div class="b54-sign"><div><div class="zone"></div>${X('Visa du parent ou tuteur','Parent or guardian’s signature')}</div><div><div class="zone">${signature54((e.id||1)*13+t)}</div>${X('Le Professeur principal','The Class Master')}<b>${esc(pp)}</b></div><div><div class="zone">${signature54(((S.annee||1)*7)+3)}${tamp}</div>${X('Le Proviseur','The Principal')}<b>${esc(S.proviseur||'')}</b></div></div>
 <div class="b54-pied"><span>${X(`Fait à ${esc(REG().v)}, le ${fins[t]}`,`Done at ${esc(REG().v)}, on ${fins[t]}`)}</span><span>${X('Bulletin n°','Report card No.')} ${matr}-T${t+1} · ${X('Toute rature ou surcharge annule ce bulletin','Any erasure or alteration voids this report card')}${S.holo54?X(' · Sécurisé par hologramme',' · Secured by hologram'):''}</span><span>${X('Il n’est délivré qu’un seul exemplaire du bulletin.','Only one copy of this report card is issued.')}</span></div></div>`;
@@ -15028,7 +15028,7 @@ function conseil82(p){
  return`<div class="c82">
  <section class="c82-hero">
   <div class="c82-hg">${anneau82(moyG,20,col82(moyG),112,f2(moyG),'/ 20')}<div><span class="c82-eb">${fin?'Moyenne annuelle de l’établissement':'Moyenne générale de l’établissement'}</span><b class="c82-big">${mention82(moyG)}</b><span class="c82-sub">${L.length} ${T82('classes','classes','clases','turmas')} · ${effT} ${T82('élèves évalués','students assessed','alumnos evaluados','alunos avaliados')}</span></div></div>
-  <div class="c82-ks">${kpi('Réussite',Math.round(ok)+' %','élèves à 10 ou plus',ok>=80?'vert':ok>=50?'ambre':'rouge')}${kpi('Tableau d’honneur et +',th,effT?Math.round(th/effT*100)+T82(' % des élèves',' % of students',' % de los alumnos',' % dos alunos'):'')}${kpi('Félicitations',fel,'16 de moyenne et plus','or')}${kpi('Avertissements et blâmes',av,av?'sous 8 de moyenne':'aucun',av?'rouge':'vert')}</div>
+  <div class="c82-ks">${kpi('Réussite',Math.round(ok)+' %','élèves à 10 ou plus',ok>=80?'vert':ok>=50?'ambre':'rouge')}${kpi('Tableau d’honneur et +',th,effT?Math.round(th/effT*100)+T82(' % des élèves',' % of students',' % de los alumnos',' % dos alunos'):'')}${kpi('Félicitations',fel,(typeof TH84==='function'?nb84(TH84('fel')):'16')+T82(' de moyenne et plus',' average or more',' de media o más',' de média ou mais'),'or')}${kpi('Avertissements et blâmes',av,av?'sous 8 de moyenne':'aucun',av?'rouge':'vert')}</div>
  </section>
  <section class="c82-pod">
   ${top?`<div class="c82-p or"><span>Meilleure classe</span><b>${esc(top.nom)}</b><small>${f2(top.moy)} ${T82('de moyenne','average','de media','de média')}</small></div>`:''}
@@ -15130,7 +15130,7 @@ function renderHonneur83(p){
  const lvs=LEVELS.filter(l=>S.eleves.some(e=>e.level===l&&v(e)!=null));
  const par=lvs.map(l=>({l,top:S.eleves.filter(e=>e.level===l&&v(e)!=null).sort((a,b)=>v(b)-v(a)).slice(0,3)})).filter(x=>x.top.length);
  const notes=S.eleves.map(v).filter(x=>x!=null);
- const nFel=notes.filter(x=>x>=16).length,nEnc=notes.filter(x=>x>=14&&x<16).length,nTh=notes.filter(x=>x>=12&&x<14).length;
+ const S84=typeof sTH84==='function'?sTH84():{th:12,enc:14,fel:16},n84=typeof nb84==='function'?nb84:String;const nFel=notes.filter(x=>x>=S84.fel).length,nEnc=notes.filter(x=>x>=S84.enc&&x<S84.fel).length,nTh=notes.filter(x=>x>=S84.th&&x<S84.enc).length;
  const major=S.eleves.filter(e=>v(e)!=null).sort((a,b)=>v(b)-v(a))[0];
  const per=t===2?T83('Fin d’année','End of year','Fin de curso','Fim do ano'):T83(['1er','2e','3e'][t]+' trimestre',['1st','2nd','3rd'][t]+' term',['1.er','2.º','3.er'][t]+' trimestre',['1.º','2.º','3.º'][t]+' trimestre');
  let logo='';try{logo=logoSvg77(logoEcole77(),{px:62,nom:S.nom,sansDevise:true});}catch(e){}
@@ -15143,7 +15143,7 @@ function renderHonneur83(p){
   <div class="h83-or"></div>
   <div class="h83-tete">${logo?`<div class="h83-logo">${logo}</div>`:''}<div class="h83-ti"><span>${esc(S.nom||'')}${an?` · ${an}`:''}</span><h3>${T83('Tableau d’honneur','Honour roll','Cuadro de honor','Quadro de honra')}</h3><em>${per}</em></div>${laurier83(70,'#e0b04a')}</div>
   ${major?`<div class="h83-major"><div class="h83-mph">${laurier83(150,'rgba(224,176,74,.75)')}${portrait83(major,96)}</div><div class="h83-mtx"><span>${T83('Major de l’établissement','Top student of the school','Mejor alumno del centro','Melhor aluno da escola')}</span><b>${esc(major.nom)}</b><small>${esc(major.div||'')} · ${esc(major.level||'')}</small><div class="h83-mnote"><strong>${f2(v(major))}</strong><em>/ 20</em>${mention83(v(major))}</div></div></div>`:''}
-  <div class="h83-ss">${stat(nFel,T83('félicitations','congratulations','felicitaciones','felicitações')+' · ≥ 16','fel')}${stat(nEnc,T83('encouragements','encouragements','ánimos','incentivos')+' · ≥ 14','enc')}${stat(nTh,T83('tableau d’honneur','honour roll','cuadro de honor','quadro de honra')+' · ≥ 12','th')}${stat(par.reduce((a,x)=>a+x.top.length,0),T83('lauréats sur le podium','laureates on the podium','premiados en el podio','premiados no pódio'),'pod')}</div>
+  <div class="h83-ss">${stat(nFel,T83('félicitations','congratulations','felicitaciones','felicitações')+' · ≥ '+n84(S84.fel),'fel')}${stat(nEnc,T83('encouragements','encouragements','ánimos','incentivos')+' · ≥ '+n84(S84.enc),'enc')}${stat(nTh,T83('tableau d’honneur','honour roll','cuadro de honor','quadro de honra')+' · ≥ '+n84(S84.th),'th')}${stat(par.reduce((a,x)=>a+x.top.length,0),T83('lauréats sur le podium','laureates on the podium','premiados en el podio','premiados no pódio'),'pod')}</div>
  </section>
  <div class="h83-bar"><h4>${T83('Les trois meilleurs de chaque niveau','The top three of each level','Los tres mejores de cada nivel','Os três melhores de cada nível')}</h4><button class="btn primary" data-act="c3d" data-k="honneur" data-t="${t}">${T83('Assister à la cérémonie en 3D','Attend the 3D ceremony','Asistir a la ceremonia en 3D','Assistir à cerimónia em 3D')}</button></div>
  <div class="h83-g">${par.map(carte).join('')}</div>
@@ -15216,6 +15216,55 @@ const CSS83=`
 }
 `;
 function css83(){if(typeof document==='undefined'||!document.head||document.getElementById('css83'))return;const s=document.createElement('style');s.id='css83';s.textContent=CSS83;document.head.appendChild(s);}
+
+
+/* ================= V84 : seuils des distinctions réglables ================= */
+/* Le proviseur choisit la moyenne exigée pour le tableau d'honneur, les encouragements et les félicitations
+   (par défaut 12 · 14 · 16). Réglable dans la fenêtre du tableau d'honneur et dans l'onglet Règles ;
+   appliqué partout : mentions des bulletins, conseil de classe, tableau d'honneur, échelle des notes. */
+const DEF84={th:12,enc:14,fel:16};
+function sTH84(){const s=(typeof S!=='undefined'&&S&&S.seuilsTH)||null;if(!s||typeof s!=='object')return{...DEF84};const o={...DEF84};for(const k of['th','enc','fel'])if(isFinite(+s[k]))o[k]=+s[k];return o;}
+function TH84(k){return sTH84()[k];}
+const nb84=v=>String(Math.round(v*100)/100).replace('.',',');
+const T84=(fr,en,es,pt)=>{let l='fr';try{l=langue();}catch(e){}return l==='en'?en:l==='es'?es:l==='pt'?pt:fr;};
+dist=function(m){if(m==null)return'';const s=sTH84();return m>=s.fel?'Félicitations':m>=s.enc?'Encouragements':m>=s.th?'Tableau d’honneur':m<6?'Blâme':m<8?'Avertissement':'';};
+function reglage84(compact){
+ const s=sTH84(),def=s.th===DEF84.th&&s.enc===DEF84.enc&&s.fel===DEF84.fel;
+ const ligne=(k,l,c,min,max)=>`<div class="h84-l"><i style="background:${c}"></i><span>${l}</span><div class="h84-st" role="group" aria-label="${l}"><button class="h84-b" data-act="th84" data-k="${k}" data-d="-0.5" ${s[k]<=min?'disabled':''} aria-label="${T84('Baisser','Lower','Bajar','Baixar')}">−</button><b>${nb84(s[k])}<small> / 20</small></b><button class="h84-b" data-act="th84" data-k="${k}" data-d="0.5" ${s[k]>=max?'disabled':''} aria-label="${T84('Relever','Raise','Subir','Subir')}">+</button></div></div>`;
+ return`<section class="h84 ${compact?'c':''}"><div class="h84-t"><div><b>${T84('Seuils des distinctions','Award thresholds','Umbrales de las distinciones','Limiares das distinções')}</b><span>${T84('Moyenne minimale pour chaque distinction, de 10 à 19 par demi-point.','Minimum average for each award, from 10 to 19 in half points.','Media mínima para cada distinción, de 10 a 19 por medio punto.','Média mínima para cada distinção, de 10 a 19 por meio ponto.')}</span></div>${def?'':`<button class="h84-r" data-act="th84-reset">${T84('Revenir à 12 · 14 · 16','Back to 12 · 14 · 16','Volver a 12 · 14 · 16','Voltar a 12 · 14 · 16')}</button>`}</div>
+ <div class="h84-g">${ligne('th',T84('Tableau d’honneur','Honour roll','Cuadro de honor','Quadro de honra'),'#2563eb',10,15)}${ligne('enc',T84('Encouragements','Encouragements','Ánimos','Incentivos'),'#16a34a',10.5,17.5)}${ligne('fel',T84('Félicitations','Congratulations','Felicitaciones','Felicitações'),'#e0a526',11,19)}</div>
+ <p class="h84-n">${T84('Appliqué aux bulletins, au conseil de classe et au tableau d’honneur. Plus le seuil est bas, plus il y a de lauréats.','Applied to report cards, class councils and the honour roll. The lower the threshold, the more laureates.','Se aplica a los boletines, a la junta de evaluación y al cuadro de honor. Cuanto más bajo el umbral, más premiados.','Aplica-se aos boletins, ao conselho de turma e ao quadro de honra. Quanto mais baixo o limiar, mais premiados.')}</p></section>`;}
+ACTIONS_V80['th84']=d=>{const s=sTH84(),k=d.k,dl=+d.d;if(!(k in s)||!isFinite(dl))return;const r=v=>Math.round(v*2)/2,c=(v,a,b)=>Math.min(b,Math.max(a,v));
+ s[k]=r(s[k]+dl);
+ if(k==='th'){s.th=c(s.th,10,15);s.enc=Math.max(s.enc,s.th+.5);s.fel=Math.max(s.fel,s.enc+.5);}
+ if(k==='enc'){s.enc=c(s.enc,10.5,17.5);s.th=Math.min(s.th,s.enc-.5);s.fel=Math.max(s.fel,s.enc+.5);}
+ if(k==='fel'){s.fel=c(s.fel,11,19);s.enc=Math.min(s.enc,s.fel-.5);s.th=Math.min(s.th,s.enc-.5);}
+ S.seuilsTH={th:c(s.th,10,15),enc:c(s.enc,10.5,17.5),fel:c(s.fel,11,19)};
+ try{log(`Seuils des distinctions : tableau d’honneur ${nb84(S.seuilsTH.th)}, encouragements ${nb84(S.seuilsTH.enc)}, félicitations ${nb84(S.seuilsTH.fel)}.`);}catch(e){}
+ save();render();};
+ACTIONS_V80['th84-reset']=()=>{S.seuilsTH={...DEF84};save();render();};
+/* onglet Règles : réglage sous l'échelle des notes */
+{const _tR84=tRegles;tRegles=function(){const h=_tR84.apply(this,arguments);try{css84();const i=h.indexOf('<div class="p66-duo">');return i<0?h+reglage84():h.slice(0,i)+reglage84()+h.slice(i);}catch(e){console.warn('V84 règles',e);return h;}};}
+/* tableau d'honneur : réglage sous la plaque */
+{const _rh84=renderHonneur;renderHonneur=function(p){const h=_rh84.apply(this,arguments);try{css84();const m='<div class="h83-bar">';const i=h.indexOf(m);return i<0?h:h.slice(0,i)+reglage84(true)+h.slice(i);}catch(e){console.warn('V84 honneur',e);return h;}};}
+const CSS84=`
+.h84{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--sheet)}
+.h84.c{background:var(--soft)}
+.h84-t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.h84-t>div{display:flex;flex-direction:column;gap:2px}.h84-t b{font:700 1.02rem var(--f-display);color:var(--ink)}.h84-t span{font-size:.78rem;color:var(--muted)}
+.h84-r{border:1px solid var(--line);background:var(--sheet);color:var(--ink);font:600 .76rem/1 var(--f-body);padding:7px 11px;border-radius:999px;cursor:pointer}
+.h84-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.h84-l{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);min-width:0}
+.h84-l>i{flex:none;width:10px;height:10px;border-radius:50%}
+.h84-l>span{flex:1;min-width:0;font:600 .82rem/1.2 var(--f-body);color:var(--ink)}
+.h84-st{display:flex;align-items:center;gap:6px;flex:none}
+.h84-st b{min-width:62px;text-align:center;font:700 1.05rem/1 var(--f-mono);color:var(--ink)}.h84-st b small{font:500 .66rem var(--f-body);color:var(--muted)}
+.h84-b{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 1rem/1 var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
+.h84-b:hover:not(:disabled){background:var(--ink);color:var(--sheet)}.h84-b:disabled{opacity:.35;cursor:default}
+.h84-n{margin:0;font-size:.74rem;color:var(--muted)}
+@media (max-width:760px){.h84-g{grid-template-columns:1fr}}
+`;
+function css84(){if(typeof document==='undefined'||!document.head||document.getElementById('css84'))return;const s=document.createElement('style');s.id='css84';s.textContent=CSS84;document.head.appendChild(s);}
 
 /* ================= Actions ================= */
 const A={
