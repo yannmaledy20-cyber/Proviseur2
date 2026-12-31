@@ -2,6 +2,13 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 90 : fondateur, vrais établissements, salaires réalistes
+
+- **Fonder son établissement** : au début d’une partie, une troisième option « Fonder mon établissement » crée votre propre lycée privé (petit effectif, 8 salles, 12 M FCFA de capital, titre de fondateur·rice). Personne ne peut vous renvoyer, mais votre rémunération sort de la caisse et une dette de plus de 8 M FCFA entraîne la faillite.
+- **Salaires réalistes** : un excellent bilan rapporte au plus +5 % par an (au lieu de +15 %), un mauvais peut coûter jusqu’à −8 %. Les hausses ralentissent au-delà de 2,5 fois le salaire de départ, et la mutation-promotion rapporte +5 %.
+- **10 régions et 500 établissements** : le Nord-Ouest (Bamenda) et le Sud-Ouest (Buea) rejoignent la carte. Le classement montre les 50 établissements de chaque région et le palmarès national des 500, avec en tête de vrais lycées et collèges du Cameroun (Collège Jean Tabi, Vogt, Libermann, Lycée Joss, CCAST Bambili, Sasse College…) puis les lycées publics des chefs-lieux d’arrondissement.
+- **Voitures** : les roues avant braquent enfin du côté choisi par le joueur (ville, moto, voiture du proviseur au parking), et les roues de la voiture du parking tournent. Les vrais modèles se chargent aussi en graphismes légers, et les 4×4 V8 et pick-up de la circulation prennent un vrai modèle.
+
 ## Nouveautés de la version 89 : semaine de cours et onglets repensés
 
 - **Bandeau de la semaine** : numéro de semaine, date, climat, compte à rebours visuel jusqu’à la prochaine étape, dernière nouvelle, et une carte météo avec l’élève de la semaine, la radio-trottoir et la levée des couleurs en 3D.
@@ -588,7 +595,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 71 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 72 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
