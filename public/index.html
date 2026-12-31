@@ -1591,7 +1591,7 @@ function bilan(){
  const taux=c?pct(a,c):null;
  const riv=S.rivaux.map(r=>({nom:r.nom,taux:clamp(r.niveau+gauss(0,6),10,99)}));let RR={dep:[],nat:[]};try{RR=rivauxReels(S.annee);}catch(e){}riv.push(...RR.dep);riv.forEach(x=>{x.r=x.r||REG().r;});
  S.rivaux.forEach(r=>r.niveau=clamp(r.niveau+gauss(.3+Math.max(0,S.reputation-60)/40,2),25,94));
- const autres=(S.regAutres||[]).map(r=>({nom:r.nom,taux:clamp(r.niveau+gauss(0,7),5,99),r:r.r}));autres.push(...RR.nat);
+ const autres=(S.regAutres||[]).map(r=>({nom:r.nom,taux:clamp(r.niveau+gauss(0,3.5),5,99),r:r.r}));autres.push(...RR.nat);
  let rangDep=null,rangReg=null;
  if(taux!=null){rangDep=1+riv.filter(r=>r.taux>taux).length;rangReg=1+[...riv,...autres].filter(x=>x.taux>taux).length;}
  S.classement={annee:S.annee,taux,riv,reg:[...riv,...autres].sort((a,b)=>b.taux-a.taux).map(r=>({nom:r.nom,taux:Math.round(r.taux*10)/10,r:r.r||'—'})),rangDep,rangReg,totalReg:riv.length+autres.length+1,totalDep:riv.length+1};
@@ -4721,7 +4721,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 90';
+const VERSION_JEU='Version 91';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -16091,7 +16091,7 @@ function genEtab90(o){
  const vus=new Set([o.nom]);const old=(o.rivaux||[]).map(r=>r.niveau).filter(n=>isFinite(n)).sort((a,b)=>b-a);
  const riv=liste90(moi,vus).slice(0,49).map((nom,i)=>({nom,niveau:old.length>=40&&old[i]!=null?old[i]:niveau90(moi,i),r:moi}));
  const autres=[];for(const g of REGIONS){if(g.r===moi)continue;liste90(g.r,vus).forEach((nom,i)=>autres.push({nom,niveau:niveau90(g.r,i),r:g.r}));}
- o.rivaux=riv;o.regAutres=autres;o.etab90=true;return o;
+ o.rivaux=riv;o.regAutres=autres;o.etab90=true;o.etab91=true;return o;
 }
 {const _m90=migrer;migrer=function(o){o=_m90(o);try{if(o&&o.eleves&&!o.etab90)genEtab90(o);}catch(e){console.warn('V90 établissements',e);}return o;};}
 {const _np90=nouvellePartie;nouvellePartie=function(nom,type,reg){const r=_np90.apply(this,arguments);try{S.rivaux=[];genEtab90(S);}catch(e){console.warn('V90 établissements',e);}return r;};}
@@ -16209,6 +16209,145 @@ function voitRoues90(T,S0,k,coul,D){const src=S0[k];if(!src)return null;const co
   w.position.set(0,0,0);w.quaternion.copy(r.quaternion);const bb=new T.Box3().setFromObject(w);const rr=Math.max(.2,((bb.max.y-bb.min.y)/2)||.33);
   const st=new T.Group();st.position.copy(r.position);grp.add(st);const sp=new T.Group();st.add(sp);sp.add(w);D.roues.push({st,sp,av:r.position.z>0,rr});}
  return grp;}
+
+/* ================= V91 : palmarès cohérent (uniquement de vrais établissements) et page Classements refaite ================= */
+/* --- les palmarès enregistrés avant la V90 contenaient les anciens établissements inventés : on les reconstruit avec les vrais --- */
+function reclasser91(o){
+ const c=o&&o.classement;if(!c||!Array.isArray(c.reg)||!c.reg.length||c.v91||(c.reg[0]&&'r' in c.reg[0]))return;
+ const moi=REGIONS[o.reg]?REGIONS[o.reg].r:'Centre',taux=c.taux,ami=n=>/^★/.test(n||'');
+ /* même série de taux qu'avant pour la région : votre rang régional ne change pas */
+ const vals=(c.riv||[]).filter(r=>!ami(r.nom)).map(r=>r.taux).sort((a,b)=>b-a);
+ const riv=(o.rivaux||[]).slice().sort((a,b)=>b.niveau-a.niveau).map((r,i)=>({nom:r.nom,taux:vals[i]!=null?vals[i]:Math.round(clamp(r.niveau+gauss(0,5),5,99)*10)/10,r:moi}));
+ for(const a of (c.riv||[]).filter(r=>ami(r.nom)))riv.push({nom:a.nom,taux:a.taux,r:moi});
+ const autres=(o.regAutres||[]).map(r=>({nom:r.nom,taux:Math.round(clamp(r.niveau+gauss(0,2.5),5,99)*10)/10,r:r.r}));
+ for(const a of (c.reg||[]).filter(r=>ami(r.nom)&&!riv.some(x=>x.nom===r.nom)))autres.push({nom:a.nom,taux:a.taux,r:'—'});
+ const oldTot=c.totalReg||(c.reg.length+1);
+ c.riv=riv;c.reg=[...riv,...autres].sort((a,b)=>b.taux-a.taux).map(r=>({nom:r.nom,taux:Math.round(r.taux*10)/10,r:r.r}));
+ if(taux!=null){c.rangDep=1+riv.filter(r=>r.taux>taux).length;c.rangReg=1+c.reg.filter(r=>r.taux>taux).length;}
+ c.totalReg=c.reg.length+1;c.totalDep=riv.length+1;c.v91=true;
+ for(const h of o.hist||[]){if(h.rangReg==null||h.n91)continue;h.rangReg=h.annee===c.annee&&c.rangReg?c.rangReg:Math.max(1,Math.round(h.rangReg*c.totalReg/oldTot));h.n91=1;}
+}
+/* parties migrées en V90 : les niveaux des autres régions suivent désormais l'ordre des palmarès */
+function niveaux91(o){if(o.etab91)return;const k={};for(const r of o.regAutres||[]){if(!r.r)continue;const i=k[r.r]=(k[r.r]??-1)+1;r.niveau=niveau90(r.r,i);}o.etab91=true;}
+{const _m91=migrer;migrer=function(o){o=_m91(o);try{if(o&&o.eleves){if(!o.etab90)genEtab90(o);niveaux91(o);reclasser91(o);}}catch(e){console.warn('V91 palmarès',e);}return o;};}
+/* mutation : on est nommé dans un vrai lycée public */
+genPromo=function(){const r=Math.floor(R()*REGIONS.length),g=REGIONS[r],E=ETAB90[g.r];const L=(E?E.top:[]).filter(n=>/^(Lycée|GBHS|GHS|GTHS)/.test(n)&&n!==(S&&S.nom)).slice(0,10);return{reg:r,nom:L.length?pick(L):`Lycée Bilingue de ${g.v}`};};
+
+/* --- une seule source de données pour toute la page --- */
+function data91(){
+ const c=S.classement,moi=REG().r;
+ if(c&&Array.isArray(c.reg)&&c.reg.length&&(c.v91||'r' in c.reg[0])){const t=c.taux??0;
+  return{res:true,an:c.annee+1,moi,L:[...c.reg.map(r=>({nom:r.nom,v:r.taux,r:r.r||'—'})),{nom:S.nom,v:t,r:moi,me:true}]};}
+ const H=histo73(),last=H[H.length-1];const est=last&&last.taux!=null?last.taux:Math.round(30+S.reputation*.4);
+ return{res:false,an:S.annee+1,moi,L:[...(S.rivaux||[]).map(r=>({nom:r.nom,v:r.niveau,r:r.r||moi})),...(S.regAutres||[]).map(r=>({nom:r.nom,v:r.niveau,r:r.r||'—'})),{nom:S.nom,v:est,r:moi,me:true}]};
+}
+const regL91=r=>{try{return langue()==='en'&&typeof REG_EN72!=='undefined'?(REG_EN72[r]||r):r;}catch(e){return r;}};
+const pct91=v=>Math.round(v)+' %';
+
+function tClassement91(){
+ const D=data91(),seuil=typeof SEUIL_RENVOI!=='undefined'?SEUIL_RENVOI:35,H=histo73();
+ const nat=D.L.slice().sort((a,b)=>b.v-a.v);nat.forEach((r,i)=>r.rn=i+1);
+ const reg=nat.filter(r=>r.r===D.moi);reg.forEach((r,i)=>r.rg=i+1);
+ const me=nat.find(r=>r.me),rd=me.rg,rn=me.rn,moiV=me.v;
+ const prev=D.res&&H.length>1?H[H.length-2]:null;const dRd=prev&&prev.rangDep!=null?prev.rangDep-rd:null,dRn=prev&&prev.rangReg!=null?prev.rangReg-rn:null;
+ const dv=d=>d==null?'':d===0?`<span class="p66-d">= ${T90('stable','steady','estable','estável')}</span>`:`<span class="p66-d ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)} ${T90('place','place','puesto','lugar')}${Math.abs(d)>1?'s':''}</span>`;
+ const pctN=Math.max(1,Math.round(100*rn/nat.length));
+ const topTxt=rn<=Math.ceil(nat.length*.1)?T90(`dans les ${pctN} % meilleurs du pays`,`in the country’s top ${pctN} %`,`entre el ${pctN} % mejor del país`,`entre os ${pctN} % melhores do país`):T90(`devant ${nat.length-rn} établissements`,`ahead of ${nat.length-rn} schools`,`por delante de ${nat.length-rn} centros`,`à frente de ${nat.length-rn} escolas`);
+ const av=rd>1?reg[rd-2]:null,ap=rd<reg.length?reg[rd]:null;
+ const unite=D.res?T90('de réussite','pass rate','de aprobados','de aprovação'):T90('estimé','estimated','estimado','estimado');
+ const res=S.resultats||S.resultatsPrec||{};const ex=D.res?ORDRE_EX.filter(x=>res[x]&&res[x].candidats):[];
+ const majs=D.res&&typeof majNatV33==='function'?ORDRE_EX.map(x=>majNatV33(D.an,x)).filter(Boolean):[];const miens=(S.majors||[]).filter(m=>m.annee===D.an&&m.etab===S.nom);
+ /* statistiques par région */
+ const stats=REGIONS.map(g=>{const L=nat.filter(r=>r.r===g.r);const moy=L.length?L.reduce((s,r)=>s+r.v,0)/L.length:0;return{g,n:L.length,moy,best:L[0],ok:L.filter(r=>r.v>=seuil).length};}).sort((a,b)=>b.moy-a.moy);
+ const titre=D.res?(rn===1?T90('Premier du Cameroun !','Number one in Cameroon!','¡Primero de Camerún!','Primeiro dos Camarões!'):rd===1?T90(`Premier de la région ${esc(D.moi)} !`,`Top of the ${esc(regL91(D.moi))} region!`,`¡Primero de la región ${esc(D.moi)}!`,`Primeiro da região ${esc(D.moi)}!`):esc(S.nom)):esc(S.nom);
+ const vue=UI.rk90||D.moi,natV=vue==='nat';
+ const rows=natV?nat:nat.filter(r=>r.r===vue);const loc=rows.map((r,i)=>({...r,lr:i+1}));
+ const nMax=natV?Math.min(loc.length,UI.rk90n||50):loc.length;const mi=loc.findIndex(r=>r.me);
+ let vis=loc.slice(0,nMax);if(mi>=nMax)vis=vis.concat([{sep:true}],loc.slice(Math.max(nMax,mi-2),mi+3));
+ const col=v=>v>=80?C66.vert:v>=60?C66.lime:v>=seuil?C66.orange:C66.rouge;
+ const podium=(L,lab)=>`<div class="k73-podium">${[L[1],L[0],L[2]].map((r,i)=>r?`<div class="k73-pl p${[2,1,3][i]} ${r.me?'moi':''}"><span class="k73-cour">${['🥈','🥇','🥉'][i]}</span>${lgMini77(r,[34,42,30][i])}<b>${esc(r.nom)}</b><small>${pct91(r.v)}${lab?` · ${esc(regL91(r.r))}`:''}</small><span class="k73-socle">${[2,1,3][i]}</span></div>`:'<span></span>').join('')}</div>`;
+ return`<div class="stack p66 rk91" style="gap:18px">
+ <section class="p66-hero k73-hero rk91-hero">
+  <div class="p66-hl"><div class="lg77-hero">${logoSvg77(logoEcole77(),{px:78,nom:S.nom,label:T90('Logo de l’établissement','School logo','Logo del centro','Logótipo da escola')})}</div>
+   <span class="eyebrow">${D.res?T90(`Palmarès officiel · session ${D.an}`,`Official league table · ${D.an} session`,`Clasificación oficial · sesión ${D.an}`,`Classificação oficial · sessão ${D.an}`):T90(`Pronostics · session ${D.an}`,`Forecast · ${D.an} session`,`Pronóstico · sesión ${D.an}`,`Prognóstico · sessão ${D.an}`)}</span>
+   <h2 class="p66-h2">${titre}</h2>
+   <p class="small muted">${pct91(moiV)} ${unite} · ${topTxt}.${D.res?'':' '+T90('Les résultats d’août fixeront le vrai classement.','August results will set the real ranking.','Los resultados de agosto fijarán la clasificación real.','Os resultados de agosto fixarão a classificação real.')}</p>
+   <div class="k73-medailles">
+    <div class="k73-med ${medaille73(rd)}"><span class="k73-ruban"></span><b>${ord73(rd)}</b><small>${T90('sur','of','de','de')} ${reg.length}</small><em>${T90('Région','Region','Región','Região')} ${esc(regL91(D.moi))}</em>${dv(dRd)}</div>
+    <div class="k73-med ${medaille73(rn)} nat"><span class="k73-ruban"></span><b>${ord73(rn)}</b><small>${T90('sur','of','de','de')} ${nat.length}</small><em>${T90('Cameroun','Cameroon','Camerún','Camarões')}</em>${dv(dRn)}</div>
+   </div></div>
+  <div class="p66-hk">
+   <div class="p66-kpi p66-kr">${ring66(moiV,moiV<seuil?C66.rouge:pc66(moiV*1.15),'Taux',56)}<div><span>${D.res?T90('Taux global','Overall rate','Tasa global','Taxa global'):T90('Niveau estimé','Estimated level','Nivel estimado','Nível estimado')}</span><small>${T90(`minimum exigé : ${seuil} %`,`required minimum: ${seuil} %`,`mínimo exigido: ${seuil} %`,`mínimo exigido: ${seuil} %`)}</small></div></div>
+   <div class="p66-kpi"><span>${T90('Écart avec le 1er régional','Gap to regional leader','Distancia al 1.º regional','Distância ao 1.º regional')}</span><b class="p66-t">${reg[0].me?T90('Vous êtes 1er','You lead','Va primero','Está em 1.º'):'−'+f2(reg[0].v-moiV).replace(/,00$/,'')+' pts'}</b><small>${reg[0].me?T90('Bravo !','Well done!','¡Bravo!','Parabéns!'):esc(reg[0].nom)}</small></div>
+   <div class="p66-kpi"><span>${T90('Juste devant vous','Just ahead','Justo delante','Logo à frente')}</span><b class="p66-t">${av?'+'+f2(av.v-moiV).replace(/,00$/,'')+' pts':'—'}</b><small>${av?esc(av.nom):T90('personne : vous menez','nobody: you lead','nadie: va en cabeza','ninguém: lidera')}</small></div>
+   <div class="p66-kpi"><span>${T90('Juste derrière vous','Just behind','Justo detrás','Logo atrás')}</span><b class="p66-t">${ap?'−'+f2(moiV-ap.v).replace(/,00$/,'')+' pts':'—'}</b><small>${ap?esc(ap.nom):T90('personne','nobody','nadie','ninguém')}</small></div>
+  </div>
+ </section>
+ ${ex.length?`<div class="k73-exams">${ex.map(x=>{const o=res[x],t=100*o.admis/o.candidats;return`<div class="p66-kpi p66-kr">${ring66(t,pc66(t*1.15),x,56)}<div><span>${esc(x)}</span><small>${o.admis} ${T90('admis sur','passed out of','aprobados de','aprovados de')} ${o.candidats}</small></div></div>`;}).join('')}</div>`:''}
+ <div class="rk91-trio">
+  <div class="card p66-card"><div class="p66-ct"><b>${T90('Podium régional','Regional podium','Podio regional','Pódio regional')} · ${esc(regL91(D.moi))}</b><span class="small muted">${reg.length} ${T90('établissements','schools','centros','escolas')}</span></div>${podium(reg,false)}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>${T90('Podium national','National podium','Podio nacional','Pódio nacional')}</b><span class="small muted">${nat.length} ${T90('établissements','schools','centros','escolas')}</span></div>${podium(nat,true)}</div>
+  <div class="card p66-card"><div class="p66-ct"><b>${T90('Où vous situez-vous ?','Where do you stand?','¿Dónde está usted?','Onde se situa?')}</b><span class="small muted">${nat.length} ${T90('établissements','schools','centros','escolas')}</span></div>${repart73(nat.map(r=>({taux:r.v})),moiV)}<p class="small muted">${T90(`Barre dorée : votre tranche ; trait rouge : minimum de ${seuil} %.`,`Gold bar: your band; red line: ${seuil} % minimum.`,`Barra dorada: su franja; línea roja: mínimo del ${seuil} %.`,`Barra dourada: o seu escalão; linha vermelha: mínimo de ${seuil} %.`)}</p></div>
+ </div>
+ <div class="card p66-card"><div class="p66-ct"><b>${T90('Palmarès des 10 régions','The 10 regions compared','Las 10 regiones','As 10 regiões')}</b><span class="small muted">${T90('moyenne des 50 établissements · cliquez pour voir le détail','average of the 50 schools · click for details','media de los 50 centros · pulse para ver','média das 50 escolas · clique para ver')}</span></div>
+  <div class="rk91-regs">${stats.map((s,i)=>`<button class="rk91-reg ${s.g.r===D.moi?'moi':''} ${vue===s.g.r?'on':''}" data-act="rk90" data-v="${esc(s.g.r)}"><span class="rk91-rr">${i+1}</span><span class="rk91-rn"><b>${esc(regL91(s.g.r))}</b><small>${esc(s.g.v)}${s.g.r===D.moi?' · '+T90('votre région','your region','su región','a sua região'):''}</small></span><span class="rk91-rm" style="--c:${col(s.moy)}"><i style="width:${Math.round(s.moy)}%"></i></span><b class="rk91-rv">${pct91(s.moy)}</b><small class="rk91-rb">${s.best?esc(s.best.nom):''}</small></button>`).join('')}</div></div>
+ <div class="card p66-card rk90" id="rk91-pal">
+  <div class="p66-ct"><b>${T90('Palmarès complet','Full league table','Clasificación completa','Classificação completa')} · ${D.res?T90(`session ${D.an}`,`${D.an} session`,`sesión ${D.an}`,`sessão ${D.an}`):T90(`pronostics ${D.an}`,`${D.an} forecast`,`pronóstico ${D.an}`,`prognóstico ${D.an}`)}</b><span class="p66-leg"><span><i style="background:var(--accent,#ca8a04)"></i>${T90('Votre établissement','Your school','Su centro','A sua escola')}</span><span><i style="background:${C66.rouge}"></i>${T90('Minimum','Minimum','Mínimo','Mínimo')} ${seuil} %</span></span></div>
+  <div class="rk90-tabs"><button class="rk90-t ${natV?'on':''}" data-act="rk90" data-v="nat">${T90('National','National','Nacional','Nacional')}<small>${nat.length}</small></button>${REGIONS.map(g=>`<button class="rk90-t ${vue===g.r?'on':''} ${g.r===D.moi?'moi':''}" data-act="rk90" data-v="${esc(g.r)}">${esc(regL91(g.r))}<small>${nat.filter(r=>r.r===g.r).length}</small></button>`).join('')}</div>
+  <div class="rk91-scroll">${vis.map(r=>r.sep?'<div class="k73-sep">⋯</div>':`<div class="rk91-ln ${r.me?'rk91-moi':''}"><span class="k73-rg ${medaille73(r.lr)}">${r.lr}</span><span class="k73-nm">${lgMini77(r)}<span class="rk91-nom">${esc(r.nom)}${r.me?' <em>★</em>':''}</span></span><span class="rk91-ch">${natV?esc(regL91(r.r)):`${T90('national','national','nacional','nacional')} ${r.rn}<sup>e</sup>`}</span><span class="k73-bar rk91-bar"><i style="width:${Math.max(1,Math.min(100,r.v))}%;background:${r.me?'linear-gradient(90deg,#f59e0b,#3b82f6)':col(r.v)}"></i><em style="left:${seuil}%"></em></span><b>${pct91(r.v)}</b></div>`).join('')}</div>
+  ${natV&&nMax<loc.length?`<div style="text-align:center"><button class="btn sm" data-act="rk90-plus">${T90(`Afficher 100 de plus (${nMax} / ${loc.length})`,`Show 100 more (${nMax} / ${loc.length})`,`Mostrar 100 más (${nMax} / ${loc.length})`,`Mostrar mais 100 (${nMax} / ${loc.length})`)}</button></div>`:''}
+  <p class="small muted">${T90('Ce sont de vrais lycées et collèges du Cameroun : en tête, les établissements cités par les palmarès de l’Office du Baccalauréat et du GCE Board, puis les lycées publics des chefs-lieux d’arrondissement. Leurs taux sont simulés par le jeu.','These are real Cameroonian schools: first those cited in Baccalaureate Office and GCE Board rankings, then the public high schools of subdivision towns. Their rates are simulated by the game.','Son centros reales de Camerún: primero los citados por la Oficina del Bachillerato y el GCE Board, luego los liceos públicos de las cabeceras de distrito. Sus tasas son simuladas.','São escolas reais dos Camarões: primeiro as citadas pelo Office du Baccalauréat e pelo GCE Board, depois os liceus públicos das sedes de distrito. As taxas são simuladas.')}</p>
+ </div>
+ <div class="p66-duo">
+  <div class="card p66-card"><div class="p66-ct"><b>${T90('Votre parcours au classement','Your ranking history','Su trayectoria','O seu percurso')}</b><span class="p66-leg"><span><i style="background:${C66.bleu}"></i>${T90('Région','Region','Región','Região')}</span><span><i style="background:${C66.violet}"></i>${T90('Pays','Country','País','País')}</span></span></div>${H.length?rangs73(H):''}
+   ${H.length>1?`<p class="small muted">${T90('Meilleur rang régional','Best regional rank','Mejor puesto regional','Melhor posição regional')} : <b>${ord73(Math.min(...H.map(h=>h.rangDep||999)))}</b> · ${T90('meilleur rang national','best national rank','mejor puesto nacional','melhor posição nacional')} : <b>${ord73(Math.min(...H.map(h=>h.rangReg||9999)))}</b></p>`:`<p class="small muted">${T90('La courbe s’allongera d’année en année.','The curve will grow year after year.','La curva crecerá año tras año.','A curva crescerá ano após ano.')}</p>`}</div>
+  ${majs.length||miens.length?`<div class="card p66-card"><div class="p66-ct"><b>${T90(`Majors de la session ${D.an}`,`${D.an} top candidates`,`Mejores candidatos ${D.an}`,`Melhores candidatos ${D.an}`)}</b></div><div class="k73-majors">
+   ${majs.map(m=>`<div class="k73-mj nat"><span class="k73-mx">${esc(m.ex)}</span><b>${esc(m.nom)}</b><small>${esc(m.etab)} · ${f2(m.moy)}/20</small><em>${T90('Major national','National top','Mejor nacional','Melhor nacional')}</em></div>`).join('')}
+   ${miens.map(m=>`<div class="k73-mj"><span class="k73-mx">${esc(m.ex)}</span><b>${esc(m.nom)}</b><small>${esc(m.classe||'')} · ${f2(m.moy)}/20${m.mention?' · '+esc(m.mention):''}</small><em>${T90('Major de l’établissement','School top','Mejor del centro','Melhor da escola')}</em></div>`).join('')}</div></div>`:''}
+ </div>
+ </div>`;
+}
+tClassement=function(){try{css90();css91();return tClassement91();}catch(e){console.warn('V91 classement',e);try{return tClassement73();}catch(e2){return'<div class="card muted">Classement indisponible.</div>';}}};
+/* la liste s'ouvre sur votre établissement */
+{const _r91=render;render=function(){const r=_r91.apply(this,arguments);try{if(UI.tab==='classement'&&typeof document.querySelector==='function'){const sc=document.querySelector('.rk91-scroll'),m=sc&&sc.querySelector('.rk91-moi');if(sc&&m&&UI.rk91scroll!==(UI.rk90||'')+'|'+(UI.rk90n||0)){UI.rk91scroll=(UI.rk90||'')+'|'+(UI.rk90n||0);sc.scrollTop=Math.max(0,m.offsetTop-sc.offsetTop-sc.clientHeight/2+20);}}}catch(e){}return r;};}
+
+const CSS91=`
+.rk91-hero .p66-h2{letter-spacing:-.01em}
+.rk91-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.rk91-trio .p66-svg{max-height:230px;width:100%}
+.rk91-trio .k73-podium{min-height:196px}
+.rk91-regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body .rk91-reg{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1.1fr) minmax(60px,1fr) 52px;grid-template-areas:"r n m v" "r b b b";align-items:center;column-gap:10px;row-gap:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--line,rgba(148,163,184,.25));background:var(--soft,rgba(148,163,184,.06));transition:transform .15s,border-color .15s,box-shadow .15s}
+html body .rk91-reg:hover{transform:translateY(-1px);border-color:#ca8a04;box-shadow:0 8px 20px -14px rgba(202,138,4,.8)}
+html body .rk91-reg.moi{border-color:#ca8a04;background:linear-gradient(135deg,rgba(245,196,81,.16),transparent 70%)}
+html body .rk91-reg.on{box-shadow:inset 0 0 0 2px #ca8a04}
+.rk91-rr{grid-area:r;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font:800 .82rem/1 var(--f-mono,monospace);background:var(--sheet,rgba(148,163,184,.15));border:1px solid var(--line,rgba(148,163,184,.3))}
+.rk91-rn{grid-area:n;display:flex;flex-direction:column;min-width:0}.rk91-rn b{font-size:.9rem}.rk91-rn small{font-size:.72rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk91-rm{grid-area:m;height:8px;border-radius:6px;background:rgba(148,163,184,.2);overflow:hidden}.rk91-rm i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.rk91-rv{grid-area:v;text-align:right;font:800 .9rem/1 var(--f-mono,monospace)}
+.rk91-rb{grid-area:b;font-size:.72rem;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk91-rb::before{content:"🏆 "}
+.rk91-scroll{max-height:620px;overflow:auto;display:flex;flex-direction:column;gap:3px;padding:4px;border-radius:14px;border:1px solid var(--line,rgba(148,163,184,.25))}
+.rk91-ln{display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(80px,.7fr) minmax(90px,1fr) 54px;align-items:center;gap:10px;padding:6px 10px;border-radius:10px}
+.rk91-ln:nth-child(even){background:var(--soft,rgba(148,163,184,.06))}
+.rk91-ln:hover{background:rgba(202,138,4,.08)}
+.rk91-ln b{text-align:right;font:700 .86rem/1 var(--f-mono,monospace)}
+.rk91-nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk91-nom em{color:#ca8a04;font-style:normal}
+.rk91-ch{font-size:.74rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk91-bar{height:8px}
+.rk91-moi{background:linear-gradient(90deg,rgba(245,196,81,.28),rgba(245,196,81,.08))!important;box-shadow:inset 0 0 0 1.5px #ca8a04;font-weight:700;position:sticky;top:0;bottom:0;z-index:1;backdrop-filter:blur(6px)}
+@media (max-width:760px){.rk91-regs{grid-template-columns:1fr}.rk91-ln{grid-template-columns:30px minmax(0,1fr) 50px}.rk91-ch,.rk91-bar{display:none}}
+`;
+function css91(){try{if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function'||document.getElementById('css91'))return;const s=document.createElement('style');s.id='css91';s.textContent=CSS91;document.head.appendChild(s);}catch(e){}}
+
+/* --- nouveaux véhicules réels en ville (Sketchfab, CC BY 4.0) : HiAce, Hilux, Land Cruiser Prado, moto 125 des benskineurs --- */
+Object.assign(VOIT46.fich,{hiace:'hiace_2013',hilux:'hilux',prado:'prado_j150',moto:'moto_125'});
+Object.assign(VOIT46.parType,{minibus:'hiace',pickup:'hilux',v8:'prado',moto:'moto'});
+VOIT46.parCle.v8='prado';
+/* la moto réelle remplace la carrosserie mais garde le conducteur et ses passagers */
+{const _va91=voit46Appliquer;voit46Appliquer=function(T,g){const U=g&&g.userData&&g.userData.v36;
+ if(!U||U.v46||!(U.info&&U.info.type==='moto'))return _va91.apply(this,arguments);
+ const garder=[];g.traverse(m=>{if(!m.isMesh||!m.visible)return;let p=m;while(p&&p!==g&&p!==U.caisse)p=p.parent;if(p!==U.caisse)garder.push(m);});
+ const r=_va91.apply(this,arguments);for(const m of garder)m.visible=true;return r;};}
 
 /* ================= Actions ================= */
 const A={

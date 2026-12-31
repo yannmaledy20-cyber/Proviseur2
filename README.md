@@ -2,6 +2,14 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 91 : un classement 100 % réel et une page Classements refaite
+
+- **Plus aucun établissement inventé** : les palmarès enregistrés avant la version 90 (anciens noms comme « Lycée de la Colline » ou « Institut de l’Unité ») sont reconstruits avec les vrais établissements des 10 régions. Votre rang régional est conservé, le classement national compte désormais partout 500 établissements, et l’historique de vos rangs est remis à la même échelle.
+- **Une seule source de données** pour toute la page : le podium, la répartition, le palmarès complet et les chiffres du haut disent tous la même chose.
+- **Nouvelle page Classements** : médailles régionale et nationale, écarts avec le 1er, celui juste devant et celui juste derrière, podiums régional *et* national, répartition des 500 taux, **palmarès des 10 régions** (moyenne, meilleur établissement, clic pour ouvrir la région), puis la liste complète (national ou par région) qui s’ouvre directement sur votre établissement.
+- Les mutations vous nomment désormais dans un vrai lycée public.
+- **Nouveaux véhicules réels en ville** (modèles Sketchfab sous licence CC BY 4.0, crédits dans `assets/LICENCES.txt`) : minibus Toyota HiAce, pick-up Toyota Hilux, 4×4 Land Cruiser Prado et moto 125 des benskineurs (le conducteur et ses passagers restent dessus).
+
 ## Nouveautés de la version 90 : fondateur, vrais établissements, salaires réalistes
 
 - **Fonder son établissement** : au début d’une partie, une troisième option « Fonder mon établissement » crée votre propre lycée privé (petit effectif, 8 salles, 12 M FCFA de capital, titre de fondateur·rice). Personne ne peut vous renvoyer, mais votre rémunération sort de la caisse et une dette de plus de 8 M FCFA entraîne la faillite.
@@ -595,7 +603,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 72 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 73 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000

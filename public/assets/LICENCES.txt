@@ -187,3 +187,16 @@ Entrée de l'établissement (version 54) :
   Voiture du joueur au parking : les modèles de cars46/ déjà utilisés en ville (versions 46-47), aux mêmes licences
   et avec les mêmes réserves (voir plus haut). Armoiries, enseignes, panneaux, drapeaux, bulletin (cachet, signatures,
   photo, graphiques) et bruit de moteur dessinés ou synthétisés par le jeu.
+
+Nouveaux véhicules de la ville (version 91) :
+  Modèles Sketchfab (cars46/) sous licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/),
+  remis à l'échelle, réorientés, roues séparées pour pouvoir tourner, textures réduites ou remplacées par des couleurs unies :
+  - hiace_2013.glb (minibus « clandos ») : « Low Poly 2013 Toyota HiAce » par Alvin.Woodly,
+    https://sketchfab.com/3d-models/f83b4ed4d8534efb81def77b6c1b642d
+  - hilux.glb (pick-up) : « Toyota Hilux » par David_Holiday,
+    https://sketchfab.com/3d-models/417915f419f945c8a424b2a7943eb25a
+  - prado_j150.glb (4x4) : « Black Land Cruiser Prado SUV » par KABURA KURIA (@KABURAKURIA),
+    https://sketchfab.com/3d-models/6af773a6d99a49a6b77d9a456b8d5483
+  - moto_125.glb (motos des benskineurs) : « Red motorcycle » par Chenzoss,
+    https://sketchfab.com/3d-models/94cbc0051ad6490b94a99ad4e047a9eb
+  Ces modèles ne sont ni produits ni approuvés par leurs auteurs ou par les constructeurs cités.
