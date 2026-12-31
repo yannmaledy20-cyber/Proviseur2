@@ -4721,7 +4721,7 @@ function canvasCopie(cd,w){
 }
 
 /* ================= V22 : écran titre et menu principal ================= */
-const VERSION_JEU='Version 91';
+const VERSION_JEU='Version 92';
 const CLE_AMB='proviseur-ambiance',CLE_PALM='proviseur-cm-v1-palmares';
 const ASTUCES=[
  'Le BEPC se passe en 3e, le Probatoire en 1ère et le Baccalauréat en Terminale. Dans le sous-système anglophone : GCE O Level en Form Five, GCE A Level en Upper Sixth.',
@@ -16342,7 +16342,6 @@ function css91(){try{if(typeof document==='undefined'||!document.head||typeof do
 /* --- nouveaux véhicules réels en ville (Sketchfab, CC BY 4.0) : HiAce, Hilux, Land Cruiser Prado, moto 125 des benskineurs --- */
 Object.assign(VOIT46.fich,{hiace:'hiace_2013',hilux:'hilux',prado:'prado_j150',moto:'moto_125'});
 Object.assign(VOIT46.parType,{minibus:'hiace',pickup:'hilux',v8:'prado',moto:'moto'});
-VOIT46.parCle.v8='prado';
 /* la moto réelle remplace la carrosserie mais garde le conducteur et ses passagers */
 {const _va91=voit46Appliquer;voit46Appliquer=function(T,g){const U=g&&g.userData&&g.userData.v36;
  if(!U||U.v46||!(U.info&&U.info.type==='moto'))return _va91.apply(this,arguments);

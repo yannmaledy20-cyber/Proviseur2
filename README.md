@@ -2,6 +2,10 @@
 
 Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligue en ligne, défis, salle des proviseurs, joueurs en ligne, applaudissements. Les codes de lycée (hors ligne) fonctionnent toujours.
 
+## Nouveautés de la version 92 : correctif
+
+- Votre voiture personnelle (le V8) retrouve son modèle habituel : le nouveau Land Cruiser Prado de la V91 ne sert plus qu’aux 4×4 de la circulation.
+
 ## Nouveautés de la version 91 : un classement 100 % réel et une page Classements refaite
 
 - **Plus aucun établissement inventé** : les palmarès enregistrés avant la version 90 (anciens noms comme « Lycée de la Colline » ou « Institut de l’Unité ») sont reconstruits avec les vrais établissements des 10 régions. Votre rang régional est conservé, le classement national compte désormais partout 500 établissements, et l’historique de vos rangs est remis à la même échelle.
@@ -603,7 +607,7 @@ Un seul serveur Node (sans dépendance) sert le jeu **et** le multijoueur : ligu
 - **Plan libre du campus** : bâtiments en barre, en L ou en U, jusqu’à 4 niveaux, visitables en 3D par l’escalier.
 - **Discipline en 3D** : élèves marqués d’un « ! » (bagarre, téléphone, retard, tenue, sommeil, graffitis, jeux d’argent, cigarette) et sept sanctions possibles, avec leurs conséquences.
 
-Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 73 : les joueurs reçoivent la nouvelle version au prochain chargement.
+Mise à jour sur Render : remplacez le contenu du dépôt par ce dossier puis redéployez. Les sauvegardes des joueurs sont conservées (elles restent dans leur navigateur). Le cache hors ligne passe en version 74 : les joueurs reçoivent la nouvelle version au prochain chargement.
 
 ## Lancer en local
     node server.js        # puis ouvrir http://localhost:3000
